@@ -4,11 +4,22 @@
 
 อ่าน [docs/session-token-jwt.md](../session-token-jwt.md) ก่อน
 
+## เตรียม: เพิ่ม `JWT_SECRET`
+
+ค่าลับที่ API ใช้เซ็น token เป็นตัวแปรใหม่ที่ starter ยังไม่มี ต้องเพิ่มเอง:
+
+1. สุ่มค่าด้วย `openssl rand -hex 32` แล้วใส่ใน `.env` (ไฟล์ที่ก็อปไว้ตั้งแต่ขั้น 0 ไม่ได้อัปเดตเอง): `JWT_SECRET=<ค่าที่สุ่มได้>`
+2. ใส่ชื่อตัวแปรใน `.env.example` พร้อมค่าตัวอย่าง **ห้ามใส่ค่าจริง** เพราะไฟล์นี้ commit
+3. เพิ่มใน `apps/api/src/config/env.ts`: `JWT_SECRET: z.string().min(32)` และเพิ่มค่าปลอมใน `env.spec.ts` (เช่น `'x'.repeat(32)`)
+4. รัน `docker compose up -d api` ให้ container อ่าน `.env` ใหม่ (`docker compose restart` ไม่อ่านให้)
+
+ไม่ต้องแก้ `docker-compose.yml` เพราะส่งทุกตัวใน `.env` เข้า container ให้อยู่แล้ว ตอน deploy ค่อยสุ่มอีกค่าใส่ใน Render
+
 ## ทำอะไร
 
 1. Module `auth` และ `users`
    - `POST /auth/signup` (อีเมล + รหัสผ่านอย่างน้อย 8 ตัว) → hash ด้วย `bcryptjs` cost 12
-   - `POST /auth/login` → ถูกต้องแล้วออก JWT ใส่ cookie `httpOnly`, `sameSite: 'lax'`, `secure` เมื่อเป็น production
+   - `POST /auth/login` → ถูกต้องแล้วออก JWT ใส่ cookie `httpOnly`, `sameSite: 'lax'`, `secure` เมื่อเป็น production **ห้ามส่ง token ใน response body** (JavaScript ในหน้าเว็บจะอ่านได้ `httpOnly` ก็ไม่ช่วยอะไร)
    - `POST /auth/logout` → ลบ cookie
    - `GET /auth/me` → ข้อมูลคนที่ login **ไม่มี `passwordHash`**
 2. Guard ที่อ่าน JWT จาก cookie **หรือ** header `Authorization: Bearer` (ไว้ทดสอบใน Swagger/Postman)
@@ -17,7 +28,9 @@
    - Next 16 ใช้ไฟล์ `src/proxy.ts` (export function `proxy`) แทน `middleware.ts` ที่ tutorial เก่าพูดถึง ดู `node_modules/next/dist/docs/`
    - cookie ปลอมผ่าน proxy ได้ ถ้า API ตอบ 401 หน้าเว็บต้องพาไป login อีกที
    - **login สำเร็จแล้วให้ไปหน้าถัดไปด้วย `window.location.assign('/calendar')` ไม่ใช่ `router.push`** เพราะบน production `<Link>` ใน Navbar โหลด `/calendar` ล่วงหน้าตั้งแต่ยังไม่ login แล้ว Next จำว่าโดนเด้งไป `/login` ถ้าใช้ `router.push` จะ login ผ่านแต่เด้งกลับหน้า login ตอน `npm run dev` จะไม่เห็นบั๊กนี้
-5. Swagger: `addBearerAuth()` ก็อป JWT จาก response ของ login (หรือจาก cookie) มาวางที่ปุ่ม Authorize
+   - lint จะเตือน (warning) ว่าให้ใช้ `useRouter().push()` แทน กรณีนี้เราตั้งใจ ให้แยกเป็นฟังก์ชันเดียว เช่น `hardNavigate(path)` ใน `src/lib/navigate.ts` ที่เรียก `window.location.assign(path)` แล้ว comment เหตุผลไว้
+5. Swagger: `addBearerAuth()` เอา JWT มาวางที่ปุ่ม Authorize โดยก็อปจาก cookie: กด login ใน `/docs` แล้วเปิด DevTools → Application → Cookies
+   - login ใน `/docs` แล้ว browser ส่ง cookie ให้เอง จึงได้ 200 แม้ยังไม่กด Authorize ถ้าจะลองให้ได้ 401 ให้ logout ก่อน
 
 ## กฎ (จาก GUIDELINE)
 

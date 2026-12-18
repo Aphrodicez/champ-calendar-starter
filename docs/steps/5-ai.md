@@ -16,7 +16,7 @@
    - ใช้ package `google-genai` (`pip install google-genai` ใน venv แล้วเพิ่ม `google-genai==เวอร์ชัน` ลง `requirements.txt` ดูเวอร์ชันจาก `pip show google-genai` ถ้าไม่เพิ่ม Docker และ Render จะไม่มี package นี้) ส่ง Pydantic model เป็น `response_schema` ได้เลย
    - ชื่อรุ่นอ่านจาก env `GEMINI_MODEL` (ค่าตั้งต้น `gemini-3.5-flash-lite`: เร็วพอและมี free tier) อย่าเขียนชื่อรุ่นตายตัวที่อื่นในโค้ด ถ้า Gemini ตอบ 404 แปลว่าชื่อรุ่นใช้ไม่ได้ ดูชื่อที่ยังใช้ได้ใน docs ของ Google AI Studio
    - เคล็ดลับ: ให้ AI ตอบเป็น**เวลาท้องถิ่น** (`2026-12-19T14:00`) แล้วแปลงเป็น UTC ด้วยโค้ด Python ที่ test ได้ อย่าให้ AI คิดเลขเขตเวลาเอง
-   - ตรวจผลด้วย Pydantic ก่อนส่งกลับ
+   - ตรวจผลด้วย Pydantic ก่อนส่งกลับ ถ้าไม่ผ่านให้ตอบ 503 `AI_UNAVAILABLE` เหมือน Gemini ล่ม
 2. Error: ไม่มี key หรือ Gemini ล่ม → 503 `{ "code": "AI_UNAVAILABLE" }`, โควตาหมด → 429 `{ "code": "AI_QUOTA_EXCEEDED" }`
    - **log สาเหตุจริงทุกครั้งก่อนตอบ 503** (รหัสและ status ที่ Gemini ตอบ เช่น `400 INVALID_ARGUMENT`) ไม่อย่างนั้นตอน deploy จะเห็นแค่ 503 แล้วไม่รู้ว่าผิดตรงไหน **ห้าม log key ข้อความของผู้ใช้ หรือ `e.message`** (บางครั้งมี key อยู่ข้างใน)
    - Gemini แบบฟรีตอบ `503 UNAVAILABLE` เป็นบางครั้ง (Google ไม่ว่าง) ให้**ลองใหม่เอง 1 ครั้งเฉพาะ 5xx** โดยเวลารวมต้องไม่เกิน 30 วินาทีที่ API รอ ส่วน 400, 404, 429 ลองใหม่ก็ไม่หาย ไม่ต้องลอง
@@ -27,7 +27,7 @@
 
 1. `POST /events/parse` (ต้อง login) เรียก AI service พร้อม secret และ **timeout 30 วินาที**
 2. ตรวจผลจาก AI ด้วย DTO เหมือนข้อมูลจากผู้ใช้ **ยังไม่บันทึก** ส่งร่างกลับไปให้หน้าเว็บ
-3. AI ล่ม/timeout → ตอบ 503 พร้อมรหัส ไม่ใช่ 500
+3. AI ล่ม, timeout หรือ**ตอบมาผิดรูปแบบ** (ไม่ผ่าน DTO) → ตอบ 503 `{ "code": "AI_UNAVAILABLE" }` ไม่ใช่ 500 หรือ 400 เพราะผู้ใช้ไม่ได้ทำผิด
 
 ## ทำอะไร: หน้าเว็บ
 

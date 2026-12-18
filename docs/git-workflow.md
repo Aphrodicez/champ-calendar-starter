@@ -47,6 +47,25 @@ git push --force-with-lease
 
 `git reflog` จำทุกตำแหน่งที่ HEAD เคยอยู่ commit แทบไม่มีวันหายจริง
 
+## check แดง
+
+**เปิด log ก่อนเสมอ** (กด Details ข้าง check ใน PR) อ่านบรรทัดที่ error แล้วดูว่าเป็นแบบไหน:
+
+| ใน log | ทำอะไร |
+|---|---|
+| ดึงโค้ดจาก GitHub ไม่ได้ เช่น ล้มที่ขั้น checkout ด้วย `503` หรือ Vercel ขึ้น `Cloning failed` | ไม่ใช่ความผิดเรา มักเป็นชั่วคราว ให้รันใหม่ |
+| test, lint, build ไม่ผ่าน | แก้โค้ดแล้ว push ใหม่ รันซ้ำเฉย ๆ ไม่หาย |
+| `secrets` เจอ key | ดูหัวข้อถัดไป |
+
+วิธีรันใหม่: GitHub Actions กด **Re-run failed jobs** ส่วน Vercel กด **Redeploy** ที่ deploy นั้น หรือ push commit ว่างให้รันใหม่ทุกตัว:
+
+```bash
+git commit --allow-empty -m "retrigger checks"
+git push
+```
+
+อย่า merge ทั้งที่ยังแดง
+
 ## check `secrets` แดง
 
 gitleaks สแกน **ทุก commit ใน PR** ไม่ใช่แค่ไฟล์ล่าสุด แก้ไฟล์แล้ว commit ใหม่ check ก็ยังแดง เพราะค่านั้นยังอยู่ใน commit ก่อนหน้า

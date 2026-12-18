@@ -74,7 +74,9 @@ openssl rand -hex 32
 
 ## Auto deploy
 
-ทุกเจ้าต่อกับ GitHub: merge เข้า `main` → deploy เอง ใน Render ตั้ง "Auto-Deploy: After CI checks pass" ได้ ให้รอ CI ของเราผ่านก่อน
+ทุกเจ้าต่อกับ GitHub: merge เข้า `main` → deploy เอง ใน Render ตั้ง "Auto-Deploy: After CI checks pass" ได้ ให้รอ CI ของเราผ่านก่อน Render รอ **check ทุกตัว**ของ commit นั้นบน `main` (`rules`, `secrets` และทุก job ใน `ci.yml`) ไม่ต้องเลือกชื่อ ถ้ามีตัวไหนแดงจะไม่ deploy
+
+ถ้า merge แล้วเว็บยังเป็นของเก่า ดู check บน `main` ก่อน แล้วดู Render → service → Events ว่า deploy ล้มไหม (deploy ล้มแล้ว Render จะใช้เวอร์ชันเดิมต่อ) แก้แล้วจะ deploy ใหม่เองได้ที่ **Manual Deploy → Deploy latest commit**
 
 ## ตรวจหลัง deploy
 

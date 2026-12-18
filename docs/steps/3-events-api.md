@@ -10,7 +10,7 @@
 2. Endpoint
    - `GET /events?from=&to=` ดึงตามช่วงวันที่ (query เป็น ISO string มี DTO)
    - `GET /events/:id`, `POST /events`, `PATCH /events/:id`, `DELETE /events/:id`
-3. DTO ตรวจ: ชื่อไม่ว่าง, `endAt` ต้องหลัง `startAt`
+3. DTO ตรวจ: ชื่อไม่ว่าง, `endAt` ต้องหลัง `startAt` (event ทั้งวันเก็บเวลาแบบไหน ดู [ข้อมูล](README.md#ข้อมูล))
 4. Error ตอบเป็นรหัส เช่น `{ "code": "EVENT_NOT_FOUND" }` ให้หน้าเว็บแปลเอง
 5. Unit test ของ service (เช็กเวลาชน, เวลาไม่ถูกต้อง)
 
