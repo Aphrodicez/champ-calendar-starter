@@ -84,3 +84,16 @@ curl https://<ai>.onrender.com/health
 ```
 
 แล้วเปิดเว็บจริง สมัคร → login → เพิ่ม event → ใช้ AI
+
+### AI ตอบ 503 บนเว็บจริง
+
+ดู Render → service **API** → Logs ก่อน (ข้อความ log ขึ้นกับที่เราเขียนในขั้น 5):
+
+| AI service ตอบ API ว่า | สาเหตุที่พบบ่อย |
+|---|---|
+| 404 | `AI_URL` ผิด |
+| 401 | `AI_SHARED_SECRET` ของสอง service ไม่ตรงกัน |
+| 503 | ไปถึง AI แล้ว แต่ Gemini ไม่ตอบ: ดู Logs ของ service **AI** ต่อ |
+| ต่อไม่ได้ / timeout | service AI ยังไม่ Live หรือเพิ่งตื่น |
+
+ถ้า Gemini ตอบ `400 INVALID_ARGUMENT` มักเป็น `GEMINI_API_KEY` ผิดหรือก๊อปมาไม่ครบ, `403` key ไม่มีสิทธิ์, `404` ชื่อ `GEMINI_MODEL` ผิด แก้ env แล้วรอ deploy ใหม่ขึ้น **Live** ก่อนลองอีกครั้ง
