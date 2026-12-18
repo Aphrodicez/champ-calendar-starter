@@ -1,0 +1,42 @@
+# ขั้น 3: Events API + ต่อหน้าเว็บ
+
+**เป้าหมาย:** API ของ event ตามแบบ module `Note` มีเอกสาร Swagger และหน้าเว็บใช้ข้อมูลจริง
+
+> ขั้นนี้ยังไม่มี login ให้ใช้ user A จาก seed ไปก่อน (เช่น หา user จากอีเมลใน service) ขั้น 4 ค่อยเปลี่ยนเป็นคนที่ login จริง
+
+## ทำอะไร: API
+
+1. สร้าง module `events` (`nest g module events` ฯลฯ) แบบเดียวกับ `notes`
+2. Endpoint
+   - `GET /events?from=&to=` ดึงตามช่วงวันที่ (query เป็น ISO string มี DTO)
+   - `GET /events/:id`, `POST /events`, `PATCH /events/:id`, `DELETE /events/:id`
+3. DTO ตรวจ: ชื่อไม่ว่าง, `endAt` ต้องหลัง `startAt`
+4. Error ตอบเป็นรหัส เช่น `{ "code": "EVENT_NOT_FOUND" }` ให้หน้าเว็บแปลเอง
+5. Unit test ของ service (เช็กเวลาชน, เวลาไม่ถูกต้อง)
+
+## ทำอะไร: Swagger
+
+1. ติดตั้ง `@nestjs/swagger` แล้วเปิดที่ `/docs` ใน `main.ts`
+2. เปิด CLI plugin ใน `nest-cli.json` (หรือใส่ decorator เอง) ให้ body และ response แสดง schema
+3. เริ่มจาก `Note` ก่อน แล้วค่อย `events`
+4. ทุก endpoint มี: คำอธิบายสั้น, schema ของ request/response, error ที่เป็นไปได้ (400/404)
+5. เปิด `/docs` กด "Try it out" ยิงได้จริงทุกตัว
+
+## ทำอะไร: ต่อหน้าเว็บ (และเจอ CORS)
+
+1. เปลี่ยนหน้าปฏิทินจาก mock เป็นข้อมูลจริง ส่วนที่กดได้ (ฟอร์มเพิ่ม/แก้) เป็น Client Component
+2. **ลองเรียก `http://localhost:3001/events` ตรง ๆ จาก Client Component** แล้วเปิด DevTools → Console จะเจอ error CORS
+3. อ่าน [docs/cors-and-proxy.md](../cors-and-proxy.md) แล้วเปลี่ยนไปเรียก `/backend/events` แทน
+4. หลังบันทึกแล้วหน้าแสดงข้อมูลใหม่ทันที
+
+## Checklist
+
+- [ ] `/docs` ใช้ได้ทุก endpoint
+- [ ] Playwright: เพิ่ม event แล้วเห็นในปฏิทิน
+- [ ] ไม่มี Prisma ใน controller (lint ผ่าน)
+
+## ตอบใน PR
+
+1. CORS คืออะไร ทำไม `curl` ไม่เจอ แต่ browser เจอ
+2. ทำไมเรียกผ่าน `/backend` แล้วไม่เจอ CORS
+3. logic เช็กเวลาชนอยู่ไฟล์ไหน ทำไมไม่อยู่ใน controller

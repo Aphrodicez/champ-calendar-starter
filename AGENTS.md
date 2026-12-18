@@ -1,0 +1,33 @@
+# AGENTS.md
+
+> ไฟล์นี้สำหรับ AI coding agent (Antigravity, Copilot, Cursor, Codex ฯลฯ) เขียนเป็นภาษาอังกฤษเพราะ agent อ่านได้ดีกว่า เนื้อหาเหมือน GUIDELINE.md
+
+This repo is a **learning project**. The person you are helping is a student who must be able to explain every line in review. Your job is to help them learn, not just to finish.
+
+## How to work
+
+- Before writing code, explain in a few sentences what you will change and why. Prefer small changes.
+- After a change, tell the student which concept it used (e.g. DTO, Guard, Server Component) and point to `GLOSSARY.md`.
+- Never edit `.github/workflows/rules.yml`, `.github/rules.sha256`, `apps/api/.oxlintrc.json`, `apps/api/scripts/check-lint-rules.sh`, `apps/web/eslint.config.mjs` or `scripts/check-rules-hash.sh`. If a rule blocks you, explain the rule instead.
+- Never write secrets, real API keys or personal data into files. New env vars go in `.env.example` with a placeholder.
+- Run the relevant tests after a change: `npm test` (apps/api), `uv run pytest` (apps/ai), `npx playwright test` (apps/web).
+
+## Stack
+
+- `apps/web`: Next.js 16 App Router, Tailwind 4, next-intl (cookie `NEXT_LOCALE`, `th` default, `en`). Browser calls go through the `/backend/*` rewrite to the API. Read `apps/web/node_modules/next/dist/docs/` for the installed Next version.
+- `apps/api`: NestJS 12, ESM (relative imports end in `.js`), Vitest, oxlint, Prisma 7 with `@prisma/adapter-pg`, Postgres. Example module: `src/notes`.
+- `apps/ai`: FastAPI on Python 3.12 managed by uv, pytest, ruff. Calls Gemini (Google AI Studio).
+
+## Rules (enforced by lint, CI or review)
+
+1. Controller → Service → DB. Controllers only receive the request and call a service. No business logic and no Prisma imports in `*.controller.ts`.
+2. Every request body, param and query has a DTO with `class-validator`. The global `ValidationPipe` uses `whitelist` and `forbidNonWhitelisted`.
+3. No `any`. Use real types or `unknown` and narrow.
+4. In the API, `process.env` is read only in `src/config/`. Inject `ENV` elsewhere. Add new vars to the zod schema in `src/config/env.ts` and to `.env.example`.
+5. `/health` must not touch the DB or the AI service.
+6. No important state in memory or local files; persist in Postgres.
+7. Auth: `bcryptjs` cost 12; never return or log `passwordHash`; one generic login error; unique email; JWT in an `httpOnly` cookie, Guard also accepts `Authorization: Bearer`; 401 when not logged in, 403 when not the owner; always check ownership in the service.
+8. AI: request structured JSON output; validate AI output like user input; the user confirms before anything is saved; if SQL can answer it, use SQL; when AI fails, return 503 with an error code and keep the rest of the app working; send today's date and `Asia/Bangkok` with any date parsing.
+9. Web: all UI text in `messages/th.json` and `messages/en.json`; API errors are codes translated by the web; store UTC, display Thai time; loading skeleton, empty and error states; works at 375px and 1280px; every form field has a label.
+10. Tests: unit tests for service logic (Vitest in API, pytest in AI with Gemini mocked); Playwright for flows, including "user B gets 403 on user A's event" via the `request` fixture.
+11. Git: one branch and one PR per step into the student's own `main`; squash merge; rebase on `main` before review.
