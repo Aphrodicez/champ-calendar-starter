@@ -1,0 +1,23 @@
+{
+  "Metadata": { "title": "ChAMP Calendar" },
+  "Navbar": {
+    "brand": "ChAMP Calendar",
+    "home": "หน้าแรก",
+    "notes": "โน้ตตัวอย่าง",
+    "openMenu": "เปิดเมนู",
+    "closeMenu": "ปิดเมนู"
+  },
+  "LanguageSwitcher": { "switchTo": "English" },
+  "WakeBanner": { "waking": "ระบบกำลังเปิด อาจใช้เวลา 1–2 นาที…" },
+  "Home": {
+    "title": "ยินดีต้อนรับสู่ ChAMP Calendar",
+    "description": "นี่คือ starter ดูหน้าโน้ตตัวอย่างก่อน แล้วเริ่มทำขั้น 1 ตาม README",
+    "goToNotes": "ไปหน้าโน้ตตัวอย่าง"
+  },
+  "Notes": {
+    "title": "โน้ตตัวอย่าง",
+    "description": "ดึงจาก API ฝั่ง server (Server Component) ใช้ดูเป็นแบบอย่าง",
+    "empty": "ยังไม่มีโน้ต ลองรัน npm run db:seed",
+    "loadError": "โหลดโน้ตไม่สำเร็จ: API อาจยังไม่ตื่น ลองรีเฟรชอีกครั้งในอีกสักครู่"
+  }
+}

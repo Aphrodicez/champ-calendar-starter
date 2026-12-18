@@ -1,0 +1,23 @@
+{
+  "Metadata": { "title": "ChAMP Calendar" },
+  "Navbar": {
+    "brand": "ChAMP Calendar",
+    "home": "Home",
+    "notes": "Example notes",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "LanguageSwitcher": { "switchTo": "ภาษาไทย" },
+  "WakeBanner": { "waking": "Starting up the server, this can take 1–2 minutes…" },
+  "Home": {
+    "title": "Welcome to ChAMP Calendar",
+    "description": "This is the starter. Look at the example notes, then start step 1 in the README.",
+    "goToNotes": "Go to example notes"
+  },
+  "Notes": {
+    "title": "Example notes",
+    "description": "Fetched from the API on the server (Server Component). Use it as a pattern.",
+    "empty": "No notes yet. Try npm run db:seed",
+    "loadError": "Could not load notes: the API may still be waking up. Refresh again in a moment."
+  }
+}
