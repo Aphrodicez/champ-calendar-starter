@@ -37,10 +37,23 @@
 
 > repo ต้องอยู่ใน**บัญชีส่วนตัว**: Vercel แบบฟรี deploy อัตโนมัติจาก repo private ที่อยู่ใน organization ไม่ได้
 
-1. vercel.com → Add New Project → repo ของเรา
-2. Root Directory: `apps/web`
-3. Environment: `API_URL` = URL ของ API จากข้อ 3
-4. Deploy แล้วเอา URL ไปใส่ `WEB_URL` ของ API
+ทำหลัง Render (ข้อ 3) จะได้มี URL ของ API ไปใส่เลย
+
+1. vercel.com → Add New → Project → เลือก repo ของเรา
+2. Vercel จะเห็นว่ามีหลายแอป (`ai`, `api`, `web`) แล้วเสนอ **Services** ให้รวมเป็นโปรเจกต์เดียว **ไม่ต้องใช้** เพราะ `ai` กับ `api` อยู่บน Render แล้ว ให้เลื่อนหาแถว **`web` (Next.js)** แล้วกด **Import single project** ที่แถวนั้น (ห้ามกดที่ `ai` หรือ `api`)
+3. ตรวจในหน้าถัดไป:
+
+| ช่อง | ค่า |
+|---|---|
+| Root Directory | `apps/web` |
+| Framework Preset | Next.js |
+| Build / Install / Output | ปล่อยค่าเดิม |
+| Environment Variables | `API_URL` = URL ของ API จากข้อ 3 เช่น `https://xxx-api.onrender.com` (ไม่มี `/` ปิดท้าย) |
+
+4. Deploy แล้วเอา URL ของ Vercel (`https://....vercel.app`) ไปใส่ `WEB_URL` ของ API บน Render
+5. Settings → General → Node.js Version ให้เป็น **24** ตรงกับในเครื่อง
+
+> ลืมใส่ `API_URL` หรือใส่ผิด: เว็บขึ้นแต่โหลดข้อมูลไม่ได้ แก้ที่ Settings → Environment Variables แล้วกด **Redeploy** (ค่า env มีผลเฉพาะ deploy ใหม่)
 
 ## Auto deploy
 
