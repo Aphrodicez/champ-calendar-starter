@@ -10,5 +10,5 @@ class Settings(BaseSettings):
     ai_shared_secret: str
     # key จาก Google AI Studio: ไม่มีก็เปิดแอปได้ แต่ฟีเจอร์ AI จะตอบ 503
     gemini_api_key: str | None = None
-    # ชื่อรุ่น Gemini: alias นี้ชี้รุ่น Flash ล่าสุดเสมอ
-    gemini_model: str = "gemini-flash-latest"
+    # ชื่อรุ่น Gemini: ถ้า Gemini ตอบ 404 แปลว่ารุ่นนี้ใช้ไม่ได้แล้ว เปลี่ยนผ่าน env GEMINI_MODEL
+    gemini_model: str = "gemini-3.5-flash-lite"

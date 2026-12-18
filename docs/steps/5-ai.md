@@ -14,7 +14,7 @@
    - ส่งให้ Gemini พร้อมวันที่ปัจจุบัน (ไม่อย่างนั้น AI ไม่รู้ว่า "พรุ่งนี้" คือวันไหน)
    - ขอผลเป็น **JSON ตาม schema** (structured output) ได้รายการ event
    - ใช้ package `google-genai` (`pip install google-genai` ใน venv แล้วเพิ่ม `google-genai==เวอร์ชัน` ลง `requirements.txt` ดูเวอร์ชันจาก `pip show google-genai` ถ้าไม่เพิ่ม Docker และ Render จะไม่มี package นี้) ส่ง Pydantic model เป็น `response_schema` ได้เลย
-   - ชื่อรุ่นอ่านจาก env `GEMINI_MODEL` (ค่าตั้งต้น `gemini-flash-latest` ชี้รุ่นล่าสุดเสมอ) อย่าเขียนชื่อรุ่นตายตัวในโค้ด
+   - ชื่อรุ่นอ่านจาก env `GEMINI_MODEL` (ค่าตั้งต้น `gemini-3.5-flash-lite`: เร็วพอและมี free tier) อย่าเขียนชื่อรุ่นตายตัวที่อื่นในโค้ด ถ้า Gemini ตอบ 404 แปลว่าชื่อรุ่นใช้ไม่ได้ ดูชื่อที่ยังใช้ได้ใน docs ของ Google AI Studio
    - เคล็ดลับ: ให้ AI ตอบเป็น**เวลาท้องถิ่น** (`2026-12-19T14:00`) แล้วแปลงเป็น UTC ด้วยโค้ด Python ที่ test ได้ อย่าให้ AI คิดเลขเขตเวลาเอง
    - ตรวจผลด้วย Pydantic ก่อนส่งกลับ
 2. Error: ไม่มี key หรือ Gemini ล่ม → 503 `{ "code": "AI_UNAVAILABLE" }`, โควตาหมด → 429 `{ "code": "AI_QUOTA_EXCEEDED" }`
