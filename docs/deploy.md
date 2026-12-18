@@ -2,6 +2,8 @@
 
 ทุกเจ้าใช้แบบฟรี (เช็กล่าสุด ธ.ค. 2026 เงื่อนไขอาจเปลี่ยน) Neon และ Vercel ไม่ต้องใช้บัตร ส่วน **Render ขอบัตรเพื่อยืนยันตัวตน** ตอนกด deploy (กันเงิน $1 ชั่วคราว ไม่ได้ตัดเงินจริง แผน Free ไม่เสียเงิน) ใครไม่มีบัตรให้บอกพี่
 
+> **Render: ตรง Instance Type ต้องเลือก `$0 / month` (0.1 CPU, 512 MB) ทุกครั้ง** พอใส่บัตรแล้ว Render จะแสดงแผนเสียเงิน ($7, $25, ...) ให้เลือกด้วย ถ้าเลือกผิดจะโดนเก็บเงินทุกเดือน เช็กปุ่ม Deploy ว่าขึ้น `$0 / month` ก่อนกด
+
 ทำตามลำดับ: Neon → Render (AI) → Render (API) → Vercel
 
 ## 1. Postgres: Neon
@@ -12,7 +14,7 @@
 ## 2. AI: Render
 
 1. render.com → New → Web Service → เลือก repo ของเรา
-2. Root Directory: `apps/ai`, Runtime: Docker, Instance: Free
+2. Root Directory: `apps/ai`, Runtime: Docker, Instance Type: **`$0 / month`**
 3. Environment: `AI_SHARED_SECRET` (สุ่มยาว ๆ), `GEMINI_API_KEY`
 4. Health Check Path: `/health`
 5. จด URL ไว้ เช่น `https://xxx-ai.onrender.com`
@@ -20,7 +22,7 @@
 ## 3. API: Render
 
 1. New → Web Service → repo เดิม
-2. Root Directory: `apps/api`, Runtime: Docker, Instance: Free (Dockerfile ใช้ stage สุดท้าย `production` ให้เอง)
+2. Root Directory: `apps/api`, Runtime: Docker, Instance Type: **`$0 / month`** (Dockerfile ใช้ stage สุดท้าย `production` ให้เอง)
 3. Environment:
    - `DATABASE_URL` = ของ Neon
    - `WEB_URL` = URL ของ Vercel: ยังไม่มีให้ใส่ `https://example.com` ไปก่อน (เว้นว่างไม่ได้ แอปจะไม่เปิด) แล้วค่อยแก้หลังข้อ 4
