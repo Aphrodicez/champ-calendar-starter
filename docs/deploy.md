@@ -6,7 +6,20 @@
 >
 > **ผูกบัตรแล้วอย่าเพิ่งเอาออกจนกว่าจะจบ workshop** ถ้าเอาออก Render จะไม่ให้เพิ่มบัตรใหม่จนถึงวันที่ 1 ของเดือนถัดไป หน้า Add Card จะขึ้นแค่ `Internal Server Error` ส่วนสาเหตุจริงอยู่ในแถบแดงที่หน้า Projects ("Payment method removed")
 
-ทำตามลำดับ: Neon → Render (AI) → Render (API) → Vercel
+ทำตามลำดับ: สุ่มค่าลับ → Neon → Render (AI) → Render (API) → Vercel
+
+## 0. สุ่มค่าลับของตัวเอง
+
+`AI_SHARED_SECRET` และ `JWT_SECRET` ไม่มีใครแจกให้ ต้องสุ่มเอง รันคำสั่งนี้ **2 ครั้ง** ได้ค่าละตัว:
+
+```bash
+openssl rand -hex 32
+```
+
+- `AI_SHARED_SECRET`: รหัสที่ API ใช้แสดงตัวกับ AI ต้องใส่**ค่าเดียวกัน**ทั้งสอง service
+- `JWT_SECRET`: ใช้เซ็น token ตอน login ใส่เฉพาะ API
+- ใช้คนละค่ากับ `.env` ในเครื่อง และห้าม commit หรือส่งในแชต เก็บไว้ใน password manager
+- ถ้าหลุด ให้สุ่มใหม่แล้วแก้ใน Render ได้เลย (เปลี่ยน `JWT_SECRET` แล้วทุกคนต้อง login ใหม่)
 
 ## 1. Postgres: Neon
 
@@ -17,7 +30,7 @@
 
 1. render.com → New → Web Service → เลือก repo ของเรา
 2. Root Directory: `apps/ai`, Runtime: Docker, Instance Type: **`$0 / month`**
-3. Environment: `AI_SHARED_SECRET` (สุ่มยาว ๆ), `GEMINI_API_KEY`
+3. Environment: `AI_SHARED_SECRET` (จากข้อ 0), `GEMINI_API_KEY` (จาก Google AI Studio ในขั้น 5)
 4. Health Check Path: `/health`
 5. จด URL ไว้ เช่น `https://xxx-ai.onrender.com`
 
@@ -30,7 +43,7 @@
    - `WEB_URL` = URL ของ Vercel: ยังไม่มีให้ใส่ `https://example.com` ไปก่อน (เว้นว่างไม่ได้ แอปจะไม่เปิด) แล้วค่อยแก้หลังข้อ 4
    - `AI_URL` = URL ของ AI จากข้อ 2
    - `AI_SHARED_SECRET` = ค่าเดียวกับข้อ 2
-   - `JWT_SECRET` และตัวอื่นที่เพิ่มเอง
+   - `JWT_SECRET` (จากข้อ 0) และตัวอื่นที่เพิ่มเอง
 4. Health Check Path: `/health`
 5. Container จะรัน `prisma migrate deploy` ก่อนเปิดแอปทุกครั้ง
 6. Seed บน production: ไม่ต้อง (หรือรันจากเครื่องโดยชี้ `DATABASE_URL` ไป Neon ชั่วคราว **ระวัง**)
