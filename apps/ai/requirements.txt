@@ -1,0 +1,5 @@
+# package ที่ AI service ใช้ตอนรันจริง (Docker และ Render ลงจากไฟล์นี้)
+# ลง package ใหม่: pip install ชื่อ แล้วเพิ่มบรรทัด ชื่อ==เวอร์ชัน ที่นี่ (ดูเวอร์ชันจาก pip show ชื่อ)
+fastapi[standard]==0.168.3
+pydantic-settings==2.16.4
+httpx==0.29.0

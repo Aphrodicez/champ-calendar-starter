@@ -12,13 +12,13 @@ This repo is a **learning project**. The person you are helping is a student who
 - Never write secrets, real API keys or personal data into files. New env vars go in `.env.example` with a placeholder. Fake secrets in tests must look fake (e.g. `'x'.repeat(32)`), or gitleaks fails the PR.
 - Never run destructive database commands such as `npm run db:reset` yourself: Prisma refuses when an AI agent runs them. Ask the student to run them in their own terminal.
 - After `npm install <pkg>` in `apps/api`, tell the student to run `docker compose up -d --build api`; after a schema change, `npm run db:migrate -- --name <name>` then `docker compose restart api`.
-- Run the relevant tests after a change: `npm test` (apps/api), `uv run pytest` (apps/ai), `npm test` and `npx playwright test` (apps/web).
+- Run the relevant tests after a change: `npm test` (apps/api), `.venv/bin/pytest` (apps/ai), `npm test` and `npx playwright test` (apps/web).
 
 ## Stack
 
 - `apps/web`: Next.js 16 App Router, Tailwind 4, next-intl (cookie `NEXT_LOCALE`, `th` default, `en`). Browser calls go through the `/backend/*` rewrite to the API. Read `apps/web/node_modules/next/dist/docs/` for the installed Next version (e.g. Next 16 uses `src/proxy.ts`, not `middleware.ts`). In client components, call `setState` inside a fetch's `.then` with an `active` flag, never synchronously in `useEffect` (lint rule `react-hooks/set-state-in-effect`).
 - `apps/api`: NestJS 12, ESM (relative imports end in `.js`), Vitest, oxlint, Prisma 7 with `@prisma/adapter-pg`, Postgres. Example module: `src/notes`.
-- `apps/ai`: FastAPI on Python 3.12 managed by uv, pytest, ruff. Calls Gemini (Google AI Studio).
+- `apps/ai`: FastAPI on Python 3.12 with pip + venv (`apps/ai/.venv`), packages pinned in `requirements.txt` / `requirements-dev.txt`, pytest, ruff. After `pip install`, add the pinned line to the right requirements file. Calls Gemini (Google AI Studio).
 
 ## Rules (enforced by lint, CI or review)
 

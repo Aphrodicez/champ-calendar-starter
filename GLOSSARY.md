@@ -118,6 +118,9 @@
 | **Environment variable (env)** 📁 | ค่าตั้งที่ต่างกันแต่ละที่ เช่น ที่อยู่ DB (`.env.example`) |
 | **Build** | แปลงโค้ดให้พร้อมรันจริง |
 | **Container / Image** 📁 | กล่องที่มีแอปพร้อมทุกอย่างที่ต้องใช้ / แม่แบบของกล่อง (`Dockerfile`) |
+| **Package manager** 📁 | ตัวลง library ให้โปรเจกต์: npm ฝั่ง Node (`package.json`), pip ฝั่ง Python (`requirements.txt`) |
+| **Lockfile / pin เวอร์ชัน** 📁 | จดเวอร์ชันที่ใช้ให้ทุกเครื่องได้ตรงกัน (`package-lock.json`, `fastapi==0.168.3` ใน `requirements.txt`) |
+| **Virtual environment (venv)** 📁 | ห้องเก็บ package ของ Python แยกตามโปรเจกต์ ต้อง activate ก่อนใช้ (`apps/ai/.venv`) |
 | **Docker Compose** 📁 | เปิดหลาย container พร้อมกัน (`docker-compose.yml`) |
 | **CI / CD** 📁 | รัน test อัตโนมัติทุก PR / deploy อัตโนมัติเมื่อ merge |
 | **Server** | เครื่องที่เปิดรอ request ตลอด (Nest บน Render) |

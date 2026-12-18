@@ -33,7 +33,8 @@ jobs:
     # TODO: เหมือน api แต่ของ apps/web: typecheck, npm test (Vitest), build (ต้องมี API_URL)
 
   ai:
-    # TODO: ใช้ astral-sh/setup-uv แล้วรัน pytest
+    # TODO: ใช้ actions/setup-python (python-version-file: apps/ai/.python-version)
+    # แล้ว pip install -r requirements-dev.txt, ruff check, pytest
 ```
 
 Playwright **ไม่ต้องรันใน CI** (รันในเครื่องแล้วแนบรูปใน PR)

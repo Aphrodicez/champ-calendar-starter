@@ -35,7 +35,7 @@ Starter มีแค่ **โครงและตัวอย่าง** (modul
 
 ## สิ่งที่ต้องลงในเครื่อง
 
-ต้องมี 6 อย่าง: **Git, GitHub CLI (`gh`), Node.js 24 (มี npm มาด้วย), uv (จัดการ Python ให้เอง), Docker Desktop** และ editor (แนะนำ VS Code) ไม่ต้องลง Python เอง `uv` โหลด Python 3.12 ให้
+ต้องมี 6 อย่าง: **Git, GitHub CLI (`gh`), Node.js 24 (มี npm มาด้วย), Python 3.12 (มี pip และ venv), Docker Desktop** และ editor (แนะนำ VS Code)
 
 > **Windows: ใช้ WSL2 (Ubuntu)** คำสั่งทั้งหมดใน repo นี้เป็นแบบ bash (`cp`, `(cd ... && ...)`, ไฟล์ `.sh`) ใช้ใน PowerShell ไม่ได้
 > 1. เปิด PowerShell แบบ Administrator: `wsl --install` แล้วรีสตาร์ทเครื่อง ตั้ง username/password ของ Ubuntu
@@ -47,7 +47,7 @@ Starter มีแค่ **โครงและตัวอย่าง** (modul
 
 ```bash
 # Homebrew (ถ้ายังไม่มี): ดูคำสั่งที่ brew.sh
-brew install git gh uv
+brew install git gh python@3.12
 brew install --cask docker                 # แล้วเปิดแอป Docker ครั้งแรก กดยอมรับเงื่อนไข
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
 # ปิดแล้วเปิด terminal ใหม่ จากนั้นใน folder ของ repo:
@@ -59,7 +59,7 @@ nvm install                                # อ่าน .nvmrc ได้ Node 
 ```bash
 sudo apt update && sudo apt install -y git curl
 sudo apt install -y gh                     # ถ้าไม่เจอ ดูวิธีลงที่ cli.github.com
-curl -LsSf https://astral.sh/uv/install.sh | sh
+sudo apt install -y python3.12 python3.12-venv   # Ubuntu 24.04 มี 3.12 อยู่แล้ว
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
 # ปิดแล้วเปิด terminal ใหม่ จากนั้นใน folder ของ repo:
 nvm install                                # อ่าน .nvmrc ได้ Node 24
@@ -82,7 +82,7 @@ git --version        # มีเลขเวอร์ชันก็พอ
 gh --version
 node -v              # ต้องขึ้น v24.x
 npm -v               # ต้อง 11 ขึ้นไป
-uv --version
+python3.12 --version # ต้องขึ้น 3.12.x
 docker --version
 docker compose version
 docker run --rm hello-world   # ต้องเห็น "Hello from Docker!" ถ้า error ให้เปิดแอป Docker Desktop ก่อน
@@ -95,9 +95,11 @@ docker run --rm hello-world   # ต้องเห็น "Hello from Docker!" �
 ```bash
 cp .env.example .env                      # คำสั่ง test/migrate/seed ในเครื่องต้องใช้ไฟล์นี้
 (cd apps/api && npm install)              # สำหรับรัน test และคำสั่ง db ในเครื่อง
-(cd apps/ai && uv sync)
+(cd apps/ai && python3.12 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt)
 (cd apps/web && npm install && npx playwright install chromium)
 ```
+
+> **venv ของ Python:** `.venv` ใน `apps/ai` คือที่เก็บ package ของโปรเจกต์นี้ แยกจากเครื่อง ก่อนรัน `pytest`, `ruff` หรือ `pip install` ทุกครั้งต้องเปิดใช้ก่อน: `cd apps/ai && source .venv/bin/activate` (หน้า terminal จะขึ้น `(.venv)`) ปิด terminal แล้วต้องทำใหม่ ถ้าขึ้น `command not found: pytest` แปลว่ายังไม่ได้ activate
 
 > Linux / WSL: ใช้ `npx playwright install --with-deps chromium` แทน (ลง library ของระบบที่ browser ต้องใช้ จะถาม password ของ Ubuntu) ไม่อย่างนั้น Playwright เปิด browser ไม่ได้
 
@@ -138,8 +140,8 @@ npm run dev                   # เปิด http://localhost:3000
 | สร้าง migration | `apps/api` | `npm run db:migrate -- --name <ชื่อ>` |
 | ใส่ข้อมูลตั้งต้น | `apps/api` | `npm run db:seed` |
 | ล้าง DB ในเครื่อง | `apps/api` | `npm run db:reset` |
-| test AI | `apps/ai` | `uv run pytest` |
-| lint AI | `apps/ai` | `uv run ruff check` |
+| test AI | `apps/ai` | `source .venv/bin/activate` แล้ว `pytest` |
+| lint AI | `apps/ai` | `source .venv/bin/activate` แล้ว `ruff check` |
 | Playwright | `apps/web` | `npx playwright test` (ดูทีละขั้น: `--ui`) |
 | อัดคลิกเป็น test | `apps/web` | `npx playwright codegen localhost:3000` |
 

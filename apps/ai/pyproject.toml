@@ -1,22 +1,8 @@
-[project]
-name = "champ-calendar-ai"
-version = "0.1.0"
-description = "AI service ของ ChAMP Calendar (FastAPI)"
-requires-python = ">=3.12,<3.13"
-dependencies = [
-    "fastapi[standard]>=0.120",
-    "pydantic-settings>=2.6",
-    "httpx>=0.28",
-]
-
-[dependency-groups]
-dev = [
-    "pytest>=8.3",
-    "ruff>=0.8",
-]
+# package อยู่ใน requirements.txt และ requirements-dev.txt ไฟล์นี้เก็บแค่ค่าตั้งของ pytest และ ruff
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 
 [tool.ruff]
 line-length = 100

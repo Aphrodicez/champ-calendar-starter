@@ -36,11 +36,15 @@ jobs:
           npm ci
           npm run lint
 
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: apps/ai/.python-version
 
       - name: AI lint
         working-directory: apps/ai
-        run: uv run --frozen ruff check
+        run: |
+          pip install -r requirements-dev.txt
+          ruff check
 
   secrets:
     runs-on: ubuntu-latest
