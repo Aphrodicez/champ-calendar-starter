@@ -16,6 +16,7 @@
 4. หน้าเว็บ: หน้า sign up / login, ปุ่ม logout ใน Navbar, ยังไม่ login แล้วเข้า `/calendar` ให้พาไปหน้า login
    - Next 16 ใช้ไฟล์ `src/proxy.ts` (export function `proxy`) แทน `middleware.ts` ที่ tutorial เก่าพูดถึง ดู `node_modules/next/dist/docs/`
    - cookie ปลอมผ่าน proxy ได้ ถ้า API ตอบ 401 หน้าเว็บต้องพาไป login อีกที
+   - **login สำเร็จแล้วให้ไปหน้าถัดไปด้วย `window.location.assign('/calendar')` ไม่ใช่ `router.push`** เพราะบน production `<Link>` ใน Navbar โหลด `/calendar` ล่วงหน้าตั้งแต่ยังไม่ login แล้ว Next จำว่าโดนเด้งไป `/login` ถ้าใช้ `router.push` จะ login ผ่านแต่เด้งกลับหน้า login ตอน `npm run dev` จะไม่เห็นบั๊กนี้
 5. Swagger: `addBearerAuth()` ก็อป JWT จาก response ของ login (หรือจาก cookie) มาวางที่ปุ่ม Authorize
 
 ## กฎ (จาก GUIDELINE)
@@ -27,6 +28,7 @@
 ## Checklist
 
 - [ ] Playwright: สมัคร → login → เพิ่ม event → เห็น
+- [ ] ลองแบบ production ในเครื่อง: ปิด `npm run dev` ก่อน แล้ว `npm run build && npm start` ใน `apps/web` เปิดหน้า login แล้ว login ต้องไปถึงปฏิทิน
 - [ ] Playwright: **B แก้/ลบ event ของ A ได้ 403** (ใช้ `request` ยิงตรง ไม่ใช่กดปุ่ม)
 - [ ] Playwright: response ของ `/auth/me` ไม่มี `passwordHash`
 - [ ] Swagger: endpoint ที่ต้อง login ไม่ใส่ token ได้ 401 ใส่แล้วได้ 200
