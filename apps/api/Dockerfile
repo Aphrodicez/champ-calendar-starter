@@ -1,7 +1,7 @@
 # ---- deps: ติดตั้ง package ----
 FROM node:24-slim AS deps
-# Prisma ต้องใช้ openssl
-RUN apt-get update && apt-get install -y --no-install-recommends openssl && rm -rf /var/lib/apt/lists/*
+# Prisma ต้องใช้ openssl / nest --watch ต้องใช้ ps (procps) เพื่อปิดโปรเซสเก่าตอน reload
+RUN apt-get update && apt-get install -y --no-install-recommends openssl procps && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY package.json package-lock.json prisma.config.ts ./
 COPY prisma ./prisma

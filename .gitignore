@@ -28,4 +28,4 @@ superpowers/
 .DS_Store
 
 # prisma client ที่ generate อัตโนมัติ
-src/generated/
+**/src/generated/

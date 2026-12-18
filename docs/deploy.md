@@ -7,7 +7,7 @@
 ## 1. Postgres: Neon
 
 1. สมัคร neon.tech ด้วย GitHub สร้าง project (region Singapore)
-2. ก็อป connection string (แบบ pooled) ไว้ใช้เป็น `DATABASE_URL` ของ API
+2. ก็อป connection string แบบ **direct** (ปิดตัวเลือก Connection pooling) ไว้ใช้เป็น `DATABASE_URL` ของ API: `prisma migrate deploy` ต้องใช้แบบ direct ถ้าใช้แบบ pooled อาจค้างตอน migrate
 
 ## 2. AI: Render
 
@@ -23,7 +23,7 @@
 2. Root Directory: `apps/api`, Runtime: Docker, Instance: Free (Dockerfile ใช้ stage สุดท้าย `production` ให้เอง)
 3. Environment:
    - `DATABASE_URL` = ของ Neon
-   - `WEB_URL` = URL ของ Vercel (ใส่ทีหลังได้)
+   - `WEB_URL` = URL ของ Vercel: ยังไม่มีให้ใส่ `https://example.com` ไปก่อน (เว้นว่างไม่ได้ แอปจะไม่เปิด) แล้วค่อยแก้หลังข้อ 4
    - `AI_URL` = URL ของ AI จากข้อ 2
    - `AI_SHARED_SECRET` = ค่าเดียวกับข้อ 2
    - `JWT_SECRET` และตัวอื่นที่เพิ่มเอง

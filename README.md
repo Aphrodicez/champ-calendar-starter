@@ -29,7 +29,7 @@ Starter มีแค่ **โครงและตัวอย่าง** (modul
 3. **ทุก PR ต้องเปิดเข้า `main` ของ repo ตัวเอง**: ตอนกด New pull request GitHub จะเลือก repo ของพี่ให้เป็นปลายทาง ต้องเปลี่ยน "base repository" เป็นของตัวเองทุกครั้ง
    - ใช้ `gh` ให้ระบุ repo ตัวเองทุกครั้ง: `gh pr create --repo <username>/champ-calendar-starter --base main` (ถ้าไม่ระบุ `gh` จะพยายามเปิดที่ repo ของพี่)
 4. **Fork ของเราเป็น public**: ใครก็เห็นโค้ดได้ ห้าม commit ไฟล์ `.env` หรือ key ใด ๆ เด็ดขาด
-5. ตั้ง branch protection ให้ `main` (Settings → Branches): ต้องผ่าน PR และ check `rules` ก่อน merge
+5. หลัง PR แรกรัน check `rules` แล้ว (ขั้น 0) ค่อยตั้ง branch protection ให้ `main` (Settings → Branches): ต้องผ่าน check `rules` และ `secrets` ก่อน merge (GitHub ให้เลือกได้เฉพาะ check ที่เคยรันแล้ว)
 
 ## สิ่งที่ต้องลงในเครื่อง
 
@@ -40,8 +40,18 @@ Starter มีแค่ **โครงและตัวอย่าง** (modul
 
 ## รันในเครื่อง
 
+ครั้งแรกครั้งเดียว:
+
 ```bash
-cp .env.example .env          # ครั้งแรกครั้งเดียว (ไม่ทำก็รันได้ ใช้ค่าตั้งต้น)
+cp .env.example .env                      # คำสั่ง test/migrate/seed ในเครื่องต้องใช้ไฟล์นี้
+(cd apps/api && npm install)              # สำหรับรัน test และคำสั่ง db ในเครื่อง
+(cd apps/ai && uv sync)
+(cd apps/web && npm install && npx playwright install chromium)
+```
+
+ทุกครั้งที่ทำงาน:
+
+```bash
 docker compose up             # เปิด Postgres + API (:3001) + AI (:8000)
 ```
 
@@ -49,7 +59,6 @@ docker compose up             # เปิด Postgres + API (:3001) + AI (:8000)
 
 ```bash
 cd apps/web
-npm install
 npm run dev                   # เปิด http://localhost:3000
 ```
 
