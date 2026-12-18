@@ -4,7 +4,7 @@
 
 ## ทำอะไร
 
-1. ทำตาม "เริ่มต้น: สร้าง repo ของตัวเองจาก template" ใน [README](../../README.md)
+1. ลงเครื่องมือตาม "สิ่งที่ต้องลงในเครื่อง" ใน [README](../../README.md) จนคำสั่งใน "เช็กว่าครบ" ผ่านทุกตัว (Windows ใช้ WSL2) แล้วทำตาม "เริ่มต้น: สร้าง repo ของตัวเองจาก template"
 2. รัน `docker compose up` และ `npm run dev` ใน `apps/web` ให้เห็นหน้า `/notes`
 3. อ่านโค้ด module ตัวอย่าง `apps/api/src/notes` ตามลำดับ: `notes.controller.ts` → `notes.service.ts` → `dto/create-note.dto.ts` → `prisma/schema.prisma`
 4. ลองยิง API เอง: `curl localhost:3001/notes` และ `curl -X POST localhost:3001/notes -H 'Content-Type: application/json' -d '{"title":"ลอง"}'`
@@ -14,6 +14,7 @@
 
 ## Checklist
 
+- [ ] คำสั่งใน "เช็กว่าครบ" ของ README ผ่านทุกตัว
 - [ ] check `rules` และ `secrets` เขียวบน PR แรก แล้วค่อย merge (ทุก PR หลังจากนี้ก็เหมือนกัน)
 - [ ] ถ้าเพิ่ม remote `upstream` แล้ว: รัน `gh repo set-default` ตาม [git-workflow](../git-workflow.md#รับของใหม่จาก-starter)
 

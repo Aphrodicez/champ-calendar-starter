@@ -35,10 +35,58 @@ Starter มีแค่ **โครงและตัวอย่าง** (modul
 
 ## สิ่งที่ต้องลงในเครื่อง
 
-- **Node.js 24** (ถ้าใช้ nvm: `nvm install` ที่ root ของ repo จะอ่าน `.nvmrc` ให้)
-- **Docker Desktop**
-- **uv** สำหรับ Python: `brew install uv` หรือดูที่ docs.astral.sh/uv
-- Git และ editor ที่ชอบ
+ต้องมี 6 อย่าง: **Git, GitHub CLI (`gh`), Node.js 24 (มี npm มาด้วย), uv (จัดการ Python ให้เอง), Docker Desktop** และ editor (แนะนำ VS Code) ไม่ต้องลง Python เอง `uv` โหลด Python 3.12 ให้
+
+> **Windows: ใช้ WSL2 (Ubuntu)** คำสั่งทั้งหมดใน repo นี้เป็นแบบ bash (`cp`, `(cd ... && ...)`, ไฟล์ `.sh`) ใช้ใน PowerShell ไม่ได้
+> 1. เปิด PowerShell แบบ Administrator: `wsl --install` แล้วรีสตาร์ทเครื่อง ตั้ง username/password ของ Ubuntu
+> 2. ลง Docker Desktop ฝั่ง Windows แล้วเปิด Settings → Resources → WSL integration → เปิด Ubuntu
+> 3. ลง VS Code ฝั่ง Windows และ extension **WSL** แล้วเปิดโฟลเดอร์ผ่าน `code .` จากใน Ubuntu
+> 4. จากนี้ทำทุกอย่าง**ใน Ubuntu** ตามหัวข้อ "Linux / WSL" ข้างล่าง และ clone repo ไว้ใน Ubuntu (`~/...`) ห้ามไว้ใน `/mnt/c/...` (ช้ามากและ hot reload ไม่ทำงาน)
+
+### macOS
+
+```bash
+# Homebrew (ถ้ายังไม่มี): ดูคำสั่งที่ brew.sh
+brew install git gh uv
+brew install --cask docker                 # แล้วเปิดแอป Docker ครั้งแรก กดยอมรับเงื่อนไข
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
+# ปิดแล้วเปิด terminal ใหม่ จากนั้นใน folder ของ repo:
+nvm install                                # อ่าน .nvmrc ได้ Node 24
+```
+
+### Linux / WSL (Ubuntu)
+
+```bash
+sudo apt update && sudo apt install -y git curl
+sudo apt install -y gh                     # ถ้าไม่เจอ ดูวิธีลงที่ cli.github.com
+curl -LsSf https://astral.sh/uv/install.sh | sh
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
+# ปิดแล้วเปิด terminal ใหม่ จากนั้นใน folder ของ repo:
+nvm install                                # อ่าน .nvmrc ได้ Node 24
+```
+
+Docker: บน WSL ใช้ Docker Desktop ฝั่ง Windows (ข้างบน) ส่วน Linux แท้ลง Docker Engine ตาม docs.docker.com/engine/install
+
+### ตั้งค่าครั้งแรก (ทุก OS)
+
+```bash
+git config --global user.name "ชื่อเรา"
+git config --global user.email "อีเมลที่ใช้กับ GitHub"
+gh auth login                              # เลือก GitHub.com → HTTPS → login ผ่าน browser
+```
+
+### เช็กว่าครบ
+
+```bash
+git --version        # มีเลขเวอร์ชันก็พอ
+gh --version
+node -v              # ต้องขึ้น v24.x
+npm -v               # ต้อง 11 ขึ้นไป
+uv --version
+docker --version
+docker compose version
+docker run --rm hello-world   # ต้องเห็น "Hello from Docker!" ถ้า error ให้เปิดแอป Docker Desktop ก่อน
+```
 
 ## รันในเครื่อง
 
@@ -51,10 +99,12 @@ cp .env.example .env                      # คำสั่ง test/migrate/seed
 (cd apps/web && npm install && npx playwright install chromium)
 ```
 
-ทุกครั้งที่ทำงาน:
+> Linux / WSL: ใช้ `npx playwright install --with-deps chromium` แทน (ลง library ของระบบที่ browser ต้องใช้ จะถาม password ของ Ubuntu) ไม่อย่างนั้น Playwright เปิด browser ไม่ได้
+
+ทุกครั้งที่ทำงาน (เปิดแอป Docker Desktop ก่อน):
 
 ```bash
-docker compose up             # เปิด Postgres + API (:3001) + AI (:8000)
+docker compose up             # เปิด Postgres + API (:3001) + AI (:8000) ครั้งแรกนานหลายนาที (โหลดและ build image)
 ```
 
 อีกหน้าต่างหนึ่ง:
