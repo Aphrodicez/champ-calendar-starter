@@ -64,7 +64,7 @@ curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
 nvm install                                # อ่าน .nvmrc ได้ Node 24
 ```
 
-Docker: บน WSL ใช้ Docker Desktop ฝั่ง Windows (ข้างบน) ส่วน Linux แท้ลง Docker Engine ตาม docs.docker.com/engine/install
+Docker: บน WSL ใช้ Docker Desktop ฝั่ง Windows (ข้างบน) ส่วน Linux แท้ลง Docker Engine ตาม docs.docker.com/engine/install แล้วรัน `sudo usermod -aG docker $USER` และ logout/login ใหม่ (ไม่อย่างนั้นต้องใส่ `sudo` ทุกครั้ง)
 
 ### ตั้งค่าครั้งแรก (ทุก OS)
 
