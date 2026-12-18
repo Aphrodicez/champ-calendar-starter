@@ -27,6 +27,7 @@ Starter มีแค่ **โครงและตัวอย่าง** (modul
 1. **Fork** repo นี้เข้าบัญชีตัวเอง แล้ว clone ลงเครื่อง
 2. **เปิด Actions** ใน fork: แท็บ Actions → กดปุ่มเปิด (fork ปิดไว้ให้ตั้งแต่แรก)
 3. **ทุก PR ต้องเปิดเข้า `main` ของ repo ตัวเอง**: ตอนกด New pull request GitHub จะเลือก repo ของพี่ให้เป็นปลายทาง ต้องเปลี่ยน "base repository" เป็นของตัวเองทุกครั้ง
+   - ใช้ `gh` ให้ระบุ repo ตัวเองทุกครั้ง: `gh pr create --repo <username>/champ-calendar-starter --base main` (ถ้าไม่ระบุ `gh` จะพยายามเปิดที่ repo ของพี่)
 4. **Fork ของเราเป็น public**: ใครก็เห็นโค้ดได้ ห้าม commit ไฟล์ `.env` หรือ key ใด ๆ เด็ดขาด
 5. ตั้ง branch protection ให้ `main` (Settings → Branches): ต้องผ่าน PR และ check `rules` ก่อน merge
 
