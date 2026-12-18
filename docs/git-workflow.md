@@ -57,7 +57,10 @@ git push --force-with-lease
 git remote add upstream https://github.com/Aphrodicez/champ-calendar-starter.git   # ครั้งแรกครั้งเดียว
 git fetch upstream
 git switch -c sync-starter
-git merge upstream/main     # หรือกด "Sync fork" บน GitHub
+git merge upstream/main
+git push -u origin sync-starter
 ```
 
 แล้วเปิด PR เข้า `main` ของตัวเองตามปกติ
+
+> ปุ่ม **Sync fork** บน GitHub ใช้ไม่ได้เมื่อ `main` ตั้ง branch protection ไว้ (GitHub ตอบว่า required status checks are expected) จึงต้อง sync ผ่าน branch + PR แบบด้านบน
