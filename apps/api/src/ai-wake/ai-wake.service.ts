@@ -24,7 +24,7 @@ export class AiWakeService implements OnApplicationBootstrap {
       await fetch(`${this.env.AI_URL}/health`, { signal: AbortSignal.timeout(5000) });
     } catch (error) {
       // AI ยังไม่ตื่นหรือล่ม: ไม่ใช่เหตุให้ API พัง
-      this.logger.warn(`ปลุก AI ไม่สำเร็จ: ${error instanceof Error ? error.message : error}`);
+      this.logger.warn(`ปลุก AI ไม่สำเร็จ: ${error instanceof Error ? error.message : String(error)}`);
     }
   }
 }
