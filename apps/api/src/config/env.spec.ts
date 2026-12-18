@@ -21,6 +21,12 @@ describe('loadEnv', () => {
     expect(loadEnv(valid).PORT).toBe(3001);
   });
 
+  it('strips trailing slashes from AI_URL and WEB_URL', () => {
+    const env = loadEnv({ ...valid, AI_URL: 'https://ai.example.com/', WEB_URL: 'https://web.example.com//' });
+    expect(env.AI_URL).toBe('https://ai.example.com');
+    expect(env.WEB_URL).toBe('https://web.example.com');
+  });
+
   it('defaults PORT to 3001 when unset', () => {
     const { PORT: _unused, ...rest } = valid;
     expect(loadEnv(rest).PORT).toBe(3001);
