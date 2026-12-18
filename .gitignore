@@ -1,0 +1,28 @@
+# dependencies / build
+node_modules/
+.next/
+dist/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# env (ห้าม commit ค่าจริง)
+.env
+.env.*
+!.env.example
+
+# python
+__pycache__/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# playwright
+playwright-report/
+test-results/
+blob-report/
+
+# staff-only / tools
+superpowers/
+.superpowers/
+.DS_Store
