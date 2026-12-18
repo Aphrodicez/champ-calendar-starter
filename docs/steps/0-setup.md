@@ -16,7 +16,7 @@
 
 - [ ] คำสั่งใน "เช็กว่าครบ" ของ README ผ่านทุกตัว
 - [ ] check `rules` และ `secrets` เขียวบน PR แรก แล้วค่อย merge (ทุก PR หลังจากนี้ก็เหมือนกัน)
-- [ ] ถ้าเพิ่ม remote `upstream` แล้ว: รัน `gh repo set-default` ตาม [git-workflow](../git-workflow.md#รับของใหม่จาก-starter)
+- [ ] ถ้าใช้ `gh` และเพิ่ม remote `upstream` แล้ว: รัน `gh repo set-default` ตาม [git-workflow](../git-workflow.md#รับของใหม่จาก-starter)
 
 ## ตอบใน PR
 

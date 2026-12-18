@@ -10,7 +10,7 @@ git switch -c step-3-events-api     # 1 ขั้น = 1 branch
 git push -u origin step-3-events-api
 ```
 
-เปิด PR บน GitHub เข้า `main` (หรือ `gh pr create --base main`)
+เปิด PR บนเว็บ GitHub เข้า `main`: หลัง push หน้า repo จะมีปุ่ม **Compare & pull request** (ใครลง `gh` ไว้ใช้ `gh pr create --base main` ก็ได้)
 
 Merge ด้วย **Squash and merge** แล้วลบ branch
 
@@ -76,11 +76,12 @@ repo ของเราสร้างจาก template จึงไม่ผ�
 
 ```bash
 git remote add upstream https://github.com/Aphrodicez/champ-calendar-starter.git   # ครั้งแรกครั้งเดียว
-gh repo set-default <ชื่อเรา>/<ชื่อ repo>   # ครั้งแรกครั้งเดียว: ไม่อย่างนั้น gh pr create จะไปเปิด PR ที่ starter
 git fetch upstream
 git switch -c sync-starter
 git checkout upstream/main -- docker-compose.yml     # เอาเฉพาะไฟล์ที่ต้องการ
 git commit -m "sync docker-compose.yml from starter"
 ```
+
+> ใครใช้ `gh`: หลังเพิ่ม `upstream` ให้รัน `gh repo set-default <ชื่อเรา>/<ชื่อ repo>` หนึ่งครั้ง ไม่อย่างนั้น `gh pr create` อาจไปเปิด PR ที่ starter
 
 > ห้ามใช้ `git merge upstream/main` ตรง ๆ: ประวัติของสอง repo ไม่ต่อกัน git จะถือว่าทุกไฟล์ชนกัน

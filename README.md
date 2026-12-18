@@ -27,7 +27,7 @@ Starter มีแค่ **โครงและตัวอย่าง** (modul
 1. กดปุ่ม **Use this template → Create a new repository** ที่หน้า repo นี้
    - Owner: บัญชีของตัวเอง, ชื่อ: `champ-calendar` (หรือชื่ออื่นก็ได้)
    - **Private** (ค่าตั้งต้นของงานนี้)
-2. Clone repo ของตัวเองลงเครื่อง
+2. Clone repo ของตัวเองลงเครื่อง (login GitHub ก่อน ดู [ตั้งค่าครั้งแรก](#ตั้งค่าครั้งแรก-ทุก-os))
 3. **ทำเหมือน repo เป็น public เสมอ**: ห้าม commit ไฟล์ `.env` หรือ key ใด ๆ เด็ดขาด ถึง repo จะ private แต่ key ที่หลุดเข้า git แล้วอยู่ในประวัติตลอด และวันหนึ่งเราอาจเปิด repo เป็น portfolio
 4. **ไม่ต้องตั้ง branch protection** (repo private แบบฟรีตั้งไม่ได้) check `rules` และ `secrets` (และ `ci` ที่เราเขียนเองในขั้น 6) รันทุก PR อยู่แล้ว กฎคือ **merge เมื่อ check เขียวทุกตัวเท่านั้น** และห้าม push เข้า `main` ตรง ไม่มีอะไรบล็อก แต่พี่ดูจากประวัติ PR ได้
 
@@ -35,7 +35,7 @@ Starter มีแค่ **โครงและตัวอย่าง** (modul
 
 ## สิ่งที่ต้องลงในเครื่อง
 
-ต้องมี 6 อย่าง: **Git, GitHub CLI (`gh`), Node.js 24 (มี npm มาด้วย), Python 3.12 (มี pip และ venv), Docker Desktop** และ editor (แนะนำ VS Code)
+ต้องมี 5 อย่าง: **Git, Node.js 24 (มี npm มาด้วย), Python 3.12 (มี pip และ venv), Docker Desktop** และ editor (แนะนำ VS Code)
 
 > **Windows: ใช้ WSL2 (Ubuntu)** คำสั่งทั้งหมดใน repo นี้เป็นแบบ bash (`cp`, `(cd ... && ...)`, ไฟล์ `.sh`) ใช้ใน PowerShell ไม่ได้
 > 1. เปิด PowerShell แบบ Administrator: `wsl --install` แล้วรีสตาร์ทเครื่อง ตั้ง username/password ของ Ubuntu
@@ -47,7 +47,7 @@ Starter มีแค่ **โครงและตัวอย่าง** (modul
 
 ```bash
 # Homebrew (ถ้ายังไม่มี): ดูคำสั่งที่ brew.sh
-brew install git gh python@3.12
+brew install git python@3.12
 brew install --cask docker                 # แล้วเปิดแอป Docker ครั้งแรก กดยอมรับเงื่อนไข
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
 # ปิดแล้วเปิด terminal ใหม่ จากนั้นใน folder ของ repo:
@@ -58,7 +58,6 @@ nvm install                                # อ่าน .nvmrc ได้ Node 
 
 ```bash
 sudo apt update && sudo apt install -y git curl
-sudo apt install -y gh                     # ถ้าไม่เจอ ดูวิธีลงที่ cli.github.com
 sudo apt install -y python3.12 python3.12-venv   # Ubuntu 24.04 มี 3.12 อยู่แล้ว
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
 # ปิดแล้วเปิด terminal ใหม่ จากนั้นใน folder ของ repo:
@@ -72,14 +71,20 @@ Docker: บน WSL ใช้ Docker Desktop ฝั่ง Windows (ข้าง�
 ```bash
 git config --global user.name "ชื่อเรา"
 git config --global user.email "อีเมลที่ใช้กับ GitHub"
-gh auth login                              # เลือก GitHub.com → HTTPS → login ผ่าน browser
 ```
+
+**Login GitHub** (ต้องทำก่อน clone เพราะ repo เป็น private และ GitHub ไม่รับรหัสผ่านใน terminal):
+
+1. เปิด VS Code (Windows: ให้ต่อกับ WSL ก่อน) กด `Cmd/Ctrl+Shift+P` → **Git: Clone** → **Clone from GitHub**
+2. กด Allow แล้ว login ใน browser จากนั้นเลือก repo ของตัวเอง
+3. หลังจากนี้ใช้ `git push` ใน terminal **ของ VS Code** ได้เลย
+
+ไม่ได้ใช้ VS Code หรือวิธีนี้ไม่ผ่าน: ลง GitHub CLI (cli.github.com) แล้วรัน `gh auth login` เลือก GitHub.com → HTTPS → login ผ่าน browser
 
 ### เช็กว่าครบ
 
 ```bash
 git --version        # มีเลขเวอร์ชันก็พอ
-gh --version
 node -v              # ต้องขึ้น v24.x
 npm -v               # ต้อง 11 ขึ้นไป
 python3.12 --version # ต้องขึ้น 3.12.x
