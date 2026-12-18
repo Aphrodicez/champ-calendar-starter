@@ -1,0 +1,5 @@
+8781ec8dd8e264f4332b394af30b7750af8f0c4908dace411f8a387410ac567f  .github/workflows/rules.yml
+183cc7911bbc36c3b26f9b88398e417a3574a33868736b4d311b3aa8a22bca23  apps/api/.oxlintrc.json
+55c321cf8ee715cc9c5300e812be2786c32c84ac3213ba357c4c30199fae9152  apps/api/scripts/check-lint-rules.sh
+2a121c43cd41b62ec40f3dc7252940dae5d6e05213aaac7a0d04f23a3677cd46  apps/web/eslint.config.mjs
+38533500c8c1f0306683b60e5fa5359cae5816b19d6beaa9b23aefd23925095a  scripts/check-rules-hash.sh

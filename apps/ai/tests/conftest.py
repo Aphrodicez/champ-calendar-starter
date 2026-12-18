@@ -4,7 +4,7 @@ from fastapi.testclient import TestClient
 from app.main import create_app
 from app.settings import Settings
 
-SECRET = "test-secret-1234567890"
+SECRET = "test-only-not-a-real-secret"  # gitleaks:allow
 
 
 @pytest.fixture
