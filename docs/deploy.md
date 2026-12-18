@@ -96,4 +96,4 @@ curl https://<ai>.onrender.com/health
 | 503 | ไปถึง AI แล้ว แต่ Gemini ไม่ตอบ: ดู Logs ของ service **AI** ต่อ |
 | ต่อไม่ได้ / timeout | service AI ยังไม่ Live หรือเพิ่งตื่น |
 
-ถ้า Gemini ตอบ `400 INVALID_ARGUMENT` มักเป็น `GEMINI_API_KEY` ผิดหรือก๊อปมาไม่ครบ, `403` key ไม่มีสิทธิ์, `404` ชื่อ `GEMINI_MODEL` ผิด แก้ env แล้วรอ deploy ใหม่ขึ้น **Live** ก่อนลองอีกครั้ง
+ถ้า Gemini ตอบ `400 INVALID_ARGUMENT` มักเป็น `GEMINI_API_KEY` ผิดหรือก๊อปมาไม่ครบ, `403` key ไม่มีสิทธิ์, `404` ชื่อ `GEMINI_MODEL` ผิด, `503 UNAVAILABLE` Google ไม่ว่างชั่วคราว ไม่ต้องแก้อะไร รอแล้วลองใหม่ ถ้าเป็นกรณีอื่นให้แก้ env แล้วรอ deploy ใหม่ขึ้น **Live** ก่อนลองอีกครั้ง
