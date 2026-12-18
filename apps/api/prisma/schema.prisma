@@ -1,0 +1,17 @@
+// โมเดลตัวอย่าง: Note ไม่ผูกกับ user และไม่ใช่โจทย์ของน้อง
+// ดูเป็นแบบอย่าง แล้วเพิ่ม User กับ Event ของตัวเองในขั้น 2
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Note {
+  id        Int      @id @default(autoincrement())
+  title     String
+  body      String?
+  createdAt DateTime @default(now())
+}
