@@ -13,6 +13,9 @@
    - รับ `{ text, now, timezone }` เช่น `now = "2026-12-18T10:00:00+07:00"`, `timezone = "Asia/Bangkok"`
    - ส่งให้ Gemini พร้อมวันที่ปัจจุบัน (ไม่อย่างนั้น AI ไม่รู้ว่า "พรุ่งนี้" คือวันไหน)
    - ขอผลเป็น **JSON ตาม schema** (structured output) ได้รายการ event
+   - ใช้ package `google-genai` (`uv add google-genai`) ส่ง Pydantic model เป็น `response_schema` ได้เลย
+   - ชื่อรุ่นอ่านจาก env `GEMINI_MODEL` (ค่าตั้งต้น `gemini-flash-latest` ชี้รุ่นล่าสุดเสมอ) อย่าเขียนชื่อรุ่นตายตัวในโค้ด
+   - เคล็ดลับ: ให้ AI ตอบเป็น**เวลาท้องถิ่น** (`2026-12-19T14:00`) แล้วแปลงเป็น UTC ด้วยโค้ด Python ที่ test ได้ อย่าให้ AI คิดเลขเขตเวลาเอง
    - ตรวจผลด้วย Pydantic ก่อนส่งกลับ
 2. Error: ไม่มี key หรือ Gemini ล่ม → 503 `{ "code": "AI_UNAVAILABLE" }`, โควตาหมด → 429 `{ "code": "AI_QUOTA_EXCEEDED" }`
 3. pytest โดย mock Gemini (ห้ามเรียกจริงใน test)

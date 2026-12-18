@@ -16,7 +16,7 @@
 
 ## ทำอะไร: Swagger
 
-1. ติดตั้ง `@nestjs/swagger` แล้วเปิดที่ `/docs` ใน `main.ts`
+1. ติดตั้ง `@nestjs/swagger` แล้วเปิดที่ `/docs` ใน `main.ts` (ลง package ใหม่แล้วต้อง `docker compose up -d --build api` ไม่อย่างนั้น container หา package ไม่เจอ)
 2. เปิด CLI plugin ใน `nest-cli.json` (หรือใส่ decorator เอง) ให้ body และ response แสดง schema
 3. เริ่มจาก `Note` ก่อน แล้วค่อย `events`
 4. ทุก endpoint มี: คำอธิบายสั้น, schema ของ request/response, error ที่เป็นไปได้ (400/404)
@@ -28,6 +28,8 @@
 2. **ลองเรียก `http://localhost:3001/events` ตรง ๆ จาก Client Component** แล้วเปิด DevTools → Console จะเจอ error CORS
 3. อ่าน [docs/cors-and-proxy.md](../cors-and-proxy.md) แล้วเปลี่ยนไปเรียก `/backend/events` แทน
 4. หลังบันทึกแล้วหน้าแสดงข้อมูลใหม่ทันที
+
+> Playwright: `getByRole('alert')` เจอตัวประกาศเปลี่ยนหน้าของ Next ด้วย ให้กรองด้วยข้อความ เช่น `getByRole('alert').filter({ hasText: '...' })`
 
 ## Checklist
 

@@ -27,10 +27,10 @@ jobs:
         with:
           node-version-file: .nvmrc
       - run: npm ci
-      # TODO: typecheck, unit test, build
+      # TODO: build (ต้องมาก่อน typecheck: สร้าง Prisma client), typecheck, unit test
 
   web:
-    # TODO: เหมือน api แต่ของ apps/web (build ต้องมี API_URL)
+    # TODO: เหมือน api แต่ของ apps/web: typecheck, npm test (Vitest), build (ต้องมี API_URL)
 
   ai:
     # TODO: ใช้ astral-sh/setup-uv แล้วรัน pytest
@@ -53,7 +53,7 @@ Playwright **ไม่ต้องรันใน CI** (รันในเคร
 
 ## Checklist
 
-- [ ] check `ci` เขียวบน PR และตั้งเป็น required ใน branch protection
+- [ ] check `ci` เขียวบน PR ก่อน merge ทุกครั้ง
 - [ ] เปิดเว็บจริง สมัคร → login → เพิ่ม event → ใช้ AI ได้
 - [ ] ตั้ง env ครบทุกที่ และไม่มีค่าไหนอยู่ใน git
 - [ ] เปิดเว็บหลังทิ้งไว้ 20 นาที เห็นแถบ "ระบบกำลังเปิด" แล้วใช้ได้ภายใน 1–2 นาที

@@ -26,10 +26,10 @@ Starter มีแค่ **โครงและตัวอย่าง** (modul
 
 1. กดปุ่ม **Use this template → Create a new repository** ที่หน้า repo นี้
    - Owner: บัญชีของตัวเอง, ชื่อ: `champ-calendar` (หรือชื่ออื่นก็ได้)
-   - **Public** (แนะนำ ใช้เป็น portfolio ได้) หรือ Private ก็ได้
+   - **Private** (ค่าตั้งต้นของงานนี้)
 2. Clone repo ของตัวเองลงเครื่อง
-3. **Repo ของเราเป็น public**: ใครก็เห็นโค้ดได้ ห้าม commit ไฟล์ `.env` หรือ key ใด ๆ เด็ดขาด
-4. หลัง PR แรกรัน check `rules` แล้ว (ขั้น 0) ตั้ง branch protection ให้ `main` (Settings → Branches → Add rule): ต้องผ่าน check `rules` และ `secrets` ก่อน merge (GitHub ให้เลือกได้เฉพาะ check ที่เคยรันแล้ว)
+3. **ทำเหมือน repo เป็น public เสมอ**: ห้าม commit ไฟล์ `.env` หรือ key ใด ๆ เด็ดขาด ถึง repo จะ private แต่ key ที่หลุดเข้า git แล้วอยู่ในประวัติตลอด และวันหนึ่งเราอาจเปิด repo เป็น portfolio
+4. **ไม่ต้องตั้ง branch protection** (repo private แบบฟรีตั้งไม่ได้) check `rules` และ `secrets` (และ `ci` ที่เราเขียนเองในขั้น 6) รันทุก PR อยู่แล้ว กฎคือ **merge เมื่อ check เขียวทุกตัวเท่านั้น** และห้าม push เข้า `main` ตรง ไม่มีอะไรบล็อก แต่พี่ดูจากประวัติ PR ได้
 
 > repo ที่สร้างจาก template ไม่ผูกกับ repo ของพี่ ถ้าพี่แก้ starter ทีหลัง ดูวิธีรับของใหม่ใน [docs/git-workflow.md](docs/git-workflow.md#รับของใหม่จาก-starter) ส่วน docs ฉบับล่าสุดอ่านได้เสมอที่ [repo starter](https://github.com/Aphrodicez/champ-calendar-starter)
 
@@ -67,6 +67,16 @@ npm run dev                   # เปิด http://localhost:3000
 เปิด http://localhost:3000/notes ต้องเห็นโน้ตตัวอย่าง 3 อัน ลองกดสลับภาษาบน Navbar และย่อจอให้แคบดู hamburger menu
 
 > Postgres ของเราใช้พอร์ต **5433** บนเครื่อง (ไม่ใช่ 5432) กันชนกับ Postgres ที่อาจลงไว้แล้ว
+
+## ปัญหาที่เจอบ่อย
+
+| อาการ | ทำอย่างไร |
+|---|---|
+| ลง package ใหม่ใน `apps/api` (`npm i ...`) แล้ว container ขึ้น `Cannot find module` | `docker compose up -d --build api` (container ใช้ `node_modules` ใน image ของมันเอง ต้อง build ใหม่) |
+| แก้ `schema.prisma` แล้ว API ยังไม่รู้จัก field ใหม่ | `npm run db:migrate -- --name <ชื่อ>` ใน `apps/api` แล้ว `docker compose restart api` |
+| AI (Claude Code, Codex ฯลฯ) รัน `npm run db:reset` แล้ว Prisma ไม่ยอม | ตั้งใจให้เป็นแบบนั้น: Prisma กันไม่ให้ AI ล้าง DB เอง ให้รันคำสั่งนี้เองในเทอร์มินัล |
+| `gh pr create` ไปเปิด PR ที่ repo starter | `gh repo set-default <ชื่อเรา>/<ชื่อ repo>` (เกิดหลังเพิ่ม remote `upstream`) |
+| check `secrets` แดง | ดู [docs/git-workflow.md](docs/git-workflow.md#check-secrets-แดง) |
 
 ### คำสั่งที่ใช้บ่อย
 

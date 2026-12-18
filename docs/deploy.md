@@ -35,6 +35,8 @@
 
 ## 4. Web: Vercel
 
+> repo ต้องอยู่ใน**บัญชีส่วนตัว**: Vercel แบบฟรี deploy อัตโนมัติจาก repo private ที่อยู่ใน organization ไม่ได้
+
 1. vercel.com → Add New Project → repo ของเรา
 2. Root Directory: `apps/web`
 3. Environment: `API_URL` = URL ของ API จากข้อ 3

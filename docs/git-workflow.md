@@ -47,6 +47,24 @@ git push --force-with-lease
 
 `git reflog` จำทุกตำแหน่งที่ HEAD เคยอยู่ commit แทบไม่มีวันหายจริง
 
+## check `secrets` แดง
+
+gitleaks สแกน **ทุก commit ใน PR** ไม่ใช่แค่ไฟล์ล่าสุด แก้ไฟล์แล้ว commit ใหม่ check ก็ยังแดง เพราะค่านั้นยังอยู่ใน commit ก่อนหน้า
+
+1. ดูใน log ของ check ว่าเจอที่ไฟล์ไหน บรรทัดไหน
+2. **ถ้าเป็น key จริง: เปลี่ยน key ทิ้งก่อน** (ที่ Google AI Studio, Neon ฯลฯ) ถือว่าหลุดแล้ว
+3. ถ้าเป็นค่าปลอมใน test: เปลี่ยนเป็นค่าที่ดูออกว่าปลอม เช่น `'x'.repeat(32)`
+4. เขียน branch ใหม่ให้ค่านั้นหายจากทุก commit (PR ยังไม่ merge เท่านั้น):
+
+```bash
+git fetch origin
+git reset --soft origin/main     # รวมงานทั้ง branch กลับมาเป็นไฟล์ที่ยังไม่ commit
+git commit -m "step N: ..."      # commit เดียว ไม่มีค่าเก่าแล้ว
+git push --force-with-lease
+```
+
+ถ้า merge เข้า `main` ไปแล้ว ข้อ 2 สำคัญที่สุด แล้วบอกพี่
+
 ## รับของใหม่จาก starter
 
 repo ของเราสร้างจาก template จึงไม่ผูกกับ starter ถ้าพี่ประกาศว่าแก้ starter:
@@ -58,6 +76,7 @@ repo ของเราสร้างจาก template จึงไม่ผ�
 
 ```bash
 git remote add upstream https://github.com/Aphrodicez/champ-calendar-starter.git   # ครั้งแรกครั้งเดียว
+gh repo set-default <ชื่อเรา>/<ชื่อ repo>   # ครั้งแรกครั้งเดียว: ไม่อย่างนั้น gh pr create จะไปเปิด PR ที่ starter
 git fetch upstream
 git switch -c sync-starter
 git checkout upstream/main -- docker-compose.yml     # เอาเฉพาะไฟล์ที่ต้องการ

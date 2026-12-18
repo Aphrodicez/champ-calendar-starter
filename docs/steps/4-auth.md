@@ -14,6 +14,8 @@
 2. Guard ที่อ่าน JWT จาก cookie **หรือ** header `Authorization: Bearer` (ไว้ทดสอบใน Swagger/Postman)
 3. Events ทั้งหมดต้อง login และ service เช็กว่าเป็นเจ้าของ: ไม่ login → 401, ไม่ใช่ของตัวเอง → 403
 4. หน้าเว็บ: หน้า sign up / login, ปุ่ม logout ใน Navbar, ยังไม่ login แล้วเข้า `/calendar` ให้พาไปหน้า login
+   - Next 16 ใช้ไฟล์ `src/proxy.ts` (export function `proxy`) แทน `middleware.ts` ที่ tutorial เก่าพูดถึง ดู `node_modules/next/dist/docs/`
+   - cookie ปลอมผ่าน proxy ได้ ถ้า API ตอบ 401 หน้าเว็บต้องพาไป login อีกที
 5. Swagger: `addBearerAuth()` ก็อป JWT จาก response ของ login (หรือจาก cookie) มาวางที่ปุ่ม Authorize
 
 ## กฎ (จาก GUIDELINE)

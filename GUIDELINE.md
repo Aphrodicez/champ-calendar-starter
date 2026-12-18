@@ -46,7 +46,9 @@ API อ่าน `process.env` ได้เฉพาะใน `apps/api/src/conf
 
 ## 5. ห้าม commit secret
 
-`.env`, API key, รหัสผ่าน, token ห้ามอยู่ใน git **repo ของเราเป็น public** ถ้าหลุดไปแล้ว การลบใน commit ใหม่ไม่ช่วย ต้อง **เปลี่ยน key ทิ้งทันที**
+`.env`, API key, รหัสผ่าน, token ห้ามอยู่ใน git **ทำเหมือน repo เป็น public เสมอ** แม้ตั้งเป็น private ถ้าหลุดไปแล้ว การลบใน commit ใหม่ไม่ช่วย ต้อง **เปลี่ยน key ทิ้งทันที**
+
+ค่าลับปลอมใน test ให้เขียนแบบที่ดูออกว่าปลอม เช่น `'x'.repeat(32)` ไม่อย่างนั้น gitleaks จะคิดว่าเป็น key จริง (`gitleaks:allow` ใช้ได้เฉพาะค่าปลอมใน test ห้ามใช้ซ่อนของจริง)
 
 **ใครจับ:** gitleaks ใน CI
 
@@ -85,12 +87,13 @@ API อ่าน `process.env` ได้เฉพาะใน `apps/api/src/conf
 - เก็บเวลาเป็น **UTC** แสดงเป็น **เวลาไทย**
 - ทุกหน้าที่โหลดข้อมูลมี 3 สถานะ: **กำลังโหลด (skeleton)**, **ว่าง**, **error**
 - ใช้ได้ทั้งจอ **375px** และ **1280px**
+- ดึงข้อมูลใน Client Component: เรียก `setState` ใน `.then` ของ fetch พร้อมตัวแปร `active` กันผลเก่ามาทับ (lint `react-hooks/set-state-in-effect` ไม่ยอมให้ `setState` ตรง ๆ ใน `useEffect` ตามที่ tutorial หลายที่สอน) หรือดึงใน Server Component แทน
 - ฟอร์มมี `<label>` ทุกช่อง (Playwright ก็หาจาก label ด้วย)
 
 ## 11. Git
 
 - 1 ขั้น = 1 branch = 1 PR เข้า `main` ของ repo ตัวเอง
-- ห้าม push เข้า `main` ตรง
+- ห้าม push เข้า `main` ตรง และ merge เมื่อ check เขียวทุกตัวเท่านั้น (ไม่มี branch protection บล็อก เป็นกฎที่พี่ตรวจจากประวัติ)
 - Merge แบบ **squash**
 - ก่อนขอ review ให้ **rebase บน `main`** ล่าสุด
 - ดู [docs/git-workflow.md](docs/git-workflow.md)
@@ -100,3 +103,4 @@ API อ่าน `process.env` ได้เฉพาะใน `apps/api/src/conf
 - **ต้องอธิบายได้ทุกบรรทัด** ตอนคุยจบพี่จะชี้บรรทัดแล้วถาม และให้แก้สด
 - AI ต้องทำตามกฎในไฟล์นี้ด้วย (อยู่ใน [AGENTS.md](AGENTS.md) แล้ว)
 - ห้ามเอาโค้ดหรือข้อมูลของบริษัทไปใส่ใน AI แบบฟรี ถ้าบริษัทยังไม่อนุญาต
+- คำสั่งที่ลบข้อมูล เช่น `npm run db:reset` ให้รันเองในเทอร์มินัล Prisma จะไม่ยอมถ้า AI เป็นคนสั่ง
