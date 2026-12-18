@@ -35,7 +35,7 @@ create(@Body() dto: CreateEventDto, @CurrentUser() user: User) {
 ใช้ type จริง หรือ `unknown` แล้วตรวจก่อนใช้
 
 **ทำไม:** `any` ปิดการตรวจของ TypeScript บั๊กจะไปโผล่ตอนรันแทนตอนเขียน
-**ใครจับ:** lint ทั้ง `apps/api` และ `apps/web`
+**ใครจับ:** lint ทั้ง `apps/api` และ `apps/ui`
 
 ## 4. อ่าน env ที่เดียว
 
@@ -82,7 +82,7 @@ API อ่าน `process.env` ได้เฉพาะใน `apps/api/src/conf
 
 ## 10. หน้าเว็บ
 
-- ข้อความทุกตัวบนหน้าอยู่ใน `apps/web/messages/th.json` และ `en.json` ห้ามเขียนข้อความตรง ๆ ใน component
+- ข้อความทุกตัวบนหน้าอยู่ใน `apps/ui/messages/th.json` และ `en.json` ห้ามเขียนข้อความตรง ๆ ใน component
 - API ตอบ error เป็น **รหัส** เช่น `EVENT_NOT_FOUND` แล้วหน้าเว็บแปลเป็นภาษาที่ผู้ใช้เลือก
 - เก็บเวลาเป็น **UTC** แสดงเป็น **เวลาไทย**
 - ทุกหน้าที่โหลดข้อมูลมี 3 สถานะ: **กำลังโหลด (skeleton)**, **ว่าง**, **error**

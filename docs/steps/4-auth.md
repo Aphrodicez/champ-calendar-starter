@@ -28,7 +28,7 @@
 ## Checklist
 
 - [ ] Playwright: สมัคร → login → เพิ่ม event → เห็น
-- [ ] ลองแบบ production ในเครื่อง: ปิด `npm run dev` ก่อน แล้ว `npm run build && npm start` ใน `apps/web` เปิดหน้า login แล้ว login ต้องไปถึงปฏิทิน
+- [ ] ลองแบบ production ในเครื่อง: ปิด `npm run dev` ก่อน แล้ว `npm run build && npm start` ใน `apps/ui` เปิดหน้า login แล้ว login ต้องไปถึงปฏิทิน
 - [ ] Playwright: **B แก้/ลบ event ของ A ได้ 403** (ใช้ `request` ยิงตรง ไม่ใช่กดปุ่ม)
 - [ ] Playwright: response ของ `/auth/me` ไม่มี `passwordHash`
 - [ ] Swagger: endpoint ที่ต้อง login ไม่ใส่ token ได้ 401 ใส่แล้วได้ 200

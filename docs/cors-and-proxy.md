@@ -26,7 +26,7 @@ app.enableCors({ origin: env.WEB_URL, credentials: true });
 
 ## ทางแก้ 2: proxy ผ่าน Next (โปรเจกต์นี้ใช้ทางนี้)
 
-`apps/web/next.config.ts` มี rewrite ไว้แล้ว:
+`apps/ui/next.config.ts` มี rewrite ไว้แล้ว:
 
 ```
 browser → https://เว็บเรา/backend/events → (Next ส่งต่อ) → https://api.onrender.com/events

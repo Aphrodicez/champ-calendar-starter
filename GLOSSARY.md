@@ -8,7 +8,7 @@
 
 | คำ | ความหมาย |
 |---|---|
-| **Navbar** 📁 | แถบเมนูด้านบน (`apps/web/src/components/Navbar.tsx`) |
+| **Navbar** 📁 | แถบเมนูด้านบน (`apps/ui/src/components/Navbar.tsx`) |
 | **Hamburger menu** 📁 | ปุ่ม ☰ บนมือถือ กดแล้วเมนูโผล่ |
 | **Sidebar** | แถบเมนูด้านข้าง มักอยู่บน desktop |
 | **Modal / Dialog** | กล่องที่ลอยกลางจอ บังเนื้อหาข้างหลัง ต้องปิดก่อนทำอย่างอื่น |

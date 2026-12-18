@@ -50,19 +50,19 @@ openssl rand -hex 32
 
 > Render ฟรีให้ชั่วโมงรวม 750 ชม./เดือน ต่อ workspace ใช้ร่วมกันทั้ง API และ AI ทั้งสองตัวหลับเมื่อไม่มีคนใช้ จึงไม่เกิน
 
-## 4. Web: Vercel
+## 4. UI: Vercel
 
 > repo ต้องอยู่ใน**บัญชีส่วนตัว**: Vercel แบบฟรี deploy อัตโนมัติจาก repo private ที่อยู่ใน organization ไม่ได้
 
 ทำหลัง Render (ข้อ 3) จะได้มี URL ของ API ไปใส่เลย
 
 1. vercel.com → Add New → Project → เลือก repo ของเรา
-2. Vercel จะเห็นว่ามีหลายแอป (`ai`, `api`, `web`) แล้วเสนอ **Services** ให้รวมเป็นโปรเจกต์เดียว **ไม่ต้องใช้** เพราะ `ai` กับ `api` อยู่บน Render แล้ว ให้เลื่อนหาแถว **`web` (Next.js)** แล้วกด **Import single project** ที่แถวนั้น (ห้ามกดที่ `ai` หรือ `api`)
+2. Vercel จะเห็นว่ามีหลายแอป (`ai`, `api`, `ui`) แล้วเสนอ **Services** ให้รวมเป็นโปรเจกต์เดียว **ไม่ต้องใช้** เพราะ `ai` กับ `api` อยู่บน Render แล้ว ให้เลื่อนหาแถว **`ui` (Next.js)** แล้วกด **Import single project** ที่แถวนั้น (ห้ามกดที่ `ai` หรือ `api`)
 3. ตรวจในหน้าถัดไป:
 
 | ช่อง | ค่า |
 |---|---|
-| Root Directory | `apps/web` |
+| Root Directory | `apps/ui` |
 | Framework Preset | Next.js |
 | Build / Install / Output | ปล่อยค่าเดิม |
 | Environment Variables | `API_URL` = URL ของ API จากข้อ 3 เช่น `https://xxx-api.onrender.com` (ไม่มี `/` ปิดท้าย) |

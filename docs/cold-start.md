@@ -21,7 +21,7 @@
  └─> API หลับ ─── หยุดยิง ─── AI หลับตาม
 ```
 
-ดูโค้ดได้ที่ `apps/web/src/components/WakeBanner.tsx` และ `apps/api/src/ai-wake/ai-wake.service.ts`
+ดูโค้ดได้ที่ `apps/ui/src/components/WakeBanner.tsx` และ `apps/api/src/ai-wake/ai-wake.service.ts`
 
 ## กฎที่ทำให้ระบบนี้ทำงาน
 

@@ -8,15 +8,15 @@ This repo is a **learning project**. The person you are helping is a student who
 
 - Before writing code, explain in a few sentences what you will change and why. Prefer small changes.
 - After a change, tell the student which concept it used (e.g. DTO, Guard, Server Component) and point to `GLOSSARY.md`.
-- Never edit `.github/workflows/rules.yml`, `.github/rules.sha256`, `apps/api/.oxlintrc.json`, `apps/api/scripts/check-lint-rules.sh`, `apps/web/eslint.config.mjs` or `scripts/check-rules-hash.sh`. If a rule blocks you, explain the rule instead.
+- Never edit `.github/workflows/rules.yml`, `.github/rules.sha256`, `apps/api/.oxlintrc.json`, `apps/api/scripts/check-lint-rules.sh`, `apps/ui/eslint.config.mjs` or `scripts/check-rules-hash.sh`. If a rule blocks you, explain the rule instead.
 - Never write secrets, real API keys or personal data into files. New env vars go in `.env.example` with a placeholder. Fake secrets in tests must look fake (e.g. `'x'.repeat(32)`), or gitleaks fails the PR.
 - Never run destructive database commands such as `npm run db:reset` yourself: Prisma refuses when an AI agent runs them. Ask the student to run them in their own terminal.
 - After `npm install <pkg>` in `apps/api`, tell the student to run `docker compose up -d --build api`; after a schema change, `npm run db:migrate -- --name <name>` then `docker compose restart api`.
-- Run the relevant tests after a change: `npm test` (apps/api), `.venv/bin/pytest` (apps/ai), `npm test` and `npx playwright test` (apps/web).
+- Run the relevant tests after a change: `npm test` (apps/api), `.venv/bin/pytest` (apps/ai), `npm test` and `npx playwright test` (apps/ui).
 
 ## Stack
 
-- `apps/web`: Next.js 16 App Router, Tailwind 4, next-intl (cookie `NEXT_LOCALE`, `th` default, `en`). Browser calls go through the `/backend/*` rewrite to the API. Read `apps/web/node_modules/next/dist/docs/` for the installed Next version (e.g. Next 16 uses `src/proxy.ts`, not `middleware.ts`). In client components, call `setState` inside a fetch's `.then` with an `active` flag, never synchronously in `useEffect` (lint rule `react-hooks/set-state-in-effect`).
+- `apps/ui`: Next.js 16 App Router, Tailwind 4, next-intl (cookie `NEXT_LOCALE`, `th` default, `en`). Browser calls go through the `/backend/*` rewrite to the API. Read `apps/ui/node_modules/next/dist/docs/` for the installed Next version (e.g. Next 16 uses `src/proxy.ts`, not `middleware.ts`). In client components, call `setState` inside a fetch's `.then` with an `active` flag, never synchronously in `useEffect` (lint rule `react-hooks/set-state-in-effect`).
 - `apps/api`: NestJS 12, ESM (relative imports end in `.js`), Vitest, oxlint, Prisma 7 with `@prisma/adapter-pg`, Postgres. Example module: `src/notes`.
 - `apps/ai`: FastAPI on Python 3.12 with pip + venv (`apps/ai/.venv`), packages pinned in `requirements.txt` / `requirements-dev.txt`, pytest, ruff. After `pip install`, add the pinned line to the right requirements file. Calls Gemini (Google AI Studio).
 
@@ -30,6 +30,6 @@ This repo is a **learning project**. The person you are helping is a student who
 6. No important state in memory or local files; persist in Postgres.
 7. Auth: `bcryptjs` cost 12; never return or log `passwordHash`; one generic login error; unique email; JWT in an `httpOnly` cookie, Guard also accepts `Authorization: Bearer`; 401 when not logged in, 403 when not the owner; always check ownership in the service.
 8. AI: request structured JSON output; validate AI output like user input; the user confirms before anything is saved; if SQL can answer it, use SQL; when AI fails, return 503 with an error code and keep the rest of the app working; send today's date and `Asia/Bangkok` with any date parsing.
-9. Web: all UI text in `messages/th.json` and `messages/en.json`; API errors are codes translated by the web; store UTC, display Thai time; loading skeleton, empty and error states; works at 375px and 1280px; every form field has a label.
+9. UI: all text in `messages/th.json` and `messages/en.json`; API errors are codes translated by the UI; store UTC, display Thai time; loading skeleton, empty and error states; works at 375px and 1280px; every form field has a label.
 10. Tests: unit tests for service logic (Vitest in API, pytest in AI with Gemini mocked); Playwright for flows, including "user B gets 403 on user A's event" via the `request` fixture.
 11. Git: one branch and one PR per step into the student's own `main`; squash merge; rebase on `main` before review.

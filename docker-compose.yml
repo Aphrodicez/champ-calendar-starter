@@ -1,5 +1,5 @@
 # รันทั้งระบบฝั่ง backend ในเครื่อง:  docker compose up
-# หน้าเว็บรันแยก:  cd apps/web && npm run dev
+# หน้าเว็บรันแยก:  cd apps/ui && npm run dev
 # ค่าด้านล่างใช้ในเครื่องเท่านั้น ห้ามใช้กับของจริง
 
 services:

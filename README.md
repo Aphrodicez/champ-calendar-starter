@@ -15,7 +15,7 @@ Starter สำหรับ Sprint 0 ของ ChAMP Dev: แต่ละคน�
 ## ในนี้มีอะไร
 
 ```
-apps/web   หน้าเว็บ   Next.js + Tailwind + next-intl (ไทย/อังกฤษ)   → deploy ที่ Vercel
+apps/ui    หน้าเว็บ   Next.js + Tailwind + next-intl (ไทย/อังกฤษ)   → deploy ที่ Vercel
 apps/api   API หลัก   NestJS + Prisma + Postgres                   → deploy ที่ Render (Docker)
 apps/ai    AI service FastAPI (Python) เรียก Gemini                 → deploy ที่ Render (Docker)
 ```
@@ -96,7 +96,7 @@ docker run --rm hello-world   # ต้องเห็น "Hello from Docker!" �
 cp .env.example .env                      # คำสั่ง test/migrate/seed ในเครื่องต้องใช้ไฟล์นี้
 (cd apps/api && npm install)              # สำหรับรัน test และคำสั่ง db ในเครื่อง
 (cd apps/ai && python3.12 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt)
-(cd apps/web && npm install && npx playwright install chromium)
+(cd apps/ui && npm install && npx playwright install chromium)
 ```
 
 > **venv ของ Python:** `.venv` ใน `apps/ai` คือที่เก็บ package ของโปรเจกต์นี้ แยกจากเครื่อง ก่อนรัน `pytest`, `ruff` หรือ `pip install` ทุกครั้งต้องเปิดใช้ก่อน: `cd apps/ai && source .venv/bin/activate` (หน้า terminal จะขึ้น `(.venv)`) ปิด terminal แล้วต้องทำใหม่ ถ้าขึ้น `command not found: pytest` แปลว่ายังไม่ได้ activate
@@ -112,7 +112,7 @@ docker compose up             # เปิด Postgres + API (:3001) + AI (:8000)
 อีกหน้าต่างหนึ่ง:
 
 ```bash
-cd apps/web
+cd apps/ui
 npm run dev                   # เปิด http://localhost:3000
 ```
 
@@ -142,8 +142,8 @@ npm run dev                   # เปิด http://localhost:3000
 | ล้าง DB ในเครื่อง | `apps/api` | `npm run db:reset` |
 | test AI | `apps/ai` | `source .venv/bin/activate` แล้ว `pytest` |
 | lint AI | `apps/ai` | `source .venv/bin/activate` แล้ว `ruff check` |
-| Playwright | `apps/web` | `npx playwright test` (ดูทีละขั้น: `--ui`) |
-| อัดคลิกเป็น test | `apps/web` | `npx playwright codegen localhost:3000` |
+| Playwright | `apps/ui` | `npx playwright test` (ดูทีละขั้น: `--ui`) |
+| อัดคลิกเป็น test | `apps/ui` | `npx playwright codegen localhost:3000` |
 
 ## ขั้นตอนของ Sprint 0
 

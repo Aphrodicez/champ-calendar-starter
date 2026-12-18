@@ -29,8 +29,8 @@ jobs:
       - run: npm ci
       # TODO: build (ต้องมาก่อน typecheck: สร้าง Prisma client), typecheck, unit test
 
-  web:
-    # TODO: เหมือน api แต่ของ apps/web: typecheck, npm test (Vitest), build (ต้องมี API_URL)
+  ui:
+    # TODO: เหมือน api แต่ของ apps/ui: typecheck, npm test (Vitest), build (ต้องมี API_URL)
 
   ai:
     # TODO: ใช้ actions/setup-python (python-version-file: apps/ai/.python-version)
@@ -48,7 +48,7 @@ Playwright **ไม่ต้องรันใน CI** (รันในเคร
 | Postgres | Neon |
 | API | Render (Docker, `apps/api`, target `production`) |
 | AI | Render (Docker, `apps/ai`) |
-| Web | Vercel (root directory `apps/web`) |
+| UI | Vercel (root directory `apps/ui`) |
 
 ทุกเจ้าต่อกับ GitHub แล้ว deploy เองเมื่อ merge เข้า `main` (นี่คือ CD)
 

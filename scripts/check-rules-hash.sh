@@ -7,7 +7,7 @@ FILES=(
   .github/workflows/rules.yml
   apps/api/.oxlintrc.json
   apps/api/scripts/check-lint-rules.sh
-  apps/web/eslint.config.mjs
+  apps/ui/eslint.config.mjs
   scripts/check-rules-hash.sh
 )
 hash_all() { for f in "${FILES[@]}"; do shasum -a 256 "$f"; done; }

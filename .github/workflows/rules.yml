@@ -30,8 +30,8 @@ jobs:
           npm run lint
           scripts/check-lint-rules.sh
 
-      - name: Web lint
-        working-directory: apps/web
+      - name: UI lint
+        working-directory: apps/ui
         run: |
           npm ci
           npm run lint
