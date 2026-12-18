@@ -1,5 +1,3 @@
-<!-- PR นี้ต้องเปิดเข้า main ของ repo ตัวเอง ไม่ใช่ repo ของพี่ (เช็ก "base repository" ด้านบน) -->
-
 ## ทำอะไรไป
 
 <!-- สั้น ๆ 2–3 บรรทัด -->
@@ -8,7 +6,6 @@
 
 ## Checklist
 
-- [ ] base ของ PR คือ `main` ของ repo ตัวเอง
 - [ ] unit test ผ่าน (`npm test` ใน apps/api, `uv run pytest` ใน apps/ai)
 - [ ] รัน Playwright ในเครื่องแล้วผ่าน (แนบรูปผลรันด้านล่าง)
 - [ ] แนบรูปหน้าจอที่แก้ ทั้งกว้าง 375px (มือถือ) และ 1280px (desktop)

@@ -10,9 +10,7 @@ git switch -c step-3-events-api     # 1 ขั้น = 1 branch
 git push -u origin step-3-events-api
 ```
 
-เปิด PR บน GitHub **base repository = repo ของตัวเอง, base = `main`**
-
-> GitHub จะเลือก repo ของพี่ (upstream) เป็นปลายทางให้เอง ต้องเปลี่ยนทุกครั้ง หรือใช้ `gh pr create --repo <username ของเรา>/champ-calendar-starter`
+เปิด PR บน GitHub เข้า `main` (หรือ `gh pr create --base main`)
 
 Merge ด้วย **Squash and merge** แล้วลบ branch
 
@@ -49,18 +47,21 @@ git push --force-with-lease
 
 `git reflog` จำทุกตำแหน่งที่ HEAD เคยอยู่ commit แทบไม่มีวันหายจริง
 
-## ดึงของใหม่จาก starter
+## รับของใหม่จาก starter
 
-ถ้าพี่แก้ starter (เช่น แก้ docs) แล้วอยากได้มา:
+repo ของเราสร้างจาก template จึงไม่ผูกกับ starter ถ้าพี่ประกาศว่าแก้ starter:
+
+- **แก้ docs:** ไม่ต้องทำอะไร อ่านฉบับล่าสุดที่ repo starter ได้เลย
+- **แก้โค้ด:** พี่จะแปะ diff สั้น ๆ ในประกาศ ให้แก้ตามใน branch ใหม่แล้วเปิด PR ตามปกติ
+
+ถ้าอยากดึงทั้งไฟล์จาก starter (เช่น `docker-compose.yml`):
 
 ```bash
 git remote add upstream https://github.com/Aphrodicez/champ-calendar-starter.git   # ครั้งแรกครั้งเดียว
 git fetch upstream
 git switch -c sync-starter
-git merge upstream/main
-git push -u origin sync-starter
+git checkout upstream/main -- docker-compose.yml     # เอาเฉพาะไฟล์ที่ต้องการ
+git commit -m "sync docker-compose.yml from starter"
 ```
 
-แล้วเปิด PR เข้า `main` ของตัวเองตามปกติ
-
-> ปุ่ม **Sync fork** บน GitHub ใช้ไม่ได้เมื่อ `main` ตั้ง branch protection ไว้ (GitHub ตอบว่า required status checks are expected) จึงต้อง sync ผ่าน branch + PR แบบด้านบน
+> ห้ามใช้ `git merge upstream/main` ตรง ๆ: ประวัติของสอง repo ไม่ต่อกัน git จะถือว่าทุกไฟล์ชนกัน

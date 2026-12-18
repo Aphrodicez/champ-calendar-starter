@@ -4,7 +4,7 @@
 
 ## ทำอะไร
 
-1. ทำตาม "Fork แล้วต้องทำอะไรก่อน" ใน [README](../../README.md) ครบทุกข้อ
+1. ทำตาม "เริ่มต้น: สร้าง repo ของตัวเองจาก template" ใน [README](../../README.md)
 2. รัน `docker compose up` และ `npm run dev` ใน `apps/web` ให้เห็นหน้า `/notes`
 3. อ่านโค้ด module ตัวอย่าง `apps/api/src/notes` ตามลำดับ: `notes.controller.ts` → `notes.service.ts` → `dto/create-note.dto.ts` → `prisma/schema.prisma`
 4. ลองยิง API เอง: `curl localhost:3001/notes` และ `curl -X POST localhost:3001/notes -H 'Content-Type: application/json' -d '{"title":"ลอง"}'`
@@ -14,8 +14,7 @@
 
 ## Checklist
 
-- [ ] Actions เปิดแล้ว และ check `rules` เขียวบน PR แรก
-- [ ] PR อยู่ใน repo ของตัวเอง ไม่ได้ไปโผล่ที่ repo ของพี่
+- [ ] check `rules` และ `secrets` เขียวบน PR แรก
 - [ ] Branch protection ของ `main` ตั้งแล้ว
 
 ## ตอบใน PR

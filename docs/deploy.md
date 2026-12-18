@@ -11,7 +11,7 @@
 
 ## 2. AI: Render
 
-1. render.com → New → Web Service → เลือก fork ของเรา
+1. render.com → New → Web Service → เลือก repo ของเรา
 2. Root Directory: `apps/ai`, Runtime: Docker, Instance: Free
 3. Environment: `AI_SHARED_SECRET` (สุ่มยาว ๆ), `GEMINI_API_KEY`
 4. Health Check Path: `/health`
@@ -19,7 +19,7 @@
 
 ## 3. API: Render
 
-1. New → Web Service → fork เดิม
+1. New → Web Service → repo เดิม
 2. Root Directory: `apps/api`, Runtime: Docker, Instance: Free (Dockerfile ใช้ stage สุดท้าย `production` ให้เอง)
 3. Environment:
    - `DATABASE_URL` = ของ Neon
@@ -35,7 +35,7 @@
 
 ## 4. Web: Vercel
 
-1. vercel.com → Add New Project → fork ของเรา
+1. vercel.com → Add New Project → repo ของเรา
 2. Root Directory: `apps/web`
 3. Environment: `API_URL` = URL ของ API จากข้อ 3
 4. Deploy แล้วเอา URL ไปใส่ `WEB_URL` ของ API

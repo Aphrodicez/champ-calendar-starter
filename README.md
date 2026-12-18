@@ -22,14 +22,16 @@ apps/ai    AI service FastAPI (Python) เรียก Gemini                 �
 
 Starter มีแค่ **โครงและตัวอย่าง** (module `Note`) ส่วน login, ปฏิทิน, AI และทุกหน้าของโจทย์ เราเขียนเองทั้งหมด
 
-## Fork แล้วต้องทำอะไรก่อน
+## เริ่มต้น: สร้าง repo ของตัวเองจาก template
 
-1. **Fork** repo นี้เข้าบัญชีตัวเอง แล้ว clone ลงเครื่อง
-2. **เปิด Actions** ใน fork: แท็บ Actions → กดปุ่มเปิด (fork ปิดไว้ให้ตั้งแต่แรก)
-3. **ทุก PR ต้องเปิดเข้า `main` ของ repo ตัวเอง**: ตอนกด New pull request GitHub จะเลือก repo ของพี่ให้เป็นปลายทาง ต้องเปลี่ยน "base repository" เป็นของตัวเองทุกครั้ง
-   - ใช้ `gh` ให้ระบุ repo ตัวเองทุกครั้ง: `gh pr create --repo <username>/champ-calendar-starter --base main` (ถ้าไม่ระบุ `gh` จะพยายามเปิดที่ repo ของพี่)
-4. **Fork ของเราเป็น public**: ใครก็เห็นโค้ดได้ ห้าม commit ไฟล์ `.env` หรือ key ใด ๆ เด็ดขาด
-5. หลัง PR แรกรัน check `rules` แล้ว (ขั้น 0) ค่อยตั้ง branch protection ให้ `main` (Settings → Branches): ต้องผ่าน check `rules` และ `secrets` ก่อน merge (GitHub ให้เลือกได้เฉพาะ check ที่เคยรันแล้ว)
+1. กดปุ่ม **Use this template → Create a new repository** ที่หน้า repo นี้
+   - Owner: บัญชีของตัวเอง, ชื่อ: `champ-calendar` (หรือชื่ออื่นก็ได้)
+   - **Public** (แนะนำ ใช้เป็น portfolio ได้) หรือ Private ก็ได้
+2. Clone repo ของตัวเองลงเครื่อง
+3. **Repo ของเราเป็น public**: ใครก็เห็นโค้ดได้ ห้าม commit ไฟล์ `.env` หรือ key ใด ๆ เด็ดขาด
+4. หลัง PR แรกรัน check `rules` แล้ว (ขั้น 0) ตั้ง branch protection ให้ `main` (Settings → Branches → Add rule): ต้องผ่าน check `rules` และ `secrets` ก่อน merge (GitHub ให้เลือกได้เฉพาะ check ที่เคยรันแล้ว)
+
+> repo ที่สร้างจาก template ไม่ผูกกับ repo ของพี่ ถ้าพี่แก้ starter ทีหลัง ดูวิธีรับของใหม่ใน [docs/git-workflow.md](docs/git-workflow.md#รับของใหม่จาก-starter) ส่วน docs ฉบับล่าสุดอ่านได้เสมอที่ [repo starter](https://github.com/Aphrodicez/champ-calendar-starter)
 
 ## สิ่งที่ต้องลงในเครื่อง
 
@@ -85,7 +87,7 @@ npm run dev                   # เปิด http://localhost:3000
 
 | ขั้น | ทำอะไร |
 |---|---|
-| [0](docs/steps/0-setup.md) | Fork, รันให้ได้, อ่านโค้ดตัวอย่าง |
+| [0](docs/steps/0-setup.md) | สร้าง repo จาก template, รันให้ได้, อ่านโค้ดตัวอย่าง |
 | [1](docs/steps/1-pages.md) | หน้าปฏิทินด้วย mock data (responsive, skeleton, ไทย/อังกฤษ) |
 | [2](docs/steps/2-database.md) | Model, migration, seed |
 | [3](docs/steps/3-events-api.md) | Events API, Swagger, ต่อหน้าเว็บกับ API (เจอ CORS แล้วย้ายไป proxy) |

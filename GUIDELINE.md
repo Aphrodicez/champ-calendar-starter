@@ -46,7 +46,7 @@ API อ่าน `process.env` ได้เฉพาะใน `apps/api/src/conf
 
 ## 5. ห้าม commit secret
 
-`.env`, API key, รหัสผ่าน, token ห้ามอยู่ใน git **fork ของเราเป็น public** ถ้าหลุดไปแล้ว การลบใน commit ใหม่ไม่ช่วย ต้อง **เปลี่ยน key ทิ้งทันที**
+`.env`, API key, รหัสผ่าน, token ห้ามอยู่ใน git **repo ของเราเป็น public** ถ้าหลุดไปแล้ว การลบใน commit ใหม่ไม่ช่วย ต้อง **เปลี่ยน key ทิ้งทันที**
 
 **ใครจับ:** gitleaks ใน CI
 
