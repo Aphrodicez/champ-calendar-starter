@@ -1,0 +1,12 @@
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    """ค่าตั้งจาก environment: อ่านที่นี่ที่เดียว ห้ามใช้ os.environ ที่อื่น"""
+
+    model_config = SettingsConfigDict(env_file="../../.env", extra="ignore")
+
+    # รหัสลับที่ API (Nest) ต้องส่งมาใน header x-internal-secret
+    ai_shared_secret: str
+    # key จาก Google AI Studio: ไม่มีก็เปิดแอปได้ แต่ฟีเจอร์ AI จะตอบ 503
+    gemini_api_key: str | None = None
