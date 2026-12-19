@@ -10,6 +10,7 @@
 4. ลองยิง API เอง: `curl localhost:3001/notes` และ `curl -X POST localhost:3001/notes -H 'Content-Type: application/json' -d '{"title":"ลอง"}'`
 5. ลองยิงแบบผิด: ส่ง `{"title": 5}` หรือ `{"title":"x","hack":1}` ดูว่าได้อะไร
 6. รัน test ทุกตัว: `npm test` (api), `pytest` (ai หลัง `source .venv/bin/activate`), `npm test` และ `npx playwright test` (ui)
+   - Playwright จะขึ้น error สีแดง `ECONNREFUSED ...:9` ทั้งที่ผ่าน เป็นเรื่องปกติ มาจาก test ที่จงใจจำลองตอน API ล่ม ให้ดูบรรทัดสรุปท้ายสุด ถ้ามีแต่ `passed` ไม่มี `failed` คือผ่าน (แต่ถ้าเป็น `ECONNREFUSED ...:3001` แปลว่ายังไม่ได้เปิด `docker compose up`)
 7. เปิด branch `step-0`, แก้ README ของตัวเองเล็กน้อย (เช่น ใส่ชื่อ) แล้วเปิด PR เข้า `main` **ของตัวเอง** ดูว่า check `rules` ผ่าน
 
 ## Checklist

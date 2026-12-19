@@ -55,7 +55,7 @@ npm install -D @types/cookie-parser
 
 - [ ] Playwright: สมัคร → login → เพิ่ม event → เห็น
 - [ ] ลองแบบ production ในเครื่อง: ปิด `npm run dev` ก่อน แล้ว `npm run build && npm start` ใน `apps/ui` เปิดหน้า login แล้ว login ต้องไปถึงปฏิทิน
-- [ ] Playwright: **B แก้/ลบ event ของ A ได้ 403** (ใช้ `request` ยิงตรง ไม่ใช่กดปุ่ม)
+- [ ] Playwright: **B แก้/ลบ event ของ A ได้ 403** (ใช้ `request` ยิงตรง ไม่ใช่กดปุ่ม โดย login เป็น B ก่อน และ path ต้องขึ้นต้นด้วย `/backend` เช่น `request.patch('/backend/events/1', ...)` ถ้ายิง `/events/1` จะได้ 404 จากหน้าเว็บแทน)
 - [ ] Playwright: response ของ `/auth/me` ไม่มี `passwordHash`
 - [ ] Swagger: endpoint ที่ต้อง login ไม่ใส่ token ได้ 401 ใส่แล้วได้ 200
 

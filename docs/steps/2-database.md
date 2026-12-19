@@ -12,6 +12,8 @@
 3. สร้าง migration: `npm run db:migrate -- --name add_user_event` (สร้าง Prisma client ใหม่ให้ด้วย)
 4. แก้ `prisma/seed.ts` ให้มี 2 user (A, B) และ event ของแต่ละคน **ใช้ upsert** รันซ้ำได้
    - รหัสผ่านใน seed ต้อง hash ด้วย `bcryptjs` เหมือนของจริง (เป็นรหัสทดสอบเท่านั้น)
+   - ใช้อีเมล `a@example.com` กับ `b@example.com` และรหัสทดสอบอย่างน้อย 8 ตัว (ขั้น 3 และ 4 ใช้ต่อ)
+   - ถ้ากำหนด `id` เองแบบ `Note` ต้องเรียก `setval` ของตารางนั้นด้วย (ดูท้าย `seed.ts`) เปลี่ยนชื่อ `"Note"` เป็น `"Event"` หรือ `"User"` ไม่อย่างนั้นเพิ่มแถวใหม่แล้วจะเจอ `Unique constraint failed on the constraint: ...` ใน log ของ API
 5. รัน `docker compose up -d --build api` แล้วดู `docker compose logs api` ว่าเปิดได้ไม่มี error
    - ต้องมี `--build` เพราะเพิ่งลง package ใหม่ และ container รัน seed ทุกครั้งที่เปิด ถ้าไม่ build จะขึ้นว่าหา `bcryptjs` ไม่เจอ
    - ครั้งต่อไปที่แก้แค่ตาราง ไม่ได้ลง package ใช้ `docker compose restart api` ก็พอ
