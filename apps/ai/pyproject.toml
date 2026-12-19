@@ -1,4 +1,13 @@
-# package อยู่ใน requirements.txt และ requirements-dev.txt ไฟล์นี้เก็บแค่ค่าตั้งของ pytest และ ruff
+# package อยู่ใน requirements.txt และ requirements-dev.txt ไฟล์นี้เก็บแค่ค่าตั้งของ uv, pytest และ ruff
+
+[project]
+name = "champ-calendar-ai"
+version = "0.0.1"
+requires-python = "==3.12.*"
+
+[tool.uv]
+# ให้ uv run ใช้ .venv ตามที่มี ไม่สร้าง uv.lock (เราใช้ requirements.txt)
+managed = false
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

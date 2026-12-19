@@ -6,7 +6,7 @@
 
 ## Checklist
 
-- [ ] unit test ผ่าน (`npm test` ใน apps/api, `pytest` ใน apps/ai)
+- [ ] unit test ผ่าน (`npm test` ใน apps/api, `uv run pytest` ใน apps/ai)
 - [ ] รัน Playwright ในเครื่องแล้วผ่าน (แนบรูปผลรันด้านล่าง)
 - [ ] แนบรูปหน้าจอที่แก้ ทั้งกว้าง 375px (มือถือ) และ 1280px (desktop)
 - [ ] ไม่มี secret หรือไฟล์ `.env` ใน commit

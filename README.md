@@ -41,7 +41,7 @@ Starter มีแค่ **โครงและตัวอย่าง** (modul
 | ------------------------------- | -------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
 | Git                             | ล่าสุด   | [git-scm.com](https://git-scm.com/downloads)                                                 | Windows จะได้ Git Bash มาด้วย                                                                     |
 | Node.js (มี npm มาด้วย)         | **24**   | [nodejs.org](https://nodejs.org/en/download)                                                 | เลือก **v24** เองในช่องเวอร์ชัน ถ้ามี nvm อยู่แล้วให้ลงผ่าน nvm (ดูใต้ [เช็กว่าครบ](#เช็กว่าครบ)) |
-| Python (มี pip และ venv มาด้วย) | **3.12** | [Python 3.12.10](https://www.python.org/downloads/release/python-31210/) เลื่อนลงไปที่ Files | อย่ากดปุ่มโหลดหน้าแรกของ python.org จะได้รุ่นใหม่กว่า ส่วน Linux ดู[ข้างล่าง](#linux--wsl-ubuntu) |
+| uv (ตัวจัดการ Python) | ล่าสุด | [docs.astral.sh/uv](https://docs.astral.sh/uv/getting-started/installation/) | ไม่ต้องลง Python เอง uv หา Python 3.12 ในเครื่องให้ ถ้าไม่มีจะโหลดให้ และไม่แตะ Python รุ่นอื่นที่มีอยู่แล้ว ลงเสร็จให้เปิด terminal ใหม่ |
 | Docker Desktop                  | ล่าสุด   | [docs.docker.com](https://docs.docker.com/get-started/get-docker/)                           | ลงแล้วเปิดแอปและกดยอมรับเงื่อนไขก่อนใช้                                                           |
 | VS Code (หรือ editor อื่น)      | ล่าสุด   | [code.visualstudio.com](https://code.visualstudio.com/download)                              |                                                                                                   |
 
@@ -55,14 +55,6 @@ Starter มีแค่ **โครงและตัวอย่าง** (modul
 2. ตั้งให้ VS Code ใช้ Git Bash: กด `Ctrl+Shift+P` → **Terminal: Select Default Profile** → **Git Bash** แล้วเปิด terminal ใหม่ (Terminal → New Terminal) จากนี้รันทุกคำสั่งในนี้
 3. ตอน clone เลือกโฟลเดอร์ที่ path เป็นภาษาอังกฤษ ไม่มีเว้นวรรค และ**ไม่อยู่ใน OneDrive** เช่น `C:\dev` (Desktop และ Documents ของหลายเครื่องอยู่ใน OneDrive ทำให้ `npm install` ช้าหรือ error)
 
-คำสั่งที่ต่างจาก Mac มีแค่ของ Python:
-
-| Mac / Linux                 | Windows (Git Bash)              |
-| --------------------------- | ------------------------------- |
-| `python3.12`                | `py -3.12`                      |
-| `.venv/bin/...`             | `.venv/Scripts/...`             |
-| `source .venv/bin/activate` | `source .venv/Scripts/activate` |
-
 <details>
 <summary>ทางสำรอง: ใช้ WSL2 (ถ้า Git Bash ติดปัญหาที่แก้ไม่ได้ หรือถนัด Linux อยู่แล้ว)</summary>
 
@@ -75,7 +67,6 @@ Starter มีแค่ **โครงและตัวอย่าง** (modul
 
 ### Linux / WSL (Ubuntu)
 
-- **Python:** python.org ไม่มีตัวติดตั้งสำหรับ Linux ให้ใช้ `sudo apt update && sudo apt install -y python3.12 python3.12-venv` (Ubuntu 24.04 มี 3.12 อยู่แล้ว)
 - **Docker:** บน WSL ใช้ Docker Desktop ฝั่ง Windows ส่วน Linux แท้ลง [Docker Engine](https://docs.docker.com/engine/install/) แล้วรัน `sudo usermod -aG docker $USER` และ logout/login ใหม่ (ไม่อย่างนั้นต้องใส่ `sudo` ทุกครั้ง)
 
 ### ตั้งค่าครั้งแรก (ทุก OS)
@@ -99,7 +90,7 @@ git config --global user.email "อีเมลที่ใช้กับ GitHu
 git --version        # มีเลขเวอร์ชันก็พอ
 node -v              # ต้องขึ้น v24.x
 npm -v               # ต้อง 11 ขึ้นไป
-python3.12 --version # ต้องขึ้น 3.12.x (Windows: py -3.12 --version)
+uv --version         # มีเลขเวอร์ชันก็พอ
 docker --version
 docker compose version
 docker run --rm hello-world   # ต้องเห็น "Hello from Docker!" ถ้า error ให้เปิดแอป Docker Desktop ก่อน
@@ -123,18 +114,7 @@ docker run --rm hello-world   # ต้องเห็น "Hello from Docker!" �
 cp .env.example .env                      # ทุกส่วนอ่านค่าจากไฟล์นี้ไฟล์เดียว
 (cd apps/api && npm install)
 (cd apps/ui && npm install && npx playwright install chromium)
-```
-
-ส่วน Python ใช้บรรทัดของเครื่องตัวเอง:
-
-```bash
-# Mac / Linux
-(cd apps/ai && python3.12 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt)
-```
-
-```bash
-# Windows (Git Bash)
-(cd apps/ai && py -3.12 -m venv .venv && .venv/Scripts/pip install -r requirements-dev.txt)
+(cd apps/ai && uv venv && uv pip install -r requirements-dev.txt)
 ```
 
 แล้วเปิดแอป Docker Desktop และสร้างฐานข้อมูล:
@@ -144,9 +124,11 @@ docker compose up -d --wait                              # เปิด Postgres
 (cd apps/api && npm run db:deploy && npm run db:seed)    # สร้างตาราง แล้วใส่ข้อมูลตัวอย่าง
 ```
 
+> **ถ้าบรรทัดไหน error ให้หยุดก่อน อย่ารันบรรทัดต่อไป** ถ้าขึ้น `port is already allocated` หรือ `P1000: Authentication failed` ดู [พอร์ต 5433 ชน](#พอร์ต-5433-ชน)
+
 > `npm install` อาจขึ้นว่ามี vulnerabilities และแนะนำ `npm audit fix --force` **ไม่ต้องรัน** มันอาจเปลี่ยนเวอร์ชัน package จนโปรเจกต์พัง
 
-> **venv ของ Python:** `.venv` ใน `apps/ai` คือที่เก็บ package ของโปรเจกต์นี้ แยกจากเครื่อง ก่อนรัน `uvicorn`, `pytest`, `ruff` หรือ `pip install` ทุกครั้งต้องเปิดใช้ก่อน: `cd apps/ai && source .venv/bin/activate` (Windows: `source .venv/Scripts/activate`) (หน้า terminal จะขึ้น `(.venv)`) ปิด terminal แล้วต้องทำใหม่ ถ้าขึ้น `command not found: pytest` แปลว่ายังไม่ได้ activate
+> **venv ของ Python:** `uv venv` สร้าง `apps/ai/.venv` ซึ่งเป็นที่เก็บ Python 3.12 และ package ของโปรเจกต์นี้ แยกจากเครื่อง ใน `apps/ai` ให้ใส่ `uv run` หน้าคำสั่ง Python ทุกครั้ง เช่น `uv run pytest` แล้ว uv จะใช้ของใน `.venv` ให้เอง ไม่ต้อง activate ส่วนลง package ใช้ `uv pip install ชื่อ`
 
 > Linux / WSL: ใช้ `npx playwright install --with-deps chromium` แทน (ลง library ของระบบที่ browser ต้องใช้ จะถาม password ของ Ubuntu) ไม่อย่างนั้น Playwright เปิด browser ไม่ได้
 
@@ -175,8 +157,7 @@ npm run dev
 ```bash
 # terminal 3: AI → http://localhost:8000 (ยังไม่ต้องเปิดจนถึงขั้น 5)
 cd apps/ai
-source .venv/bin/activate        # Windows: source .venv/Scripts/activate
-uvicorn app.main:create_app --factory --port 8000 --reload
+uv run uvicorn app.main:create_app --factory --port 8000 --reload
 ```
 
 เปิด http://localhost:3000/notes ต้องเห็นโน้ตตัวอย่าง 3 อัน ลองกดสลับภาษาบน Navbar และย่อจอให้แคบดู hamburger menu
@@ -199,9 +180,10 @@ uvicorn app.main:create_app --factory --port 8000 --reload
 | ตารางในฐานข้อมูลไม่ตรงกับ `schema.prisma` (เช่น `The table ... does not exist`)                         | `npm run db:migrate -- --name <ชื่อ>` ใน `apps/api` ถ้าเพิ่ง pull migration มา ใช้ `npm run db:deploy`                            |
 | AI (Claude Code, Codex ฯลฯ) รัน `npm run db:reset` แล้ว Prisma ไม่ยอม                                   | ตั้งใจให้เป็นแบบนั้น: Prisma กันไม่ให้ AI ล้าง DB เอง ให้รันคำสั่งนี้เองในเทอร์มินัล                                              |
 | `gh pr create` ไปเปิด PR ที่ repo starter                                                               | `gh repo set-default <ชื่อเรา>/<ชื่อ repo>` (เกิดหลังเพิ่ม remote `upstream`)                                                     |
-| Windows: `python3.12: command not found` หรือ `.venv/bin/activate: No such file`                        | ใช้ `py -3.12` และ `.venv/Scripts/activate` (ดู [Windows](#windows-ใช้-git-bash))                                                 |
+| `Failed to spawn: pytest` (หรือ `uvicorn`, `ruff`) | ยังไม่ได้ลง package: รัน `uv pip install -r requirements-dev.txt` ใน `apps/ai` |
+| `A virtual environment already exists` ตอน `uv venv` | สร้างไว้แล้ว ข้ามไปรัน `uv pip install -r requirements-dev.txt` ได้เลย (อยากสร้างใหม่หมด: `uv venv --clear`) |
 | ลง Node 24 แล้วแต่ `node -v` ยังเป็นรุ่นอื่น                                                            | เครื่องมี Node รุ่นอื่นอยู่ก่อน ดูวิธีแก้ใต้ [เช็กว่าครบ](#เช็กว่าครบ)                                                            |
-| Windows: ลงโปรแกรมแล้วแต่ขึ้น `command not found`                                                       | ปิด VS Code ทุกหน้าต่างแล้วเปิดใหม่ terminal เก่ายังไม่รู้จักโปรแกรมที่เพิ่งลง                                                    |
+| Windows: ลงโปรแกรมแล้วแต่ขึ้น `command not found` | terminal เก่ายังไม่รู้จักโปรแกรมที่เพิ่งลง: ปิด VS Code ทุกหน้าต่าง แล้วเปิดใหม่จาก **Start Menu** (อย่าเปิดด้วย `code .` จาก terminal เก่า) ถ้ายังไม่หาย ให้ Sign out จาก Windows แล้วเข้าใหม่ |
 | Windows: ส่งภาษาไทยด้วย `curl -d` แล้วในฐานข้อมูลเป็น `???`                                             | เป็นที่ Git Bash ไม่ใช่โค้ดเรา ให้ลองภาษาไทยผ่านหน้าเว็บหรือ Swagger แทน                                                          |
 | check `secrets` แดง                                                                                     | ดู [docs/git-workflow.md](docs/git-workflow.md#check-secrets-แดง)                                                                 |
 
@@ -225,8 +207,6 @@ docker compose up -d --wait
 
 ### คำสั่งที่ใช้บ่อย
 
-Windows เปลี่ยน `.venv/bin/activate` เป็น `.venv/Scripts/activate`
-
 | ทำอะไร               | ที่ไหน     | คำสั่ง                                        |
 | -------------------- | ---------- | --------------------------------------------- |
 | unit test API        | `apps/api` | `npm test`                                    |
@@ -235,8 +215,8 @@ Windows เปลี่ยน `.venv/bin/activate` เป็น `.venv/Scripts/a
 | สร้าง migration      | `apps/api` | `npm run db:migrate -- --name <ชื่อ>`         |
 | ใส่ข้อมูลตั้งต้น     | `apps/api` | `npm run db:seed`                             |
 | ล้าง DB ในเครื่อง    | `apps/api` | `npm run db:reset`                            |
-| test AI              | `apps/ai`  | `source .venv/bin/activate` แล้ว `pytest`     |
-| lint AI              | `apps/ai`  | `source .venv/bin/activate` แล้ว `ruff check` |
+| test AI              | `apps/ai`  | `uv run pytest`                               |
+| lint AI              | `apps/ai`  | `uv run ruff check`                           |
 | Playwright           | `apps/ui`  | `npx playwright test` (ดูทีละขั้น: `--ui`)    |
 | อัดคลิกเป็น test     | `apps/ui`  | `npx playwright codegen localhost:3000`       |
 
