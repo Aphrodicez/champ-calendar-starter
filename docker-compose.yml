@@ -1,5 +1,5 @@
-# รันทั้งระบบฝั่ง backend ในเครื่อง:  docker compose up
-# หน้าเว็บรันแยก:  cd apps/ui && npm run dev
+# ฐานข้อมูลในเครื่อง:  docker compose up -d --wait
+# API, AI และหน้าเว็บรันบนเครื่องปกติ ดู "รันในเครื่อง" ใน README
 # ค่าด้านล่างใช้ในเครื่องเท่านั้น ห้ามใช้กับของจริง
 
 services:
@@ -20,50 +20,5 @@ services:
       timeout: 3s
       retries: 20
 
-  api:
-    build:
-      context: ./apps/api
-      target: dev
-    depends_on:
-      postgres:
-        condition: service_healthy
-    env_file:
-      - path: .env
-        required: false
-    environment:
-      DATABASE_URL: postgresql://champ:champ@postgres:5432/champ
-      PORT: "3001"
-      WEB_URL: ${WEB_URL:-http://localhost:3000}
-      AI_URL: http://ai:8000
-      AI_SHARED_SECRET: ${AI_SHARED_SECRET:-local-dev-secret-change-me}
-      # hot reload ผ่าน polling: ใช้ได้ทั้ง Windows/macOS/Linux
-      TSC_WATCHFILE: DynamicPriorityPolling
-      TSC_WATCHDIRECTORY: DynamicPriorityPolling
-    command: sh -c "npx prisma generate && npx prisma migrate deploy && npm run db:seed && npm run start:dev"
-    ports:
-      - "3001:3001"
-    volumes:
-      - ./apps/api/src:/app/src
-      - ./apps/api/prisma:/app/prisma
-      - ./apps/api/test:/app/test
-      # prisma client ของ container แยกจากของเครื่องเรา (กันไฟล์ของ root มาทับ)
-      - api-generated:/app/src/generated
-
-  ai:
-    build:
-      context: ./apps/ai
-    env_file:
-      - path: .env
-        required: false
-    environment:
-      AI_SHARED_SECRET: ${AI_SHARED_SECRET:-local-dev-secret-change-me}
-      WATCHFILES_FORCE_POLLING: "true"
-    command: uvicorn app.main:create_app --factory --host 0.0.0.0 --port 8000 --reload
-    ports:
-      - "8000:8000"
-    volumes:
-      - ./apps/ai/app:/app/app
-
 volumes:
   pgdata:
-  api-generated:

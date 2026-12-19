@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// ก่อนรัน: เปิด backend ด้วย `docker compose up` ที่ root ของ repo
+// ก่อนรัน: เปิด Postgres (`docker compose up -d --wait`) และ API (`npm run start:dev` ใน apps/api)
 // รัน:  npx playwright test   |   ดูทีละขั้น:  npx playwright test --ui
 export default defineConfig({
   testDir: './e2e',

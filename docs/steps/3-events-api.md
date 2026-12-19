@@ -27,7 +27,7 @@
 
 ## ทำอะไร: Swagger
 
-1. ติดตั้ง `@nestjs/swagger` แล้วเปิดที่ `/docs` ใน `main.ts` (ลง package ใหม่แล้วต้อง `docker compose up -d --build api` ไม่อย่างนั้น container หา package ไม่เจอ)
+1. ติดตั้ง `@nestjs/swagger` แล้วเปิดที่ `/docs` ใน `main.ts` (ลงแล้วกด `Ctrl+C` ใน terminal ของ API และรัน `npm run start:dev` ใหม่)
 
    ```ts
    import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
@@ -36,7 +36,7 @@
    const config = new DocumentBuilder().setTitle('Calendar API').build();
    SwaggerModule.setup('docs', app, SwaggerModule.createDocument(app, config));
    ```
-2. เปิด CLI plugin ให้ body และ response แสดง schema: ใน `apps/api/nest-cli.json` เพิ่ม `plugins` ใน `compilerOptions` (แล้ว `docker compose up -d --build api` อีกครั้ง)
+2. เปิด CLI plugin ให้ body และ response แสดง schema: ใน `apps/api/nest-cli.json` เพิ่ม `plugins` ใน `compilerOptions` (แล้วปิดและรัน API ใหม่อีกครั้ง)
 
    ```json
    "compilerOptions": {
@@ -71,7 +71,7 @@
 2. **ลองเรียก `http://localhost:3001/events` ตรง ๆ จาก Client Component** แล้วเปิด DevTools → Console จะเจอ error CORS
 3. อ่าน [docs/cors-and-proxy.md](../cors-and-proxy.md) แล้วเปลี่ยนไปเรียก `/backend/events` แทน
 4. เพิ่ม แก้ และ**ลบ** event ได้จากหน้าเว็บ (ปุ่มลบอยู่ในหน้ารายละเอียด ถามยืนยันก่อนลบ) แล้วหน้าแสดงข้อมูลใหม่ทันที
-5. ทำสถานะ **error** ที่เว้นไว้จากขั้น 1: API ล่มหรือตอบ error แล้วเห็นข้อความแจ้ง ไม่ใช่หน้าว่าง (ลองได้ด้วย `docker compose stop api` แล้ว `docker compose start api`)
+5. ทำสถานะ **error** ที่เว้นไว้จากขั้น 1: API ล่มหรือตอบ error แล้วเห็นข้อความแจ้ง ไม่ใช่หน้าว่าง (ลองได้โดยกด `Ctrl+C` ปิด API แล้ว refresh หน้าเว็บ)
 
 > Playwright: `getByRole('alert')` เจอตัวประกาศเปลี่ยนหน้าของ Next ด้วย ให้กรองด้วยข้อความ เช่น `getByRole('alert').filter({ hasText: '...' })`
 

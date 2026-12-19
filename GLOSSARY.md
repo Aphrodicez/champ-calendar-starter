@@ -121,7 +121,7 @@
 | **Package manager** 📁 | ตัวลง library ให้โปรเจกต์: npm ฝั่ง Node (`package.json`), pip ฝั่ง Python (`requirements.txt`) |
 | **Lockfile / pin เวอร์ชัน** 📁 | จดเวอร์ชันที่ใช้ให้ทุกเครื่องได้ตรงกัน (`package-lock.json`, `fastapi==0.168.3` ใน `requirements.txt`) |
 | **Virtual environment (venv)** 📁 | ห้องเก็บ package ของ Python แยกตามโปรเจกต์ ต้อง activate ก่อนใช้ (`apps/ai/.venv`) |
-| **Docker Compose** 📁 | เปิดหลาย container พร้อมกัน (`docker-compose.yml`) |
+| **Docker Compose** 📁 | เปิด container ตามที่เขียนไว้ในไฟล์ (`docker-compose.yml` ของเรามี Postgres) |
 | **CI / CD** 📁 | รัน test อัตโนมัติทุก PR / deploy อัตโนมัติเมื่อ merge |
 | **Server** | เครื่องที่เปิดรอ request ตลอด (Nest บน Render) |
 | **Serverless** | ไม่ต้องดูแลเครื่อง ผู้ให้บริการเปิด-ปิดให้ตามการใช้ (Next บน Vercel) |

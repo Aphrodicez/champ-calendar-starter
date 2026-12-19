@@ -129,8 +129,8 @@ docker run --rm hello-world   # ต้องเห็น "Hello from Docker!" �
 ครั้งแรกครั้งเดียว:
 
 ```bash
-cp .env.example .env                      # คำสั่ง test/migrate/seed ในเครื่องต้องใช้ไฟล์นี้
-(cd apps/api && npm install)              # สำหรับรัน test และคำสั่ง db ในเครื่อง
+cp .env.example .env                      # ทุกส่วนอ่านค่าจากไฟล์นี้ไฟล์เดียว
+(cd apps/api && npm install)
 (cd apps/ui && npm install && npx playwright install chromium)
 ```
 
@@ -146,26 +146,53 @@ cp .env.example .env                      # คำสั่ง test/migrate/seed
 (cd apps/ai && py -3.12 -m venv .venv && .venv/Scripts/pip install -r requirements-dev.txt)
 ```
 
+แล้วเปิดแอป Docker Desktop และสร้างฐานข้อมูล:
+
+```bash
+docker compose up -d --wait                              # เปิด Postgres (Docker ใช้แค่ตัวนี้)
+(cd apps/api && npm run db:deploy && npm run db:seed)    # สร้างตาราง แล้วใส่ข้อมูลตัวอย่าง
+```
+
 > `npm install` อาจขึ้นว่ามี vulnerabilities และแนะนำ `npm audit fix --force` **ไม่ต้องรัน** มันอาจเปลี่ยนเวอร์ชัน package จนโปรเจกต์พัง
 
-> **venv ของ Python:** `.venv` ใน `apps/ai` คือที่เก็บ package ของโปรเจกต์นี้ แยกจากเครื่อง ก่อนรัน `pytest`, `ruff` หรือ `pip install` ทุกครั้งต้องเปิดใช้ก่อน: `cd apps/ai && source .venv/bin/activate` (Windows: `source .venv/Scripts/activate`) (หน้า terminal จะขึ้น `(.venv)`) ปิด terminal แล้วต้องทำใหม่ ถ้าขึ้น `command not found: pytest` แปลว่ายังไม่ได้ activate
+> **venv ของ Python:** `.venv` ใน `apps/ai` คือที่เก็บ package ของโปรเจกต์นี้ แยกจากเครื่อง ก่อนรัน `uvicorn`, `pytest`, `ruff` หรือ `pip install` ทุกครั้งต้องเปิดใช้ก่อน: `cd apps/ai && source .venv/bin/activate` (Windows: `source .venv/Scripts/activate`) (หน้า terminal จะขึ้น `(.venv)`) ปิด terminal แล้วต้องทำใหม่ ถ้าขึ้น `command not found: pytest` แปลว่ายังไม่ได้ activate
 
 > Linux / WSL: ใช้ `npx playwright install --with-deps chromium` แทน (ลง library ของระบบที่ browser ต้องใช้ จะถาม password ของ Ubuntu) ไม่อย่างนั้น Playwright เปิด browser ไม่ได้
 
-ทุกครั้งที่ทำงาน (เปิดแอป Docker Desktop ก่อน):
+### ทุกครั้งที่ทำงาน
+
+เปิดแอป Docker Desktop แล้วเปิด Postgres ที่ root ของ repo (ถ้าเปิดอยู่แล้วรันซ้ำได้):
 
 ```bash
-docker compose up             # เปิด Postgres + API (:3001) + AI (:8000) ครั้งแรกนานหลายนาที (โหลดและ build image)
+docker compose up -d --wait
 ```
 
-อีกหน้าต่างหนึ่ง:
+แล้วเปิด terminal แยกทีละตัว (VS Code กด `+` ในแถบ terminal) ทุกตัวเริ่มจาก root ของ repo และปล่อยรันค้างไว้:
 
 ```bash
+# terminal 1: API → http://localhost:3001
+cd apps/api
+npm run start:dev
+```
+
+```bash
+# terminal 2: หน้าเว็บ → http://localhost:3000
 cd apps/ui
-npm run dev                   # เปิด http://localhost:3000
+npm run dev
+```
+
+```bash
+# terminal 3: AI → http://localhost:8000 (ยังไม่ต้องเปิดจนถึงขั้น 5)
+cd apps/ai
+source .venv/bin/activate        # Windows: source .venv/Scripts/activate
+uvicorn app.main:create_app --factory --port 8000 --reload
 ```
 
 เปิด http://localhost:3000/notes ต้องเห็นโน้ตตัวอย่าง 3 อัน ลองกดสลับภาษาบน Navbar และย่อจอให้แคบดู hamburger menu
+
+แก้โค้ดแล้ว save ทุกตัวอัปเดตเอง แต่ถ้า**ลง package ใหม่ แก้ `.env` หรือแก้ไฟล์ตั้งค่า** ให้กด `Ctrl+C` ใน terminal ของตัวนั้นแล้วรันใหม่
+
+เลิกทำงาน: กด `Ctrl+C` ทุก terminal แล้วรัน `docker compose stop` (ข้อมูลไม่หาย)
 
 > Postgres ของเราใช้พอร์ต **5433** บนเครื่อง (ไม่ใช่ 5432) กันชนกับ Postgres ที่อาจลงไว้แล้ว
 
@@ -173,11 +200,13 @@ npm run dev                   # เปิด http://localhost:3000
 
 | อาการ | ทำอย่างไร |
 |---|---|
-| ลง package ใหม่ใน `apps/api` (`npm i ...`) แล้ว container ขึ้น `Cannot find module` | `docker compose up -d --build api` (container ใช้ `node_modules` ใน image ของมันเอง ต้อง build ใหม่) |
-| แก้ `schema.prisma` แล้ว API ยังไม่รู้จัก field ใหม่ | `npm run db:migrate -- --name <ชื่อ>` ใน `apps/api` แล้ว `docker compose restart api` |
+| API ขึ้น `Can't reach database server` หรือ `ECONNREFUSED ...:5433` | เปิดแอป Docker Desktop แล้วรัน `docker compose up -d --wait` |
+| `EADDRINUSE` หรือ `address already in use` (พอร์ต 3000, 3001 หรือ 8000) | มีตัวเก่ารันค้างอยู่: กด `Ctrl+C` ใน terminal เก่า ถ้าหาไม่เจอให้ปิด VS Code ทุกหน้าต่างแล้วเปิดใหม่ |
+| API ขึ้น `Cannot find module ...` ที่มีคำว่า `dist` | เปิด API ซ้ำสองตัว หรือรัน `npm run build` ตอน API เปิดอยู่ (ตัวใหม่ลบ `dist` ของตัวเก่า): กด `Ctrl+C` ให้หมดแล้วเปิดใหม่ตัวเดียว |
+| แก้ `.env` หรือลง package ใหม่แล้วไม่มีอะไรเปลี่ยน | กด `Ctrl+C` แล้วรันตัวนั้นใหม่ |
+| ตารางในฐานข้อมูลไม่ตรงกับ `schema.prisma` (เช่น `The table ... does not exist`) | `npm run db:migrate -- --name <ชื่อ>` ใน `apps/api` ถ้าเพิ่ง pull migration มา ใช้ `npm run db:deploy` |
 | AI (Claude Code, Codex ฯลฯ) รัน `npm run db:reset` แล้ว Prisma ไม่ยอม | ตั้งใจให้เป็นแบบนั้น: Prisma กันไม่ให้ AI ล้าง DB เอง ให้รันคำสั่งนี้เองในเทอร์มินัล |
 | `gh pr create` ไปเปิด PR ที่ repo starter | `gh repo set-default <ชื่อเรา>/<ชื่อ repo>` (เกิดหลังเพิ่ม remote `upstream`) |
-| API ขึ้น `Cannot find module './xxx.js'` ซ้ำ ๆ หรือ route ใหม่ได้ 404 ทั้งที่ไฟล์มีอยู่แล้ว | `docker compose restart api` (เกิดเมื่อเขียน `import` ก่อนสร้างไฟล์ ตัวดูไฟล์ใน container เลยไม่เห็นไฟล์ใหม่) |
 | Windows: `python3.12: command not found` หรือ `.venv/bin/activate: No such file` | ใช้ `py -3.12` และ `.venv/Scripts/activate` (ดู [Windows](#windows-ใช้-git-bash)) |
 | Windows: ลงโปรแกรมแล้วแต่ขึ้น `command not found` | ปิด VS Code ทุกหน้าต่างแล้วเปิดใหม่ terminal เก่ายังไม่รู้จักโปรแกรมที่เพิ่งลง |
 | Windows: ส่งภาษาไทยด้วย `curl -d` แล้วในฐานข้อมูลเป็น `???` | เป็นที่ Git Bash ไม่ใช่โค้ดเรา ให้ลองภาษาไทยผ่านหน้าเว็บหรือ Swagger แทน |

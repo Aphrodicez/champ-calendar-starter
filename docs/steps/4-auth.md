@@ -24,9 +24,9 @@ npm install -D @types/cookie-parser
 1. สุ่มค่าด้วย `openssl rand -hex 32` แล้วใส่ใน `.env` (ไฟล์ที่ก็อปไว้ตั้งแต่ขั้น 0 ไม่ได้อัปเดตเอง): `JWT_SECRET=<ค่าที่สุ่มได้>`
 2. ใส่ชื่อตัวแปรใน `.env.example` พร้อมค่าตัวอย่าง **ห้ามใส่ค่าจริง** เพราะไฟล์นี้ commit
 3. เพิ่มใน `apps/api/src/config/env.ts`: `JWT_SECRET: z.string().min(32)` และเพิ่มค่าปลอมใน `env.spec.ts` (เช่น `'x'.repeat(32)`)
-4. รัน `docker compose up -d --build api` ให้ container ได้ package ใหม่และอ่าน `.env` ใหม่ (`docker compose restart` ไม่ทำให้ทั้งสองอย่าง)
+4. ปิด API (`Ctrl+C`) แล้วรัน `npm run start:dev` ใหม่ ให้ได้ package และค่าใน `.env` ใหม่
 
-ไม่ต้องแก้ `docker-compose.yml` เพราะส่งทุกตัวใน `.env` เข้า container ให้อยู่แล้ว ตอน deploy ค่อยสุ่มอีกค่าใส่ใน Render
+ตอน deploy ค่อยสุ่มอีกค่าใส่ใน Render
 
 ## ทำอะไร
 

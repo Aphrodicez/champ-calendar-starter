@@ -16,9 +16,7 @@
    - ใช้อีเมล `a@example.com` กับ `b@example.com` และรหัสทดสอบอย่างน้อย 8 ตัว (ขั้น 3 และ 4 ใช้ต่อ)
    - user ใช้ upsert ด้วย `email` ได้เลย ส่วน event ไม่มีฟิลด์ที่ไม่ซ้ำ ให้กำหนด `id` เองแล้ว upsert ด้วย `id` แบบ `Note` (ถ้าใช้ `create` รันซ้ำจะได้ event ซ้ำ)
    - ตารางไหนกำหนด `id` เอง ต้องเรียก `setval` ของตารางนั้นด้วย (ดูท้าย `seed.ts`) เปลี่ยนชื่อ `"Note"` เป็น `"Event"` หรือ `"User"` ไม่อย่างนั้นเพิ่มแถวใหม่แล้วจะเจอ `Unique constraint failed on the constraint: ...` ใน log ของ API
-5. รัน `docker compose up -d --build api` แล้วดู `docker compose logs api` ว่าเปิดได้ไม่มี error
-   - ต้องมี `--build` เพราะเพิ่งลง package ใหม่ และ container รัน seed ทุกครั้งที่เปิด ถ้าไม่ build จะขึ้นว่าหา `bcryptjs` ไม่เจอ
-   - ครั้งต่อไปที่แก้แค่ตาราง ไม่ได้ลง package ใช้ `docker compose restart api` ก็พอ
+5. รัน `npm run db:seed` สองรอบ ต้องไม่ error แล้วดู terminal ของ API ว่ายังทำงานอยู่ไม่มี error
 6. ลอง `npm run db:reset` แล้ว seed ใหม่ **รันเองในเทอร์มินัล** ถ้าให้ AI รัน Prisma จะไม่ยอม (กันไม่ให้ AI ล้าง DB)
 
 ## Checklist
