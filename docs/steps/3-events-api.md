@@ -19,13 +19,23 @@
    - `GET /events?from=&to=` ดึงตามช่วงวันที่ (query เป็น ISO string มี DTO) ต้องส่งทั้ง `from` และ `to` ขาดตัวไหนตอบ 400
      - เอา event ที่**คาบเกี่ยว**กับช่วงด้วย ไม่ใช่แค่ที่เริ่มในช่วง: `startAt < to` และ `endAt > from` ไม่อย่างนั้น event ข้ามเดือนจะหายไปจากเดือนที่สอง
    - `GET /events/:id`, `POST /events`, `PATCH /events/:id`, `DELETE /events/:id`
-3. DTO ตรวจ: ชื่อไม่ว่าง, `endAt` ต้องหลัง `startAt` (event ทั้งวันเก็บเวลาแบบไหน ดู [ข้อมูล](README.md#ข้อมูล))
+3. ตรวจข้อมูล
+   - ใน DTO: ชื่อไม่ว่าง, `startAt` และ `endAt` เป็น ISO string (event ทั้งวันเก็บเวลาแบบไหน ดู [ข้อมูล](README.md#ข้อมูล))
+   - ใน service: `endAt` ต้องหลัง `startAt` ไม่อย่างนั้นตอบ 400 `{ "code": "INVALID_RANGE" }` เช็กตรงนี้เพราะ `class-validator` ไม่มีตัวเทียบสองฟิลด์ให้ ตอน `PATCH` ถ้าส่งมาแค่ตัวเดียว ให้เทียบกับค่าเดิมใน DB
 4. Error ตอบเป็นรหัส เช่น `{ "code": "EVENT_NOT_FOUND" }` ให้หน้าเว็บแปลเอง
 5. Unit test ของ service (เช็กเวลาชน, เวลาไม่ถูกต้อง)
 
 ## ทำอะไร: Swagger
 
 1. ติดตั้ง `@nestjs/swagger` แล้วเปิดที่ `/docs` ใน `main.ts` (ลง package ใหม่แล้วต้อง `docker compose up -d --build api` ไม่อย่างนั้น container หา package ไม่เจอ)
+
+   ```ts
+   import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+
+   // ใน bootstrap() หลัง configureApp(app)
+   const config = new DocumentBuilder().setTitle('Calendar API').build();
+   SwaggerModule.setup('docs', app, SwaggerModule.createDocument(app, config));
+   ```
 2. เปิด CLI plugin ให้ body และ response แสดง schema: ใน `apps/api/nest-cli.json` เพิ่ม `plugins` ใน `compilerOptions` (แล้ว `docker compose up -d --build api` อีกครั้ง)
 
    ```json
@@ -44,6 +54,7 @@
 2. **ลองเรียก `http://localhost:3001/events` ตรง ๆ จาก Client Component** แล้วเปิด DevTools → Console จะเจอ error CORS
 3. อ่าน [docs/cors-and-proxy.md](../cors-and-proxy.md) แล้วเปลี่ยนไปเรียก `/backend/events` แทน
 4. หลังบันทึกแล้วหน้าแสดงข้อมูลใหม่ทันที
+5. ทำสถานะ **error** ที่เว้นไว้จากขั้น 1: API ล่มหรือตอบ error แล้วเห็นข้อความแจ้ง ไม่ใช่หน้าว่าง (ลองได้ด้วย `docker compose stop api` แล้ว `docker compose start api`)
 
 > Playwright: `getByRole('alert')` เจอตัวประกาศเปลี่ยนหน้าของ Next ด้วย ให้กรองด้วยข้อความ เช่น `getByRole('alert').filter({ hasText: '...' })`
 

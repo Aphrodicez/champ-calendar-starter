@@ -33,9 +33,25 @@ npm install -D @types/cookie-parser
 1. Module `auth` และ `users`
    - `POST /auth/signup` (อีเมล + รหัสผ่านอย่างน้อย 8 ตัว) → hash ด้วย `bcryptjs` cost 12
    - `POST /auth/login` → ถูกต้องแล้วออก JWT ใส่ cookie `httpOnly`, `sameSite: 'lax'`, `secure` เมื่อเป็น production **ห้ามส่ง token ใน response body** (JavaScript ในหน้าเว็บจะอ่านได้ `httpOnly` ก็ไม่ช่วยอะไร)
+     - รู้ว่าเป็น production จาก `NODE_ENV`: เพิ่มใน `src/config/env.ts` ว่า `NODE_ENV: z.enum(['development', 'test', 'production']).default('development')` แล้วใช้ `secure: env.NODE_ENV === 'production'` ไม่ต้องใส่ใน `.env` หรือ Render เพราะ `Dockerfile` ตั้งเป็น `production` ให้ตอน deploy แล้ว
    - `POST /auth/logout` → ลบ cookie
    - `GET /auth/me` → ข้อมูลคนที่ login **ไม่มี `passwordHash`**
 2. Guard ที่อ่าน JWT จาก cookie **หรือ** header `Authorization: Bearer` (ไว้ทดสอบใน Swagger/Postman)
+   - ตรวจ token ผ่านแล้ว Guard เก็บคนที่ login ไว้ที่ `req.user = { id: payload.sub }`
+   - `@CurrentUser()` ที่เห็นใน GUIDELINE ยังไม่มีใน starter ให้สร้างเองที่ `src/auth/current-user.decorator.ts`:
+
+   ```ts
+   import { createParamDecorator, type ExecutionContext } from '@nestjs/common';
+
+   export type AuthUser = { id: number };
+
+   // ใช้ได้เฉพาะ endpoint ที่มี Guard เพราะ Guard เป็นคนใส่ req.user
+   export const CurrentUser = createParamDecorator((_data: unknown, context: ExecutionContext) => {
+     return context.switchToHttp().getRequest<{ user: AuthUser }>().user;
+   });
+   ```
+
+   ใน controller: `create(@Body() dto: CreateEventDto, @CurrentUser() user: AuthUser)` แล้วส่ง `user.id` ให้ service (import แบบ `import { CurrentUser, type AuthUser } from ...`)
 3. Events ทั้งหมดต้อง login และ service เช็กว่าเป็นเจ้าของ: ไม่ login → 401, ไม่ใช่ของตัวเอง → 403
 4. หน้าเว็บ: หน้า sign up / login, ปุ่ม logout ใน Navbar, ยังไม่ login แล้วเข้า `/calendar` ให้พาไปหน้า login
    - Next 16 ใช้ไฟล์ `src/proxy.ts` (export function `proxy`) แทน `middleware.ts` ที่ tutorial เก่าพูดถึง ดู `node_modules/next/dist/docs/`

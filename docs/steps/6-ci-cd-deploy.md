@@ -30,7 +30,7 @@ jobs:
       # TODO: build (ต้องมาก่อน typecheck: สร้าง Prisma client), typecheck, unit test
 
   ui:
-    # TODO: เหมือน api แต่ของ apps/ui: typecheck, npm test (Vitest), build (ต้องมี API_URL)
+    # TODO: เหมือน api แต่ของ apps/ui: typecheck, npm test (Vitest), build (ไม่ต้องตั้ง API_URL ใน CI มีค่าตั้งต้นให้แล้ว ค่าจริงใส่ใน Vercel)
 
   ai:
     # TODO: ใช้ actions/setup-python (python-version-file: apps/ai/.python-version)

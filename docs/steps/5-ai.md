@@ -27,6 +27,24 @@
 
 1. `POST /events/parse` (ต้อง login) เรียก AI service พร้อม secret และ **timeout 30 วินาที**
 2. ตรวจผลจาก AI ด้วย DTO เหมือนข้อมูลจากผู้ใช้ **ยังไม่บันทึก** ส่งร่างกลับไปให้หน้าเว็บ
+   - ผลจาก AI ไม่ได้มาจาก `@Body()` จึงไม่ผ่าน `ValidationPipe` ต้องเรียกตรวจเอง และ event หลายอันต้องบอกให้ตรวจข้างในทีละอัน:
+
+   ```ts
+   // dto: ParsedEventDto คือ event หนึ่งอัน ใส่ validation เหมือน CreateEventDto
+   export class ParseResponseDto {
+     @IsArray()
+     @ValidateNested({ each: true })   // จาก class-validator
+     @Type(() => ParsedEventDto)       // จาก class-transformer
+     events: ParsedEventDto[];
+   }
+
+   // service: raw คือ JSON ที่ AI service ตอบ
+   // หยิบเฉพาะ events ออกมา ถ้า raw เป็น null หรือไม่ใช่ object จะได้ไม่พัง แต่ไปไม่ผ่าน validate แทน
+   const events = (raw as { events?: unknown } | null)?.events;
+   const parsed = plainToInstance(ParseResponseDto, { events });   // จาก class-transformer
+   const errors = await validate(parsed);                          // จาก class-validator
+   if (errors.length > 0) { /* ตอบ 503 ตามข้อ 3 */ }
+   ```
 3. AI ล่ม, timeout หรือ**ตอบมาผิดรูปแบบ** (ไม่ผ่าน DTO) → ตอบ 503 `{ "code": "AI_UNAVAILABLE" }` ไม่ใช่ 500 หรือ 400 เพราะผู้ใช้ไม่ได้ทำผิด
 
 ## ทำอะไร: หน้าเว็บ
