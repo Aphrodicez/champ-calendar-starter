@@ -32,7 +32,7 @@ npm install -D @types/cookie-parser
 
 1. Module `auth` และ `users`
    - `POST /auth/signup` (อีเมล + รหัสผ่านอย่างน้อย 8 ตัว) → hash ด้วย `bcryptjs` cost 12
-   - `POST /auth/login` → ถูกต้องแล้วออก JWT ใส่ cookie `httpOnly`, `sameSite: 'lax'`, `secure` เมื่อเป็น production **ห้ามส่ง token ใน response body** (JavaScript ในหน้าเว็บจะอ่านได้ `httpOnly` ก็ไม่ช่วยอะไร)
+   - `POST /auth/login` → ถูกต้องแล้วออก JWT ใส่ cookie ชื่อ `access_token` (ใช้ชื่อเดียวกันตอนตั้ง, ใน Guard, ตอน logout และใน `src/proxy.ts`) แบบ `httpOnly`, `sameSite: 'lax'`, `secure` เมื่อเป็น production **ห้ามส่ง token ใน response body** (JavaScript ในหน้าเว็บจะอ่านได้ `httpOnly` ก็ไม่ช่วยอะไร)
      - รู้ว่าเป็น production จาก `NODE_ENV`: เพิ่มใน `src/config/env.ts` ว่า `NODE_ENV: z.enum(['development', 'test', 'production']).default('development')` แล้วใช้ `secure: env.NODE_ENV === 'production'` ไม่ต้องใส่ใน `.env` หรือ Render เพราะ `Dockerfile` ตั้งเป็น `production` ให้ตอน deploy แล้ว
    - `POST /auth/logout` → ลบ cookie
    - `GET /auth/me` → ข้อมูลคนที่ login **ไม่มี `passwordHash`**
@@ -53,7 +53,7 @@ npm install -D @types/cookie-parser
 
    ใน controller: `create(@Body() dto: CreateEventDto, @CurrentUser() user: AuthUser)` แล้วส่ง `user.id` ให้ service (import แบบ `import { CurrentUser, type AuthUser } from ...`)
 3. Events ทั้งหมดต้อง login และ service เช็กว่าเป็นเจ้าของ: ไม่ login → 401, ไม่ใช่ของตัวเอง → 403
-4. หน้าเว็บ: หน้า sign up / login, ปุ่ม logout ใน Navbar, ยังไม่ login แล้วเข้า `/calendar` ให้พาไปหน้า login
+4. หน้าเว็บ: หน้า `/signup` (สมัครเสร็จพาไป `/login`) และ `/login`, ปุ่ม logout ใน Navbar, ยังไม่ login แล้วเข้า `/calendar` ให้พาไปหน้า login
    - Next 16 ใช้ไฟล์ `src/proxy.ts` (export function `proxy`) แทน `middleware.ts` ที่ tutorial เก่าพูดถึง ดู `node_modules/next/dist/docs/`
    - cookie ปลอมผ่าน proxy ได้ ถ้า API ตอบ 401 หน้าเว็บต้องพาไป login อีกที
    - **login สำเร็จแล้วให้ไปหน้าถัดไปด้วย `window.location.assign('/calendar')` ไม่ใช่ `router.push`** เพราะบน production `<Link>` ใน Navbar โหลด `/calendar` ล่วงหน้าตั้งแต่ยังไม่ login แล้ว Next จำว่าโดนเด้งไป `/login` ถ้าใช้ `router.push` จะ login ผ่านแต่เด้งกลับหน้า login ตอน `npm run dev` จะไม่เห็นบั๊กนี้

@@ -37,11 +37,42 @@ Starter มีแค่ **โครงและตัวอย่าง** (modul
 
 ต้องมี 5 อย่าง: **Git, Node.js 24 (มี npm มาด้วย), Python 3.12 (มี pip และ venv), Docker Desktop** และ editor (แนะนำ VS Code)
 
-> **Windows: ใช้ WSL2 (Ubuntu)** คำสั่งทั้งหมดใน repo นี้เป็นแบบ bash (`cp`, `(cd ... && ...)`, ไฟล์ `.sh`) ใช้ใน PowerShell ไม่ได้
-> 1. เปิด PowerShell แบบ Administrator: `wsl --install` แล้วรีสตาร์ทเครื่อง ตั้ง username/password ของ Ubuntu
-> 2. ลง Docker Desktop ฝั่ง Windows แล้วเปิด Settings → Resources → WSL integration → เปิด Ubuntu
-> 3. ลง VS Code ฝั่ง Windows และ extension **WSL** แล้วเปิดโฟลเดอร์ผ่าน `code .` จากใน Ubuntu
-> 4. จากนี้ทำทุกอย่าง**ใน Ubuntu** ตามหัวข้อ "Linux / WSL" ข้างล่าง และ clone repo ไว้ใน Ubuntu (`~/...`) ห้ามไว้ใน `/mnt/c/...` (ช้ามากและ hot reload ไม่ทำงาน)
+### Windows (ใช้ Git Bash)
+
+คำสั่งทั้งหมดใน repo นี้เป็นแบบ bash ใช้ใน PowerShell หรือ CMD ไม่ได้ทุกคำสั่ง ให้ใช้ **Git Bash** ซึ่งมากับ Git
+
+1. เปิด PowerShell แล้วลงทีละบรรทัด (ใช้ PowerShell แค่ข้อนี้ข้อเดียว):
+
+   ```powershell
+   winget install -e --id Git.Git
+   winget install -e --id OpenJS.NodeJS.24
+   winget install -e --id Python.Python.3.12
+   winget install -e --id Microsoft.VisualStudioCode
+   winget install -e --id Docker.DockerDesktop
+   ```
+
+   ต้องเป็น `NodeJS.24` ไม่ใช่ `NodeJS.LTS` (จะได้รุ่นใหม่กว่า) ถ้าเครื่องไม่มี `winget` ให้โหลดตัวติดตั้งจากเว็บของแต่ละตัว เลือก Node 24 และ Python 3.12
+2. รีสตาร์ทเครื่อง แล้วเปิดแอป Docker Desktop กดยอมรับเงื่อนไข ถ้ามันบอกว่า WSL เก่าหรือยังไม่มี ให้เปิด PowerShell แบบ Administrator รัน `wsl --update` แล้วรีสตาร์ทอีกครั้ง (Docker ใช้ WSL อยู่เบื้องหลัง เราไม่ต้องลง Ubuntu)
+3. ตั้งให้ VS Code ใช้ Git Bash: กด `Ctrl+Shift+P` → **Terminal: Select Default Profile** → **Git Bash** แล้วเปิด terminal ใหม่ (Terminal → New Terminal) จากนี้รันทุกคำสั่งในนี้
+4. ตอน clone เลือกโฟลเดอร์ที่ path เป็นภาษาอังกฤษ ไม่มีเว้นวรรค และ**ไม่อยู่ใน OneDrive** เช่น `C:\dev` (Desktop และ Documents ของหลายเครื่องอยู่ใน OneDrive ทำให้ `npm install` ช้าหรือ error)
+
+คำสั่งที่ต่างจาก Mac มีแค่ของ Python:
+
+| Mac / Linux | Windows (Git Bash) |
+|---|---|
+| `python3.12` | `py -3.12` |
+| `.venv/bin/...` | `.venv/Scripts/...` |
+| `source .venv/bin/activate` | `source .venv/Scripts/activate` |
+
+<details>
+<summary>ทางสำรอง: ใช้ WSL2 (ถ้า Git Bash ติดปัญหาที่แก้ไม่ได้ หรือถนัด Linux อยู่แล้ว)</summary>
+
+1. เปิด PowerShell แบบ Administrator: `wsl --install` แล้วรีสตาร์ทเครื่อง ตั้ง username/password ของ Ubuntu
+2. ลง Docker Desktop ฝั่ง Windows แล้วเปิด Settings → Resources → WSL integration → เปิด Ubuntu
+3. ลง VS Code ฝั่ง Windows และ extension **WSL** แล้วเปิดโฟลเดอร์ผ่าน `code .` จากใน Ubuntu
+4. จากนี้ทำทุกอย่าง**ใน Ubuntu** ตามหัวข้อ "Linux / WSL" ข้างล่าง และ clone repo ไว้ใน Ubuntu (`~/...`) ห้ามไว้ใน `/mnt/c/...` (ช้ามากและ hot reload ไม่ทำงาน)
+
+</details>
 
 ### macOS
 
@@ -75,7 +106,7 @@ git config --global user.email "อีเมลที่ใช้กับ GitHu
 
 **Login GitHub** (ต้องทำก่อน clone เพราะ repo เป็น private และ GitHub ไม่รับรหัสผ่านใน terminal):
 
-1. เปิด VS Code (Windows: ให้ต่อกับ WSL ก่อน) กด `Cmd/Ctrl+Shift+P` → **Git: Clone** → **Clone from GitHub**
+1. เปิด VS Code กด `Cmd/Ctrl+Shift+P` → **Git: Clone** → **Clone from GitHub**
 2. กด Allow แล้ว login ใน browser จากนั้นเลือก repo ของตัวเอง
 3. หลังจากนี้ใช้ `git push` ใน terminal **ของ VS Code** ได้เลย
 
@@ -87,7 +118,7 @@ git config --global user.email "อีเมลที่ใช้กับ GitHu
 git --version        # มีเลขเวอร์ชันก็พอ
 node -v              # ต้องขึ้น v24.x
 npm -v               # ต้อง 11 ขึ้นไป
-python3.12 --version # ต้องขึ้น 3.12.x
+python3.12 --version # ต้องขึ้น 3.12.x (Windows: py -3.12 --version)
 docker --version
 docker compose version
 docker run --rm hello-world   # ต้องเห็น "Hello from Docker!" ถ้า error ให้เปิดแอป Docker Desktop ก่อน
@@ -100,11 +131,24 @@ docker run --rm hello-world   # ต้องเห็น "Hello from Docker!" �
 ```bash
 cp .env.example .env                      # คำสั่ง test/migrate/seed ในเครื่องต้องใช้ไฟล์นี้
 (cd apps/api && npm install)              # สำหรับรัน test และคำสั่ง db ในเครื่อง
-(cd apps/ai && python3.12 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt)
 (cd apps/ui && npm install && npx playwright install chromium)
 ```
 
-> **venv ของ Python:** `.venv` ใน `apps/ai` คือที่เก็บ package ของโปรเจกต์นี้ แยกจากเครื่อง ก่อนรัน `pytest`, `ruff` หรือ `pip install` ทุกครั้งต้องเปิดใช้ก่อน: `cd apps/ai && source .venv/bin/activate` (หน้า terminal จะขึ้น `(.venv)`) ปิด terminal แล้วต้องทำใหม่ ถ้าขึ้น `command not found: pytest` แปลว่ายังไม่ได้ activate
+ส่วน Python ใช้บรรทัดของเครื่องตัวเอง:
+
+```bash
+# Mac / Linux
+(cd apps/ai && python3.12 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt)
+```
+
+```bash
+# Windows (Git Bash)
+(cd apps/ai && py -3.12 -m venv .venv && .venv/Scripts/pip install -r requirements-dev.txt)
+```
+
+> `npm install` อาจขึ้นว่ามี vulnerabilities และแนะนำ `npm audit fix --force` **ไม่ต้องรัน** มันอาจเปลี่ยนเวอร์ชัน package จนโปรเจกต์พัง
+
+> **venv ของ Python:** `.venv` ใน `apps/ai` คือที่เก็บ package ของโปรเจกต์นี้ แยกจากเครื่อง ก่อนรัน `pytest`, `ruff` หรือ `pip install` ทุกครั้งต้องเปิดใช้ก่อน: `cd apps/ai && source .venv/bin/activate` (Windows: `source .venv/Scripts/activate`) (หน้า terminal จะขึ้น `(.venv)`) ปิด terminal แล้วต้องทำใหม่ ถ้าขึ้น `command not found: pytest` แปลว่ายังไม่ได้ activate
 
 > Linux / WSL: ใช้ `npx playwright install --with-deps chromium` แทน (ลง library ของระบบที่ browser ต้องใช้ จะถาม password ของ Ubuntu) ไม่อย่างนั้น Playwright เปิด browser ไม่ได้
 
@@ -133,9 +177,15 @@ npm run dev                   # เปิด http://localhost:3000
 | แก้ `schema.prisma` แล้ว API ยังไม่รู้จัก field ใหม่ | `npm run db:migrate -- --name <ชื่อ>` ใน `apps/api` แล้ว `docker compose restart api` |
 | AI (Claude Code, Codex ฯลฯ) รัน `npm run db:reset` แล้ว Prisma ไม่ยอม | ตั้งใจให้เป็นแบบนั้น: Prisma กันไม่ให้ AI ล้าง DB เอง ให้รันคำสั่งนี้เองในเทอร์มินัล |
 | `gh pr create` ไปเปิด PR ที่ repo starter | `gh repo set-default <ชื่อเรา>/<ชื่อ repo>` (เกิดหลังเพิ่ม remote `upstream`) |
+| API ขึ้น `Cannot find module './xxx.js'` ซ้ำ ๆ หรือ route ใหม่ได้ 404 ทั้งที่ไฟล์มีอยู่แล้ว | `docker compose restart api` (เกิดเมื่อเขียน `import` ก่อนสร้างไฟล์ ตัวดูไฟล์ใน container เลยไม่เห็นไฟล์ใหม่) |
+| Windows: `python3.12: command not found` หรือ `.venv/bin/activate: No such file` | ใช้ `py -3.12` และ `.venv/Scripts/activate` (ดู [Windows](#windows-ใช้-git-bash)) |
+| Windows: ลงโปรแกรมแล้วแต่ขึ้น `command not found` | ปิด VS Code ทุกหน้าต่างแล้วเปิดใหม่ terminal เก่ายังไม่รู้จักโปรแกรมที่เพิ่งลง |
+| Windows: ส่งภาษาไทยด้วย `curl -d` แล้วในฐานข้อมูลเป็น `???` | เป็นที่ Git Bash ไม่ใช่โค้ดเรา ให้ลองภาษาไทยผ่านหน้าเว็บหรือ Swagger แทน |
 | check `secrets` แดง | ดู [docs/git-workflow.md](docs/git-workflow.md#check-secrets-แดง) |
 
 ### คำสั่งที่ใช้บ่อย
+
+Windows เปลี่ยน `.venv/bin/activate` เป็น `.venv/Scripts/activate`
 
 | ทำอะไร | ที่ไหน | คำสั่ง |
 |---|---|---|

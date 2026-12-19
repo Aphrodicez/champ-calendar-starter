@@ -25,7 +25,7 @@
 
 - [ ] migration อยู่ใน git
 - [ ] seed รัน 2 รอบติดกันได้ไม่ error ไม่มีข้อมูลซ้ำ
-- [ ] ดูข้อมูลได้ด้วย `npx prisma studio`
+- [ ] ดูข้อมูลได้ด้วย `npx prisma studio` (ถ้า browser ไม่เปิดเองหรือขึ้น error `xdg-open` ให้ใช้ `npx prisma studio --browser none` แล้วเปิดลิงก์ที่มันแสดงเอง)
 
 ## ตอบใน PR
 

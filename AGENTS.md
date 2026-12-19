@@ -12,7 +12,8 @@ This repo is a **learning project**. The person you are helping is a student who
 - Never write secrets, real API keys or personal data into files. New env vars go in `.env.example` with a placeholder. Fake secrets in tests must look fake (e.g. `'x'.repeat(32)`), or gitleaks fails the PR.
 - Never run destructive database commands such as `npm run db:reset` yourself: Prisma refuses when an AI agent runs them. Ask the student to run them in their own terminal.
 - After `npm install <pkg>` in `apps/api`, tell the student to run `docker compose up -d --build api`; after a schema change, `npm run db:migrate -- --name <name>` then `docker compose restart api`.
-- Run the relevant tests after a change: `npm test` (apps/api), `.venv/bin/pytest` (apps/ai), `npm test` and `npx playwright test` (apps/ui).
+- On Windows the team uses Git Bash: write bash commands, not PowerShell.
+- Run the relevant tests after a change: `npm test` (apps/api), `.venv/bin/pytest` (apps/ai; on Windows `.venv/Scripts/pytest`), `npm test` and `npx playwright test` (apps/ui).
 
 ## Stack
 

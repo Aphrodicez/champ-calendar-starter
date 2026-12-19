@@ -46,6 +46,23 @@
    ```
 3. เริ่มจาก `Note` ก่อน แล้วค่อย `events`
 4. ทุก endpoint มี: คำอธิบายสั้น, schema ของ request/response, error ที่เป็นไปได้ (400/404)
+   - response จะมี schema ก็ต่อเมื่อ controller บอกว่าคืน **class** ถ้าคืนผลจาก Prisma เฉย ๆ ช่อง response จะว่าง ให้สร้าง class ในไฟล์ที่ลงท้าย `.dto.ts` แล้วใส่เป็น return type:
+
+   ```ts
+   // src/events/dto/event-response.dto.ts
+   export class EventResponseDto {
+     id: number;
+     title: string;
+     startAt: Date;
+     endAt: Date;
+     allDay: boolean;
+     location: string | null;
+     description: string | null;
+   }
+
+   // events.controller.ts
+   findOne(@Param('id', ParseIntPipe) id: number): Promise<EventResponseDto> {
+   ```
 5. เปิด `/docs` กด "Try it out" ยิงได้จริงทุกตัว
 
 ## ทำอะไร: ต่อหน้าเว็บ (และเจอ CORS)
@@ -53,7 +70,7 @@
 1. เปลี่ยนหน้าปฏิทินจาก mock เป็นข้อมูลจริง ส่วนที่กดได้ (ฟอร์มเพิ่ม/แก้) เป็น Client Component
 2. **ลองเรียก `http://localhost:3001/events` ตรง ๆ จาก Client Component** แล้วเปิด DevTools → Console จะเจอ error CORS
 3. อ่าน [docs/cors-and-proxy.md](../cors-and-proxy.md) แล้วเปลี่ยนไปเรียก `/backend/events` แทน
-4. หลังบันทึกแล้วหน้าแสดงข้อมูลใหม่ทันที
+4. เพิ่ม แก้ และ**ลบ** event ได้จากหน้าเว็บ (ปุ่มลบอยู่ในหน้ารายละเอียด ถามยืนยันก่อนลบ) แล้วหน้าแสดงข้อมูลใหม่ทันที
 5. ทำสถานะ **error** ที่เว้นไว้จากขั้น 1: API ล่มหรือตอบ error แล้วเห็นข้อความแจ้ง ไม่ใช่หน้าว่าง (ลองได้ด้วย `docker compose stop api` แล้ว `docker compose start api`)
 
 > Playwright: `getByRole('alert')` เจอตัวประกาศเปลี่ยนหน้าของ Next ด้วย ให้กรองด้วยข้อความ เช่น `getByRole('alert').filter({ hasText: '...' })`
@@ -61,7 +78,7 @@
 ## Checklist
 
 - [ ] `/docs` ใช้ได้ทุก endpoint
-- [ ] Playwright: เพิ่ม event แล้วเห็นในปฏิทิน
+- [ ] Playwright: เพิ่ม event แล้วเห็นในปฏิทิน ลบแล้วหายไป
 - [ ] ไม่มี Prisma ใน controller (lint ผ่าน)
 
 ## ตอบใน PR
