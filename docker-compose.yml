@@ -10,8 +10,8 @@ services:
       POSTGRES_PASSWORD: champ
       POSTGRES_DB: champ
     ports:
-      # 5433 ฝั่งเครื่องเรา กันชนกับ Postgres ที่อาจลงไว้แล้ว
-      - "5433:5432"
+      # 5433 ฝั่งเครื่องเรา กันชนกับ Postgres ที่อาจลงไว้แล้ว (เปลี่ยนเลขได้ที่ DB_PORT ใน .env)
+      - "${DB_PORT:-5433}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:

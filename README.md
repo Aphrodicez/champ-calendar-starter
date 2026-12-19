@@ -41,7 +41,7 @@ Starter มีแค่ **โครงและตัวอย่าง** (modul
 | ------------------------------- | -------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
 | Git                             | ล่าสุด   | [git-scm.com](https://git-scm.com/downloads)                                                 | Windows จะได้ Git Bash มาด้วย                                                                     |
 | Node.js (มี npm มาด้วย)         | **24**   | [nodejs.org](https://nodejs.org/en/download)                                                 | เลือก **v24** เองในช่องเวอร์ชัน ถ้ามี nvm อยู่แล้วให้ลงผ่าน nvm (ดูใต้ [เช็กว่าครบ](#เช็กว่าครบ)) |
-| uv (ตัวจัดการ Python) | ล่าสุด | [docs.astral.sh/uv](https://docs.astral.sh/uv/getting-started/installation/) | ไม่ต้องลง Python เอง uv หา Python 3.12 ในเครื่องให้ ถ้าไม่มีจะโหลดให้ และไม่แตะ Python รุ่นอื่นที่มีอยู่แล้ว ลงเสร็จให้เปิด terminal ใหม่ |
+| uv (ตัวจัดการ Python) | ล่าสุด | [docs.astral.sh/uv](https://docs.astral.sh/uv/getting-started/installation/) | ไม่ต้องลง Python เอง uv หา Python 3.12 ในเครื่องให้ ถ้าไม่มีจะโหลดให้ และไม่แตะ Python รุ่นอื่นที่มีอยู่แล้ว Windows: วางคำสั่ง `powershell ...` ของหน้านั้นใน Git Bash ได้เลย ลงเสร็จให้ปิด VS Code ทุกหน้าต่าง แล้วเปิดใหม่จาก Start Menu (Mac / Linux: เปิด terminal ใหม่) |
 | Docker Desktop                  | ล่าสุด   | [docs.docker.com](https://docs.docker.com/get-started/get-docker/)                           | ลงแล้วเปิดแอปและกดยอมรับเงื่อนไขก่อนใช้                                                           |
 | VS Code (หรือ editor อื่น)      | ล่าสุด   | [code.visualstudio.com](https://code.visualstudio.com/download)                              |                                                                                                   |
 
@@ -128,6 +128,8 @@ docker compose up -d --wait                              # เปิด Postgres
 
 > `npm install` อาจขึ้นว่ามี vulnerabilities และแนะนำ `npm audit fix --force` **ไม่ต้องรัน** มันอาจเปลี่ยนเวอร์ชัน package จนโปรเจกต์พัง
 
+> ข้อความที่ดูเหมือน error แต่ข้ามได้: `npm warn ...` (เช่น `ERESOLVE` ตอนลง `apps/ui`) และกรอบ `Update available` ของ Prisma **ไม่ต้องอัปเดตตาม** ที่ต้องหยุดคือบรรทัดที่ขึ้นว่า `error` หรือ `failed`
+
 > **venv ของ Python:** `uv venv` สร้าง `apps/ai/.venv` ซึ่งเป็นที่เก็บ Python 3.12 และ package ของโปรเจกต์นี้ แยกจากเครื่อง ใน `apps/ai` ให้ใส่ `uv run` หน้าคำสั่ง Python ทุกครั้ง เช่น `uv run pytest` แล้ว uv จะใช้ของใน `.venv` ให้เอง ไม่ต้อง activate ส่วนลง package ใช้ `uv pip install ชื่อ`
 
 > Linux / WSL: ใช้ `npx playwright install --with-deps chromium` แทน (ลง library ของระบบที่ browser ต้องใช้ จะถาม password ของ Ubuntu) ไม่อย่างนั้น Playwright เปิด browser ไม่ได้
@@ -191,10 +193,14 @@ uv run uvicorn app.main:create_app --factory --port 8000 --reload
 
 เกิดเมื่อเครื่องมี Postgres อีกตัว (ลงไว้เอง หรือ container ของโปรเจกต์อื่น) ใช้พอร์ต 5433 อยู่ บน Windows `docker compose up` อาจขึ้น `Healthy` ตามปกติ แต่ API ไปคุยกับ Postgres ตัวนั้นแทนของเรา จึงขึ้นว่ารหัสผ่านผิด
 
-ไม่ต้องถอนตัวเดิม ให้ย้ายของเราไปพอร์ต 5434 โดยแก้ 2 ที่ให้เลขตรงกัน:
+ไม่ต้องถอนตัวเดิม ให้ย้ายของเราไปพอร์ต 5434 โดยแก้ 2 บรรทัดใน `.env` ให้เลขตรงกัน:
 
-1. `docker-compose.yml`: `"5433:5432"` → `"5434:5432"` (แก้แค่เลขหน้า)
-2. `.env`: ใน `DATABASE_URL` เปลี่ยน `localhost:5433` → `localhost:5434`
+```bash
+DATABASE_URL=postgresql://champ:champ@localhost:5434/champ
+DB_PORT=5434
+```
+
+`.env` ไม่อยู่ใน git จึงไม่มีอะไรต้อง commit
 
 แล้วรันที่ root ของ repo:
 
