@@ -8,7 +8,8 @@
 
 1. สร้าง module `events` (`nest g module events` ฯลฯ) แบบเดียวกับ `notes`
 2. Endpoint
-   - `GET /events?from=&to=` ดึงตามช่วงวันที่ (query เป็น ISO string มี DTO)
+   - `GET /events?from=&to=` ดึงตามช่วงวันที่ (query เป็น ISO string มี DTO) ต้องส่งทั้ง `from` และ `to` ขาดตัวไหนตอบ 400
+     - เอา event ที่**คาบเกี่ยว**กับช่วงด้วย ไม่ใช่แค่ที่เริ่มในช่วง: `startAt < to` และ `endAt > from` ไม่อย่างนั้น event ข้ามเดือนจะหายไปจากเดือนที่สอง
    - `GET /events/:id`, `POST /events`, `PATCH /events/:id`, `DELETE /events/:id`
 3. DTO ตรวจ: ชื่อไม่ว่าง, `endAt` ต้องหลัง `startAt` (event ทั้งวันเก็บเวลาแบบไหน ดู [ข้อมูล](README.md#ข้อมูล))
 4. Error ตอบเป็นรหัส เช่น `{ "code": "EVENT_NOT_FOUND" }` ให้หน้าเว็บแปลเอง

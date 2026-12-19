@@ -4,14 +4,18 @@
 
 ## ทำอะไร
 
-1. เพิ่ม model ใน `apps/api/prisma/schema.prisma`
+1. ใน `apps/api` รัน `npm install bcryptjs` (ใช้ hash รหัสผ่านใน seed และในขั้น 4 มี type ให้แล้ว ไม่ต้องลง `@types/bcryptjs`)
+2. เพิ่ม model ใน `apps/api/prisma/schema.prisma`
    - `User`: `id`, `email` (unique), `passwordHash`, `createdAt`
    - `Event`: `id`, `title`, `startAt`, `endAt`, `allDay`, `location?`, `description?`, `userId` → `User`, `createdAt`, `updatedAt`
    - เวลาเป็น `DateTime` (Prisma เก็บเป็น UTC)
-2. สร้าง migration: `npm run db:migrate -- --name add_user_event` (สร้าง Prisma client ใหม่ให้ด้วย) แล้ว `docker compose restart api` ให้ container รู้จักตารางใหม่
-3. แก้ `prisma/seed.ts` ให้มี 2 user (A, B) และ event ของแต่ละคน **ใช้ upsert** รันซ้ำได้
+3. สร้าง migration: `npm run db:migrate -- --name add_user_event` (สร้าง Prisma client ใหม่ให้ด้วย)
+4. แก้ `prisma/seed.ts` ให้มี 2 user (A, B) และ event ของแต่ละคน **ใช้ upsert** รันซ้ำได้
    - รหัสผ่านใน seed ต้อง hash ด้วย `bcryptjs` เหมือนของจริง (เป็นรหัสทดสอบเท่านั้น)
-4. ลอง `npm run db:reset` แล้ว seed ใหม่ **รันเองในเทอร์มินัล** ถ้าให้ AI รัน Prisma จะไม่ยอม (กันไม่ให้ AI ล้าง DB)
+5. รัน `docker compose up -d --build api` แล้วดู `docker compose logs api` ว่าเปิดได้ไม่มี error
+   - ต้องมี `--build` เพราะเพิ่งลง package ใหม่ และ container รัน seed ทุกครั้งที่เปิด ถ้าไม่ build จะขึ้นว่าหา `bcryptjs` ไม่เจอ
+   - ครั้งต่อไปที่แก้แค่ตาราง ไม่ได้ลง package ใช้ `docker compose restart api` ก็พอ
+6. ลอง `npm run db:reset` แล้ว seed ใหม่ **รันเองในเทอร์มินัล** ถ้าให้ AI รัน Prisma จะไม่ยอม (กันไม่ให้ AI ล้าง DB)
 
 ## Checklist
 
