@@ -4,13 +4,13 @@ Starter สำหรับ Sprint 0 ของ ChAMP Dev: แต่ละคน�
 
 ไม่มีสอนเป็นคาบ ทุกอย่างอยู่ใน repo นี้: อ่าน → ทำทีละขั้น → เปิด PR → คุยกับพี่
 
-| อ่านอะไร | เมื่อไร |
-|---|---|
-| [docs/steps/README.md](docs/steps/README.md) | โจทย์ทั้งหมดและลำดับขั้น |
-| [GUIDELINE.md](GUIDELINE.md) | กฎการเขียนโค้ดที่ต้องทำตาม (มีตัวอย่างผิด/ถูก) |
-| [GLOSSARY.md](GLOSSARY.md) | เจอคำที่ไม่รู้จัก |
-| [AGENTS.md](AGENTS.md) | ถ้าใช้ AI ช่วยเขียนโค้ด (Antigravity, Copilot ฯลฯ) จะอ่านไฟล์นี้ |
-| [docs/git-workflow.md](docs/git-workflow.md) | branch, PR, rebase และวิธีกู้เมื่อพัง |
+| อ่านอะไร                                     | เมื่อไร                                                          |
+| -------------------------------------------- | ---------------------------------------------------------------- |
+| [docs/steps/README.md](docs/steps/README.md) | โจทย์ทั้งหมดและลำดับขั้น                                         |
+| [GUIDELINE.md](GUIDELINE.md)                 | กฎการเขียนโค้ดที่ต้องทำตาม (มีตัวอย่างผิด/ถูก)                   |
+| [GLOSSARY.md](GLOSSARY.md)                   | เจอคำที่ไม่รู้จัก                                                |
+| [AGENTS.md](AGENTS.md)                       | ถ้าใช้ AI ช่วยเขียนโค้ด (Antigravity, Copilot ฯลฯ) จะอ่านไฟล์นี้ |
+| [docs/git-workflow.md](docs/git-workflow.md) | branch, PR, rebase และวิธีกู้เมื่อพัง                            |
 
 ## ในนี้มีอะไร
 
@@ -35,67 +35,48 @@ Starter มีแค่ **โครงและตัวอย่าง** (modul
 
 ## สิ่งที่ต้องลงในเครื่อง
 
-ต้องมี 5 อย่าง: **Git, Node.js 24 (มี npm มาด้วย), Python 3.12 (มี pip และ venv), Docker Desktop** และ editor (แนะนำ VS Code)
+เปิดลิงก์แล้วทำตามวิธีของ OS ตัวเอง **ดูเวอร์ชันให้ตรงก่อนกดโหลด** หน้าเว็บมักเสนอรุ่นล่าสุด ซึ่งไม่ใช่รุ่นที่เราใช้ ตัวไหนมีอยู่แล้วและเวอร์ชันตรง ไม่ต้องลงใหม่
+
+| โปรแกรม                         | เวอร์ชัน | วิธีติดตั้ง                                                                                  | ระวัง                                                                                             |
+| ------------------------------- | -------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Git                             | ล่าสุด   | [git-scm.com](https://git-scm.com/downloads)                                                 | Windows จะได้ Git Bash มาด้วย                                                                     |
+| Node.js (มี npm มาด้วย)         | **24**   | [nodejs.org](https://nodejs.org/en/download)                                                 | เลือก **v24** เองในช่องเวอร์ชัน ถ้ามี nvm อยู่แล้วให้ลงผ่าน nvm (ดูใต้ [เช็กว่าครบ](#เช็กว่าครบ)) |
+| Python (มี pip และ venv มาด้วย) | **3.12** | [Python 3.12.10](https://www.python.org/downloads/release/python-31210/) เลื่อนลงไปที่ Files | อย่ากดปุ่มโหลดหน้าแรกของ python.org จะได้รุ่นใหม่กว่า ส่วน Linux ดู[ข้างล่าง](#linux--wsl-ubuntu) |
+| Docker Desktop                  | ล่าสุด   | [docs.docker.com](https://docs.docker.com/get-started/get-docker/)                           | ลงแล้วเปิดแอปและกดยอมรับเงื่อนไขก่อนใช้                                                           |
+| VS Code (หรือ editor อื่น)      | ล่าสุด   | [code.visualstudio.com](https://code.visualstudio.com/download)                              |                                                                                                   |
+
+ลงครบแล้วอ่านหัวข้อของ OS ตัวเองต่อ (macOS ไม่มีอะไรเพิ่ม ข้ามไป [ตั้งค่าครั้งแรก](#ตั้งค่าครั้งแรก-ทุก-os) ได้เลย)
 
 ### Windows (ใช้ Git Bash)
 
 คำสั่งทั้งหมดใน repo นี้เป็นแบบ bash ใช้ใน PowerShell หรือ CMD ไม่ได้ทุกคำสั่ง ให้ใช้ **Git Bash** ซึ่งมากับ Git
 
-1. เปิด PowerShell แล้วลงทีละบรรทัด (ใช้ PowerShell แค่ข้อนี้ข้อเดียว):
-
-   ```powershell
-   winget install -e --id Git.Git
-   winget install -e --id OpenJS.NodeJS.24
-   winget install -e --id Python.Python.3.12
-   winget install -e --id Microsoft.VisualStudioCode
-   winget install -e --id Docker.DockerDesktop
-   ```
-
-   ต้องเป็น `NodeJS.24` ไม่ใช่ `NodeJS.LTS` (จะได้รุ่นใหม่กว่า) ถ้าเครื่องไม่มี `winget` ให้โหลดตัวติดตั้งจากเว็บของแต่ละตัว เลือก Node 24 และ Python 3.12
-2. รีสตาร์ทเครื่อง แล้วเปิดแอป Docker Desktop กดยอมรับเงื่อนไข ถ้ามันบอกว่า WSL เก่าหรือยังไม่มี ให้เปิด PowerShell แบบ Administrator รัน `wsl --update` แล้วรีสตาร์ทอีกครั้ง (Docker ใช้ WSL อยู่เบื้องหลัง เราไม่ต้องลง Ubuntu)
-3. ตั้งให้ VS Code ใช้ Git Bash: กด `Ctrl+Shift+P` → **Terminal: Select Default Profile** → **Git Bash** แล้วเปิด terminal ใหม่ (Terminal → New Terminal) จากนี้รันทุกคำสั่งในนี้
-4. ตอน clone เลือกโฟลเดอร์ที่ path เป็นภาษาอังกฤษ ไม่มีเว้นวรรค และ**ไม่อยู่ใน OneDrive** เช่น `C:\dev` (Desktop และ Documents ของหลายเครื่องอยู่ใน OneDrive ทำให้ `npm install` ช้าหรือ error)
+1. รีสตาร์ทเครื่อง แล้วเปิดแอป Docker Desktop ถ้ามันบอกว่า WSL เก่าหรือยังไม่มี ให้เปิด PowerShell แบบ Administrator รัน `wsl --update` แล้วรีสตาร์ทอีกครั้ง (Docker ใช้ WSL อยู่เบื้องหลัง เราไม่ต้องลง Ubuntu)
+2. ตั้งให้ VS Code ใช้ Git Bash: กด `Ctrl+Shift+P` → **Terminal: Select Default Profile** → **Git Bash** แล้วเปิด terminal ใหม่ (Terminal → New Terminal) จากนี้รันทุกคำสั่งในนี้
+3. ตอน clone เลือกโฟลเดอร์ที่ path เป็นภาษาอังกฤษ ไม่มีเว้นวรรค และ**ไม่อยู่ใน OneDrive** เช่น `C:\dev` (Desktop และ Documents ของหลายเครื่องอยู่ใน OneDrive ทำให้ `npm install` ช้าหรือ error)
 
 คำสั่งที่ต่างจาก Mac มีแค่ของ Python:
 
-| Mac / Linux | Windows (Git Bash) |
-|---|---|
-| `python3.12` | `py -3.12` |
-| `.venv/bin/...` | `.venv/Scripts/...` |
+| Mac / Linux                 | Windows (Git Bash)              |
+| --------------------------- | ------------------------------- |
+| `python3.12`                | `py -3.12`                      |
+| `.venv/bin/...`             | `.venv/Scripts/...`             |
 | `source .venv/bin/activate` | `source .venv/Scripts/activate` |
 
 <details>
 <summary>ทางสำรอง: ใช้ WSL2 (ถ้า Git Bash ติดปัญหาที่แก้ไม่ได้ หรือถนัด Linux อยู่แล้ว)</summary>
 
-1. เปิด PowerShell แบบ Administrator: `wsl --install` แล้วรีสตาร์ทเครื่อง ตั้ง username/password ของ Ubuntu
+1. เปิด PowerShell แบบ Administrator: `wsl --install` ([คู่มือ](https://learn.microsoft.com/windows/wsl/install)) แล้วรีสตาร์ทเครื่อง ตั้ง username/password ของ Ubuntu
 2. ลง Docker Desktop ฝั่ง Windows แล้วเปิด Settings → Resources → WSL integration → เปิด Ubuntu
 3. ลง VS Code ฝั่ง Windows และ extension **WSL** แล้วเปิดโฟลเดอร์ผ่าน `code .` จากใน Ubuntu
 4. จากนี้ทำทุกอย่าง**ใน Ubuntu** ตามหัวข้อ "Linux / WSL" ข้างล่าง และ clone repo ไว้ใน Ubuntu (`~/...`) ห้ามไว้ใน `/mnt/c/...` (ช้ามากและ hot reload ไม่ทำงาน)
 
 </details>
 
-### macOS
-
-```bash
-# Homebrew (ถ้ายังไม่มี): ดูคำสั่งที่ brew.sh
-brew install git python@3.12
-brew install --cask docker                 # แล้วเปิดแอป Docker ครั้งแรก กดยอมรับเงื่อนไข
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
-# ปิดแล้วเปิด terminal ใหม่ จากนั้นใน folder ของ repo:
-nvm install                                # อ่าน .nvmrc ได้ Node 24
-```
-
 ### Linux / WSL (Ubuntu)
 
-```bash
-sudo apt update && sudo apt install -y git curl
-sudo apt install -y python3.12 python3.12-venv   # Ubuntu 24.04 มี 3.12 อยู่แล้ว
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash
-# ปิดแล้วเปิด terminal ใหม่ จากนั้นใน folder ของ repo:
-nvm install                                # อ่าน .nvmrc ได้ Node 24
-```
-
-Docker: บน WSL ใช้ Docker Desktop ฝั่ง Windows (ข้างบน) ส่วน Linux แท้ลง Docker Engine ตาม docs.docker.com/engine/install แล้วรัน `sudo usermod -aG docker $USER` และ logout/login ใหม่ (ไม่อย่างนั้นต้องใส่ `sudo` ทุกครั้ง)
+- **Python:** python.org ไม่มีตัวติดตั้งสำหรับ Linux ให้ใช้ `sudo apt update && sudo apt install -y python3.12 python3.12-venv` (Ubuntu 24.04 มี 3.12 อยู่แล้ว)
+- **Docker:** บน WSL ใช้ Docker Desktop ฝั่ง Windows ส่วน Linux แท้ลง [Docker Engine](https://docs.docker.com/engine/install/) แล้วรัน `sudo usermod -aG docker $USER` และ logout/login ใหม่ (ไม่อย่างนั้นต้องใส่ `sudo` ทุกครั้ง)
 
 ### ตั้งค่าครั้งแรก (ทุก OS)
 
@@ -123,6 +104,16 @@ docker --version
 docker compose version
 docker run --rm hello-world   # ต้องเห็น "Hello from Docker!" ถ้า error ให้เปิดแอป Docker Desktop ก่อน
 ```
+
+**ถ้า `node -v` ไม่ใช่ v24** แปลว่าเครื่องมี Node รุ่นอื่นอยู่ก่อนแล้ว และ terminal ไปเรียกตัวนั้นแทน รัน `nvm version` ดูว่ามี nvm ไหม แล้วทำตามกรณีของตัวเอง:
+
+| เครื่องเรา                      | ทำอย่างไร                                                                                           |
+| ------------------------------- | --------------------------------------------------------------------------------------------------- |
+| Windows ที่มี nvm               | `nvm install 24` แล้ว `nvm use 24`                                                                  |
+| Mac / Linux ที่มี nvm           | `nvm install 24` แล้ว `nvm alias default 24` (ไม่อย่างนั้น terminal ที่เปิดใหม่จะกลับไปใช้รุ่นเดิม) |
+| ไม่มี nvm (`command not found`) | ถอน Node ตัวเก่าออก แล้วลง Node 24 จาก[ลิงก์ข้างบน](#สิ่งที่ต้องลงในเครื่อง)ใหม่                    |
+
+จากนั้นปิด terminal ทุกอัน (Windows: ปิด VS Code ทุกหน้าต่าง) เปิดใหม่ แล้วเช็ก `node -v` อีกครั้ง ใช้ nvm แล้วอยากกลับไปรุ่นเดิมสำหรับโปรเจกต์อื่น: `nvm use <รุ่นเดิม>`
 
 ## รันในเครื่อง
 
@@ -194,53 +185,73 @@ uvicorn app.main:create_app --factory --port 8000 --reload
 
 เลิกทำงาน: กด `Ctrl+C` ทุก terminal แล้วรัน `docker compose stop` (ข้อมูลไม่หาย)
 
-> Postgres ของเราใช้พอร์ต **5433** บนเครื่อง (ไม่ใช่ 5432) กันชนกับ Postgres ที่อาจลงไว้แล้ว
+> Postgres ของเราใช้พอร์ต **5433** บนเครื่อง (ไม่ใช่ 5432) กันชนกับ Postgres ที่อาจลงไว้แล้ว ถ้าเครื่องเรามีตัวอื่นใช้ 5433 อยู่ด้วย ดู [พอร์ต 5433 ชน](#พอร์ต-5433-ชน)
 
 ## ปัญหาที่เจอบ่อย
 
-| อาการ | ทำอย่างไร |
-|---|---|
-| API ขึ้น `Can't reach database server` หรือ `ECONNREFUSED ...:5433` | เปิดแอป Docker Desktop แล้วรัน `docker compose up -d --wait` |
-| `EADDRINUSE` หรือ `address already in use` (พอร์ต 3000, 3001 หรือ 8000) | มีตัวเก่ารันค้างอยู่: กด `Ctrl+C` ใน terminal เก่า ถ้าหาไม่เจอให้ปิด VS Code ทุกหน้าต่างแล้วเปิดใหม่ |
-| API ขึ้น `Cannot find module ...` ที่มีคำว่า `dist` | เปิด API ซ้ำสองตัว หรือรัน `npm run build` ตอน API เปิดอยู่ (ตัวใหม่ลบ `dist` ของตัวเก่า): กด `Ctrl+C` ให้หมดแล้วเปิดใหม่ตัวเดียว |
-| แก้ `.env` หรือลง package ใหม่แล้วไม่มีอะไรเปลี่ยน | กด `Ctrl+C` แล้วรันตัวนั้นใหม่ |
-| ตารางในฐานข้อมูลไม่ตรงกับ `schema.prisma` (เช่น `The table ... does not exist`) | `npm run db:migrate -- --name <ชื่อ>` ใน `apps/api` ถ้าเพิ่ง pull migration มา ใช้ `npm run db:deploy` |
-| AI (Claude Code, Codex ฯลฯ) รัน `npm run db:reset` แล้ว Prisma ไม่ยอม | ตั้งใจให้เป็นแบบนั้น: Prisma กันไม่ให้ AI ล้าง DB เอง ให้รันคำสั่งนี้เองในเทอร์มินัล |
-| `gh pr create` ไปเปิด PR ที่ repo starter | `gh repo set-default <ชื่อเรา>/<ชื่อ repo>` (เกิดหลังเพิ่ม remote `upstream`) |
-| Windows: `python3.12: command not found` หรือ `.venv/bin/activate: No such file` | ใช้ `py -3.12` และ `.venv/Scripts/activate` (ดู [Windows](#windows-ใช้-git-bash)) |
-| Windows: ลงโปรแกรมแล้วแต่ขึ้น `command not found` | ปิด VS Code ทุกหน้าต่างแล้วเปิดใหม่ terminal เก่ายังไม่รู้จักโปรแกรมที่เพิ่งลง |
-| Windows: ส่งภาษาไทยด้วย `curl -d` แล้วในฐานข้อมูลเป็น `???` | เป็นที่ Git Bash ไม่ใช่โค้ดเรา ให้ลองภาษาไทยผ่านหน้าเว็บหรือ Swagger แทน |
-| check `secrets` แดง | ดู [docs/git-workflow.md](docs/git-workflow.md#check-secrets-แดง) |
+| อาการ                                                                                                   | ทำอย่างไร                                                                                                                         |
+| ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| API ขึ้น `Can't reach database server` หรือ `ECONNREFUSED ...:5433`                                     | เปิดแอป Docker Desktop แล้วรัน `docker compose up -d --wait`                                                                      |
+| `P1000: Authentication failed` ตอน `db:deploy` หรือ `port is already allocated` ตอน `docker compose up` | มีโปรแกรมอื่นใช้พอร์ต 5433 อยู่ ดู [พอร์ต 5433 ชน](#พอร์ต-5433-ชน)                                                                |
+| `EADDRINUSE` หรือ `address already in use` (พอร์ต 3000, 3001 หรือ 8000)                                 | มีตัวเก่ารันค้างอยู่: กด `Ctrl+C` ใน terminal เก่า ถ้าหาไม่เจอให้ปิด VS Code ทุกหน้าต่างแล้วเปิดใหม่                              |
+| API ขึ้น `Cannot find module ...` ที่มีคำว่า `dist`                                                     | เปิด API ซ้ำสองตัว หรือรัน `npm run build` ตอน API เปิดอยู่ (ตัวใหม่ลบ `dist` ของตัวเก่า): กด `Ctrl+C` ให้หมดแล้วเปิดใหม่ตัวเดียว |
+| แก้ `.env` หรือลง package ใหม่แล้วไม่มีอะไรเปลี่ยน                                                      | กด `Ctrl+C` แล้วรันตัวนั้นใหม่                                                                                                    |
+| ตารางในฐานข้อมูลไม่ตรงกับ `schema.prisma` (เช่น `The table ... does not exist`)                         | `npm run db:migrate -- --name <ชื่อ>` ใน `apps/api` ถ้าเพิ่ง pull migration มา ใช้ `npm run db:deploy`                            |
+| AI (Claude Code, Codex ฯลฯ) รัน `npm run db:reset` แล้ว Prisma ไม่ยอม                                   | ตั้งใจให้เป็นแบบนั้น: Prisma กันไม่ให้ AI ล้าง DB เอง ให้รันคำสั่งนี้เองในเทอร์มินัล                                              |
+| `gh pr create` ไปเปิด PR ที่ repo starter                                                               | `gh repo set-default <ชื่อเรา>/<ชื่อ repo>` (เกิดหลังเพิ่ม remote `upstream`)                                                     |
+| Windows: `python3.12: command not found` หรือ `.venv/bin/activate: No such file`                        | ใช้ `py -3.12` และ `.venv/Scripts/activate` (ดู [Windows](#windows-ใช้-git-bash))                                                 |
+| ลง Node 24 แล้วแต่ `node -v` ยังเป็นรุ่นอื่น                                                            | เครื่องมี Node รุ่นอื่นอยู่ก่อน ดูวิธีแก้ใต้ [เช็กว่าครบ](#เช็กว่าครบ)                                                            |
+| Windows: ลงโปรแกรมแล้วแต่ขึ้น `command not found`                                                       | ปิด VS Code ทุกหน้าต่างแล้วเปิดใหม่ terminal เก่ายังไม่รู้จักโปรแกรมที่เพิ่งลง                                                    |
+| Windows: ส่งภาษาไทยด้วย `curl -d` แล้วในฐานข้อมูลเป็น `???`                                             | เป็นที่ Git Bash ไม่ใช่โค้ดเรา ให้ลองภาษาไทยผ่านหน้าเว็บหรือ Swagger แทน                                                          |
+| check `secrets` แดง                                                                                     | ดู [docs/git-workflow.md](docs/git-workflow.md#check-secrets-แดง)                                                                 |
+
+### พอร์ต 5433 ชน
+
+เกิดเมื่อเครื่องมี Postgres อีกตัว (ลงไว้เอง หรือ container ของโปรเจกต์อื่น) ใช้พอร์ต 5433 อยู่ บน Windows `docker compose up` อาจขึ้น `Healthy` ตามปกติ แต่ API ไปคุยกับ Postgres ตัวนั้นแทนของเรา จึงขึ้นว่ารหัสผ่านผิด
+
+ไม่ต้องถอนตัวเดิม ให้ย้ายของเราไปพอร์ต 5434 โดยแก้ 2 ที่ให้เลขตรงกัน:
+
+1. `docker-compose.yml`: `"5433:5432"` → `"5434:5432"` (แก้แค่เลขหน้า)
+2. `.env`: ใน `DATABASE_URL` เปลี่ยน `localhost:5433` → `localhost:5434`
+
+แล้วรันที่ root ของ repo:
+
+```bash
+docker compose up -d --wait
+(cd apps/api && npm run db:deploy && npm run db:seed)
+```
+
+ถ้า API เปิดอยู่ ให้กด `Ctrl+C` แล้วรันใหม่
 
 ### คำสั่งที่ใช้บ่อย
 
 Windows เปลี่ยน `.venv/bin/activate` เป็น `.venv/Scripts/activate`
 
-| ทำอะไร | ที่ไหน | คำสั่ง |
-|---|---|---|
-| unit test API | `apps/api` | `npm test` |
-| e2e test API | `apps/api` | `npm run test:e2e` (ต้องเปิด Postgres) |
-| lint / typecheck API | `apps/api` | `npm run lint` / `npm run typecheck` |
-| สร้าง migration | `apps/api` | `npm run db:migrate -- --name <ชื่อ>` |
-| ใส่ข้อมูลตั้งต้น | `apps/api` | `npm run db:seed` |
-| ล้าง DB ในเครื่อง | `apps/api` | `npm run db:reset` |
-| test AI | `apps/ai` | `source .venv/bin/activate` แล้ว `pytest` |
-| lint AI | `apps/ai` | `source .venv/bin/activate` แล้ว `ruff check` |
-| Playwright | `apps/ui` | `npx playwright test` (ดูทีละขั้น: `--ui`) |
-| อัดคลิกเป็น test | `apps/ui` | `npx playwright codegen localhost:3000` |
+| ทำอะไร               | ที่ไหน     | คำสั่ง                                        |
+| -------------------- | ---------- | --------------------------------------------- |
+| unit test API        | `apps/api` | `npm test`                                    |
+| e2e test API         | `apps/api` | `npm run test:e2e` (ต้องเปิด Postgres)        |
+| lint / typecheck API | `apps/api` | `npm run lint` / `npm run typecheck`          |
+| สร้าง migration      | `apps/api` | `npm run db:migrate -- --name <ชื่อ>`         |
+| ใส่ข้อมูลตั้งต้น     | `apps/api` | `npm run db:seed`                             |
+| ล้าง DB ในเครื่อง    | `apps/api` | `npm run db:reset`                            |
+| test AI              | `apps/ai`  | `source .venv/bin/activate` แล้ว `pytest`     |
+| lint AI              | `apps/ai`  | `source .venv/bin/activate` แล้ว `ruff check` |
+| Playwright           | `apps/ui`  | `npx playwright test` (ดูทีละขั้น: `--ui`)    |
+| อัดคลิกเป็น test     | `apps/ui`  | `npx playwright codegen localhost:3000`       |
 
 ## ขั้นตอนของ Sprint 0
 
-| ขั้น | ทำอะไร |
-|---|---|
-| [0](docs/steps/0-setup.md) | สร้าง repo จาก template, รันให้ได้, อ่านโค้ดตัวอย่าง |
-| [1](docs/steps/1-pages.md) | หน้าปฏิทินด้วย mock data (responsive, skeleton, ไทย/อังกฤษ) |
-| [2](docs/steps/2-database.md) | Model, migration, seed |
-| [3](docs/steps/3-events-api.md) | Events API, Swagger, ต่อหน้าเว็บกับ API (เจอ CORS แล้วย้ายไป proxy) |
-| [4](docs/steps/4-auth.md) | Sign up / login, JWT, Guard, แก้ได้เฉพาะของตัวเอง |
-| [5](docs/steps/5-ai.md) | วางข้อความ → AI ร่าง event ให้ตรวจก่อนบันทึก |
-| [6](docs/steps/6-ci-cd-deploy.md) | CI, deploy ขึ้น Vercel + Render + Neon |
-| [7](docs/steps/7-wrap-up.md) | คุยจบกับพี่ |
+| ขั้น                              | ทำอะไร                                                              |
+| --------------------------------- | ------------------------------------------------------------------- |
+| [0](docs/steps/0-setup.md)        | สร้าง repo จาก template, รันให้ได้, อ่านโค้ดตัวอย่าง                |
+| [1](docs/steps/1-pages.md)        | หน้าปฏิทินด้วย mock data (responsive, skeleton, ไทย/อังกฤษ)         |
+| [2](docs/steps/2-database.md)     | Model, migration, seed                                              |
+| [3](docs/steps/3-events-api.md)   | Events API, Swagger, ต่อหน้าเว็บกับ API (เจอ CORS แล้วย้ายไป proxy) |
+| [4](docs/steps/4-auth.md)         | Sign up / login, JWT, Guard, แก้ได้เฉพาะของตัวเอง                   |
+| [5](docs/steps/5-ai.md)           | วางข้อความ → AI ร่าง event ให้ตรวจก่อนบันทึก                        |
+| [6](docs/steps/6-ci-cd-deploy.md) | CI, deploy ขึ้น Vercel + Render + Neon                              |
+| [7](docs/steps/7-wrap-up.md)      | คุยจบกับพี่                                                         |
 
 1 ขั้น = 1 branch = 1 PR
 
