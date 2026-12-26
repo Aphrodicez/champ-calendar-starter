@@ -1,6 +1,6 @@
 # AGENTS.md
 
-**Mini branch scope** — follow docs/mini.md for five milestones and docs/mini-staff.md for review. Full steps 0–7, Python, AI, Swagger and hosted deployment are optional references. Use the supplied auth module and CI. Keep Event persistence, CRUD, agenda, login state, ownership and five new tests as student exercises. Only run AI-specific tooling when working on the optional AI service. Timebox the core to 26 hours plus 4 hours of support. All protected rules still apply.
+**Mini branch scope** — follow docs/mini.md for 16 steps in five milestones A–E and docs/mini-staff.md for review. Start with the UI alone. Use /practice in development for authenticated requests. Use the supplied auth module and CI. Keep Event persistence, CRUD, agenda, login state, ownership and five new tests as student exercises. Use docs/guided.md for the mentored track. Full steps 0–7 and hosted deployment are outside Mini. Only run AI tooling when working on the optional AI service. Timebox the core to 26 hours plus 4 hours of support. All protected rules still apply.
 
 > ไฟล์นี้สำหรับ AI coding agent (Antigravity, Copilot, Cursor, Codex ฯลฯ) เขียนเป็นภาษาอังกฤษเพราะ agent อ่านได้ดีกว่า เนื้อหาเหมือน GUIDELINE.md
 
@@ -35,4 +35,4 @@ This repo is a **learning project**. The person you are helping is a student who
 8. AI: request structured JSON output; validate AI output like user input; the user confirms before anything is saved; if SQL can answer it, use SQL; when AI fails, return 503 with an error code and keep the rest of the app working; send today's date and `Asia/Bangkok` with any date parsing.
 9. UI: all text in `messages/th.json` and `messages/en.json`; API errors are codes translated by the UI; store UTC, display Thai time; loading skeleton, empty and error states; works at 375px and 1280px; every form field has a label.
 10. Tests: unit tests for service logic (Vitest in API, pytest in AI with Gemini mocked); Playwright for flows, including "user B gets 403 on user A's event" via the `request` fixture.
-11. Git: one branch and one PR per step into the student's own `main`; squash merge; rebase on `main` before review.
+11. Git: one branch and one PR per milestone (A–E) into the student's own `main`; squash merge; rebase on `main` before review.

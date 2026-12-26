@@ -2,7 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import { getNotes, type Note } from '@/lib/api';
 
 // Server Component: ดึงข้อมูลบน server ของ Next แล้วส่ง HTML ที่เสร็จแล้วไปให้ browser
-// (ไม่ผ่าน browser จึงยังไม่เจอ CORS: จะเจอในขั้น 3 ตอนเรียกจาก Client Component)
+// ขั้น 10 เมื่อเรียกจาก browser ให้ใช้ /backend ผ่าน Next
 export default async function NotesPage() {
   const t = await getTranslations('Notes');
 

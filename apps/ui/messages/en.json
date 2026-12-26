@@ -9,7 +9,7 @@
     "limit": "30 hours maximum",
     "buffer": "26 hours of work  •  4 hours for debugging",
     "s1": "Set up your workspace",
-    "d1": "Open the example notes and trace a request through the API to PostgreSQL.",
+    "d1": "Try switching languages here first. Open the example notes after starting the API and database in step 3.",
     "s2": "Database and API",
     "d2": "Link Event to User. Implement GET, POST, PATCH and DELETE with validation.",
     "s3": "Build the agenda",
@@ -18,7 +18,18 @@
     "d4": "Connect the login form. Check that B cannot list, edit or delete A’s events.",
     "s5": "Test and demonstrate",
     "d5": "Run Vitest and Playwright, check CI, try the production build and explain your code.",
-    "guide": "Open docs/mini.md in the project for commands and submission criteria."
+    "guide": "Follow docs/mini.md one step at a time. There are 16 short steps and 5 submissions."
+  },
+  "Practice": {
+    "heading": "Try the local API",
+    "intro": "Use only the practice accounts in the guide. Compare “Who am I?” before and after logging in.",
+    "me": "Who am I?",
+    "logout": "Log out",
+    "ready": "Results appear here",
+    "offline": "Check that the API is running on port 3001.",
+    "events": "Steps 6–8 · Try real events",
+    "hint": "Once your routes exist, POST saves the sample in the practice database. GET lists events. PATCH changes the room to 302. DELETE removes only the event just created on this page.",
+    "sample": "Math tutoring"
   },
   "Auth": {
     "login": "Log in",
@@ -64,7 +75,7 @@
   "Home": {
     "title": "Welcome to ChAMP Calendar",
     "description": "This is the starter. Look at the example notes, then start step 1 in the README.",
-    "goToNotes": "Go to example notes"
+    "goToNotes": "Step 3 · Example notes"
   },
   "Notes": {
     "title": "Example notes",

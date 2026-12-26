@@ -1,35 +1,53 @@
-# ChAMP Calendar Mini · คู่มือนักเรียน
+# Calendar Mini · ทำทีละขั้น
 
-ทำคนเดียว สร้างรายการนัดส่วนตัวที่เพิ่ม อ่าน แก้ไข และลบได้ ข้อมูลอยู่ใน PostgreSQL คนอื่นเข้าถึงนัดเราไม่ได้ ใช้หน้าเดียวทั้งมือถือและ desktop
+เปิดเฉพาะรอบที่กำลังทำ กดพับในตัวแก้ไขได้ คิดเวลาอ่าน ติดตั้ง ทำงาน ส่ง PR และแก้ตาม review รวมกัน
+ทำ 26 ชม. สำรอง 4 ชม. ถ้าติดเกินงบรอบให้ขอ [ตัวช่วย](guided.md) **ครบ 30 ชม. ให้หยุดทำและส่งเท่าที่มี** บอกสิ่งที่เหลือ ไม่ต้องทำชดเชย
 
-**หยุดเมื่อครบ 30 ชม.** นับตั้งแต่ setup รวมการอ่าน ทำ PR และแก้บั๊ก ใช้ 26 ชม. ตามตาราง เก็บ 4 ชม. ไว้แก้ปัญหา เมื่อหมดเวลาของขั้นให้ส่งสิ่งที่ลองและ error ที่ลบข้อมูลลับแล้วให้พี่ช่วย ถ้าครบ 30 ชม. ส่งงานเท่าที่ทำได้พร้อมบอกจุดที่ติด ไม่ต้องทำชดเชย
+[รอบ A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [แก้ปัญหา](troubleshooting.md) · [ศัพท์](../GLOSSARY.md)
 
-| ขั้น | ชั่วโมง | ส่งอะไรใน PR |
-|---|---:|---|
-| 1 เปิดระบบ | 1–2 | ผลทดสอบตั้งต้นและเส้นทางของ GET /notes |
-| 2 ฐานข้อมูลและ API | 3–9 | migration, DTO, service และ 4 endpoints |
-| 3 หน้า agenda | 10–17 | รูป 375px และ 1280px พร้อมการเพิ่ม แก้ ลบ |
-| 4 ผู้ใช้และสิทธิ์ | 18–22 | login, reload, logout และหลักฐานแยก A/B |
-| 5 ทดสอบและสาธิต | 23–26 | tests, CI, production build และสาธิต |
-| สำรอง | 27–30 | แก้ปัญหาของขั้นก่อนหน้าเท่านั้น |
+**เตรียมตัว** ถ้าเคยใช้ตัวแปร ฟังก์ชัน ฟอร์ม และ React เบื้องต้น ลองทำเองตามคู่มือนี้ ถ้ายังไม่เคยเขียนโปรแกรม ให้พี่เปิด [แบบฝึกมีตัวช่วย](guided.md) ไปพร้อมกัน
+ตัวอย่างทั้งเล่มใช้ “ติวคณิต” 21 ธ.ค. 2026 เวลาไทย 09:00–10:00 ห้อง 201
 
-ควรรู้ JavaScript/TypeScript เบื้องต้น, async/await, React props และ state, HTML forms, HTTP/JSON, ตารางและ ID, Git และ terminal ถ้ายังไม่เคยเขียนโปรแกรม ให้ขอชุดฝึกแบบมีพี่ช่วยตาม [คู่มือพี่](mini-staff.md) ก่อนเริ่ม
+<a id="a"></a>
+## A · เปิดระบบและตามดูข้อมูล · 2 ชม.
 
-## 1 · เปิดระบบ (2 ชม.)
+### ขั้น 1 เปิดหน้าแรก · 30 นาที
 
-ให้พี่แจก template จากสาขา **mini** แล้วใช้ main ของตัวเองเป็นฐาน ตรวจว่ามีไฟล์นี้ก่อนเริ่ม ทำหนึ่ง branch และหนึ่ง PR ต่อขั้น rebase จาก main ก่อน review แล้ว squash merge ถ้าใช้ Windows ให้เปิด Git Bash ใช้ Node.js 24, Git, Docker Desktop และ OpenSSL เปิด Docker Desktop ก่อน
+**เป้าหมาย** เห็นหน้าเว็บบนเครื่องตัวเอง<br>
+**เปิดดู** [README พร้อมคำสั่งและภาพ](../README.md) และ [หน้าหลัก](../apps/ui/src/app/page.tsx)<br>
+**ทำ** รันสามคำสั่งใน README เพียงครั้งเดียว เปิด Terminal A ทิ้งไว้<br>
+**ข้ามก่อน** Docker, API, หน้าโน้ต และการทดสอบ<br>
+**ผ่านเมื่อ** เปิด [localhost:3000](http://localhost:3000) เห็น “สร้างปฏิทินส่วนตัว” กด English แล้วเห็น “Build a personal calendar”
 
-จากราก repo ในเครื่องใหม่ ใช้ฐานข้อมูลฝึกแยกจากงานจริง ถ้ามี .env อยู่แล้วตรวจว่า DATABASE_URL ชี้ PostgreSQL ในเครื่องและพอร์ตตรงกับ DB_PORT อย่าเขียนทับไฟล์เดิม
+<a id="step-2"></a>
+### ขั้น 2 เปลี่ยนคำบนจอ · 15 นาที
+
+**เป้าหมาย** หาที่มาของข้อความบนหน้าเว็บ<br>
+**เปิดดู** [ข้อความไทย](../apps/ui/messages/th.json) และ [อังกฤษ](../apps/ui/messages/en.json)<br>
+**ทำ** เปิด Git Bash อีกหน้าต่างที่รากเรียกว่า C ใช้ [วิธีเริ่มสาขา mini-a](git-workflow.md#first-pr) ก่อนแก้ เปลี่ยนค่า `Workshop.title` ทั้งสองภาษา เก็บชื่อคีย์และเครื่องหมายคำพูดไว้<br>
+**ข้ามก่อน** วิธีทำงานภายในของตัวสลับภาษา<br>
+**ผ่านเมื่อ** เห็นหัวข้อใหม่ทั้งสองภาษาและรีเฟรชแล้วยังเปลี่ยนตามภาษาที่เลือก
+
+### ขั้น 3 เปิดที่เก็บข้อมูลและเซิร์ฟเวอร์ · 45 นาที
+
+**เป้าหมาย** เปิดหน้าโน้ตแล้วเห็นข้อมูลจริง<br>
+**เปิดดู** [ค่าตัวอย่าง](../.env.example) และ [ข้อมูลฝึก](../apps/api/prisma/seed.ts)<br>
+**ทำ** ติดตั้งและเปิด Docker Desktop ตอนนี้ ใช้ Git Bash ซึ่งมี OpenSSL รันใน C จากรากทีละบรรทัด
 
 ```bash
 bash scripts/mini-check.sh
 test -f .env || cp .env.example .env
-docker compose up -d --wait
-(cd apps/api && npm ci && npm run db:deploy && npm run db:seed)
-(cd apps/ui && npm ci && npx playwright install chromium)
 ```
 
-Terminal A จากราก repo เปิด API โดยสุ่มคีย์ไว้ใน shell เท่านั้น (สุ่มใหม่เมื่อเปิด terminal ใหม่ ต้อง login ใหม่)
+ตรวจว่าเห็น Ready for Mini และ DATABASE_URL ใน .env ชี้ไปที่ฐานฝึก localhost พอร์ตเดียวกับ DB_PORT (ปกติ 5433) ถ้าไม่แน่ใจให้พี่ดูก่อน อย่าส่ง .env ให้คนอื่น
+
+```bash
+docker compose up -d --wait
+(cd apps/api && npm ci && npm run db:deploy && npm run db:seed)
+```
+
+คำสั่งแรกเปิด PostgreSQL คำสั่งถัดไปติดตั้งเครื่องมือ สร้างตารางจากไฟล์ที่ให้ไว้ และใส่โน้ตกับบัญชีฝึกสองบัญชี
+เปิด Git Bash ใหม่ที่รากเรียกว่า B แล้วปล่อยให้ API ทำงาน
 
 ```bash
 cd apps/api
@@ -37,100 +55,183 @@ export JWT_SECRET="$(openssl rand -hex 32)"
 npm run start:dev
 ```
 
-Terminal B จากราก repo เปิดเว็บ
+เก็บคีย์ไว้เฉพาะใน B เปิด B ใหม่ให้สุ่มใหม่และ login ใหม่ อย่าเปิด server ซ้ำ เมื่อลง package หรือแก้ .env ให้หยุด process ที่เกี่ยวข้องด้วย Ctrl+C แล้วเปิดใหม่<br>
+**ข้ามก่อน** การเขียน SQL, การตั้งค่า AI และบริการออนไลน์<br>
+**ผ่านเมื่อ** [health](http://localhost:3001/health) ตอบ `{"status":"ok"}` และ [หน้าโน้ต](http://localhost:3000/notes) แสดง “อ่าน README ให้จบ” ต้องตรวจทั้งสองอย่างเพราะ health ไม่อ่าน DB
+
+### ขั้น 4 ตามโน้ตจากจอถึงฐานข้อมูล · 30 นาที
+
+**เป้าหมาย** อธิบายได้ว่าโน้ตหนึ่งรายการมาจากไหน<br>
+**เปิดดู** [หน้าจอ](../apps/ui/src/app/notes/page.tsx) → [getNotes](../apps/ui/src/lib/api.ts) → [Controller](../apps/api/src/notes/notes.controller.ts) → [Service](../apps/api/src/notes/notes.service.ts) → [Note](../apps/api/prisma/schema.prisma)<br>
+**ทำ** เทียบ [ข้อมูลดิบ](http://localhost:3001/notes) กับหน้าโน้ต Next ขอข้อมูลแทนเราในฝั่ง server รันคำสั่งทดสอบตั้งต้นใน C จากราก
 
 ```bash
-cd apps/ui
-npm run dev
+(cd apps/api && npm test)
+(cd apps/ui && npx playwright install chromium)
+(cd apps/ui && npm test && npx playwright test)
 ```
 
-เปิด [หน้าแรก](http://localhost:3000) และ [โน้ต](http://localhost:3000/notes) ตรวจ [health](http://localhost:3001/health) จากนั้นรันใน Terminal C จากราก repo
+**ข้ามก่อน** รายละเอียดทุกบรรทัดของโค้ดและการเขียน test เอง<br>
+**ผ่านเมื่อ** พบชื่อโน้ตเดียวกันทั้งสองหน้าและชุดทดสอบผ่าน
+
+**[ส่ง PR A](git-workflow.md)** แนบผลและเล่าว่าใครส่ง GET /notes และใครอ่าน DB หลัง merge สร้างสาขารอบ B ทำแบบนี้ทุกรอบ รวม 5 PR
+
+<a id="b"></a>
+## B · ทำให้เซิร์ฟเวอร์จัดการนัดได้ · 7 ชม.
+
+### ขั้น 5 วาดตารางแล้วสร้าง Event · 2 ชม.
+
+**เป้าหมาย** ให้นัดหนึ่งรายการมีเจ้าของหนึ่งคน และหนึ่งคนมีหลายนัดได้<br>
+**เปิดดู** [schema.prisma](../apps/api/prisma/schema.prisma) และ [migrations](../apps/api/prisma/migrations)<br>
+**ทำ** วาดตัวอย่างก่อน เพิ่ม Event มี id Int อัตโนมัติ, title String, startAt และ endAt DateTime, location String? และ userId Int เชื่อม User ด้วย relation เพิ่มฝั่งย้อนกลับใน User แล้วรันใน C จากราก
+
+```bash
+(cd apps/api && npm run db:migrate -- --name add_events)
+```
+
+**ข้ามก่อน** การสร้าง User ใหม่ ตารางอื่น และการปรับความเร็ว ห้าม reset ฐานถ้าเจอคำเตือน ให้ถามพี่ก่อน<br>
+**ผ่านเมื่อ** มีไฟล์ migration ใหม่ที่สร้าง Event และเชื่อม userId กับ User.id เก็บไฟล์นี้ใน PR ด้วย
+
+### ขั้น 6 บันทึกนัดแรก · 2 ชม.
+
+**เป้าหมาย** ส่งข้อมูลจากบัญชีฝึกแล้วได้เลขนัดกลับมา<br>
+**เปิดดู** [หน้าทดลอง](../apps/ui/src/app/practice/Practice.tsx), [ตัวอย่าง me](../apps/api/src/auth/auth.controller.ts), [ตัวอย่าง Notes](../apps/api/src/notes), [EventsModule](../apps/api/src/events/events.module.ts) และ [AppModule](../apps/api/src/app.module.ts)<br>
+**ทำ** เริ่มจากทดลอง login ก่อนเขียน API ดูกล่องด้านล่าง จากนั้นสร้าง controller, service และ DTO ใน `apps/api/src/events` ลงทะเบียนใน EventsModule แล้ว import ใน AppModule ให้ controller รับคำขอและเรียก service ให้ service ติดต่อ Prisma
+
+#### ทดลองใช้บัญชีจริงในเครื่องโดยไม่ต้องสร้างหน้า login เอง
+
+1. เปิด [หน้าทดลอง /practice](http://localhost:3000/practice) ในโหมด dev ถ้าเคย login ให้กดออกก่อน กด **ฉันคือใคร** จะได้ 401
+2. กรอก `a@example.com` รหัสคือคำว่า `demo` พิมพ์ติดกัน 3 ครั้ง บัญชีที่สองคือ `b@example.com` รหัสเดียวกัน ใช้เฉพาะในเครื่อง
+3. กดเข้าสู่ระบบ ได้ 200 ลองรีเฟรชแล้วกดฉันคือใครอีกครั้ง ต้องเห็นอีเมล A เบราว์เซอร์แนบ cookie ให้เอง ดู [ตัวอย่างทดสอบ](../apps/ui/e2e/practice.spec.ts)
+4. ใช้ `@UseGuards(AuthGuard)` กับ EventsController รับ `@CurrentUser() user: PublicUser` แล้วส่ง user.id ให้ service ห้ามรับ userId จาก body
+5. สร้าง POST /events ให้ DTO ตรวจข้อมูลด้วย class-validator แล้วให้ service บันทึก เปิดส่วนทดลองนัด กด POST ครั้งเดียวเมื่อเขียน route แล้ว ปุ่มนี้จะบันทึกตัวอย่างจริง ถ้ายังไม่ได้สร้าง route จะเห็น 404
+
+```json
+{"title":"ติวคณิต","startAt":"2026-12-21T02:00:00.000Z","endAt":"2026-12-21T03:00:00.000Z","location":"201"}
+```
+
+ชื่อต้องไม่ว่างหลังตัดช่องว่าง เวลา ISO UTC ลงท้าย Z ใช้ [sameBangkokDay](../apps/api/src/events/bangkok.ts) ตรวจวันไทยและให้เวลาจบหลังเริ่ม ข้อมูลผิดตอบ 400 INVALID_INPUT ช่วงผิดตอบ 400 พร้อม `{"code":"INVALID_RANGE"}`<br>
+**ข้ามก่อน** การสร้างระบบยืนยันตัวตน การทำหน้าฟอร์ม และการแก้ไขนัด<br>
+**ผ่านเมื่อ** POST ตอบ 201 พร้อม id และเจ้าของมาจากบัญชีที่เข้าระบบ
+
+### ขั้น 7 อ่านรายการ · 1 ชม.
+
+**เป้าหมาย** ขอรายการของคนที่ login เรียงจากเวลาเริ่มน้อยไปมาก<br>
+**เปิดดู** [NotesService](../apps/api/src/notes/notes.service.ts) และ `events.service.ts` ที่เพิ่งสร้าง<br>
+**ทำ** เพิ่ม GET /events ใช้ user.id กรองที่ DB ทดลองด้วยปุ่ม GET ใน /practice<br>
+**ข้ามก่อน** ค้นหา แบ่งหน้า และกรองตามเดือน<br>
+**ผ่านเมื่อ** A เห็นนัดที่สร้างพร้อม 200 และ B ที่ยังไม่มีนัดเห็น `[]` ลอง B ด้วยหน้าต่างส่วนตัวเพื่อให้ cookie แยกกัน
+
+### ขั้น 8 แก้ไขและลบ · 2 ชม.
+
+**เป้าหมาย** ให้เจ้าของเปลี่ยนห้องหรือลบนัดได้<br>
+**เปิดดู** [โฟลเดอร์ Events](../apps/api/src/events) ที่เพิ่ม controller, service และ DTO ไว้<br>
+**ทำ** เพิ่ม PATCH /events/:id และ DELETE /events/:id ใช้ DTO สำหรับ id จำนวนเต็มบวกกับ body ของ PATCH ตรวจเจ้าของใน service ก่อนแก้หรือลบ ไม่พบตอบ 404 EVENT_NOT_FOUND ผิดเจ้าของตอบ 403 FORBIDDEN เมื่อส่งเวลาเดียวให้รวมกับค่าเดิมแล้วตรวจช่วงอีกครั้ง<br>
+**ข้ามก่อน** เตือนนัดชน นัดข้ามวันและทั้งวัน<br>
+**ผ่านเมื่อ** ใน /practice ทดลอง POST → GET → PATCH → GET → DELETE → GET เห็น 201, 200, 200, 200, 204, 200 ตามลำดับ ห้องเปลี่ยนเป็น 302 แล้วนัดหายไป ปุ่มแก้/ลบใช้เฉพาะ id ที่เพิ่งสร้างในหน้านั้น ถ้ารีเฟรชให้สร้างตัวอย่างใหม่
+
+**ส่ง PR B** แนบ migration และอธิบายว่าทำไมต้องอ่านเวลาจบเดิมเมื่อแก้เฉพาะเวลาเริ่ม
+
+<a id="c"></a>
+## C · ทำหน้าเว็บ · 8 ชม.
+
+### ขั้น 9 แสดงสองนัด · 1 ชม. 30 นาที
+
+**เป้าหมาย** วาดกล่องนัดแบบเดียวกันสองกล่องจากข้อมูลตัวอย่าง<br>
+**เปิดดู** [หน้าแรก](../apps/ui/src/app/page.tsx), [ตัวอย่างรายการ](../apps/ui/src/app/notes/page.tsx) และ [ภาพเป้าหมาย](images/agenda.png)<br>
+**ทำ** สร้าง `apps/ui/src/app/agenda/page.tsx` เพิ่มลิงก์จากหน้าแรก ลองแสดง “ติวคณิต” และ “เล่นฟุตบอล” จาก array ชั่วคราว ใช้ข้อความจาก messages ทั้งสองภาษาและใส่ 'use client' ในส่วนที่รับการคลิก<br>
+**ข้ามก่อน** การบันทึกจริง การตกแต่ง และปฏิทินรายเดือน<br>
+**ผ่านเมื่อ** คลิกจากหน้าแรกไป [agenda](http://localhost:3000/agenda) แล้วเห็นสองรายการ
+
+### ขั้น 10 อ่านนัดจากเซิร์ฟเวอร์ · 2 ชม.
+
+**เป้าหมาย** แทนที่ข้อมูลตัวอย่างด้วยข้อมูลเจ้าของบัญชี<br>
+**เปิดดู** [ตัวช่วยเวลาไทย](../apps/ui/src/lib/thai-date.ts), [ทางผ่าน API](../apps/ui/next.config.ts) และหน้าที่เพิ่งสร้าง<br>
+**ทำ** ใช้ [practice](http://localhost:3000/practice) login เป็น A แล้ว POST ตัวอย่างหนึ่งครั้ง เปิด agenda ใน browser เดียวกัน เรียก GET `/backend/events` จาก browser ตรวจ response.ok ใช้ useEffect กับ active flag ใน .then เพื่อไม่อัปเดตหน้าที่ปิดแล้ว ใช้ groupByDay, formatDay และ formatTime<br>
+**ข้ามก่อน** การสร้างหน้า login และเครื่องมือจัดการ state เพิ่มเติม<br>
+**ผ่านเมื่อ** รีเฟรชแล้วยังเห็นนัดเวลา 09:00 แม้เวลาใน JSON เป็น 02:00Z
+
+### ขั้น 11 ต่อฟอร์มเดียวกับสามคำสั่ง · 3 ชม.
+
+**เป้าหมาย** เพิ่ม แก้ และลบนัดจากหน้าเว็บได้<br>
+**เปิดดู** [Field กับ Button](../apps/ui/src/components/Fields.tsx), [ฟอร์มตัวอย่าง](../apps/ui/src/components/LoginForm.tsx), [เวลา](../apps/ui/src/lib/thai-date.ts)<br>
+**ทำ** เริ่มจากช่องชื่อ เวลาเริ่ม เวลาจบ และสถานที่ ใส่ label ทุกช่อง ใช้ datetime-local ละเอียดถึงนาที แปลงด้วย toUtc ก่อนส่งและ toLocalInput เมื่อแก้ ใช้ POST เมื่อสร้าง PATCH เมื่อแก้ ขอคำยืนยันก่อน DELETE หลังสำเร็จโหลดรายการใหม่ ตรวจ response.ok ก่อนล้างฟอร์ม 204 ไม่มี JSON ให้อ่าน<br>
+**ข้ามก่อน** ลากวาง หน้าต่างซ้อน และปฏิทินสำเร็จรูป<br>
+**ผ่านเมื่อ** เพิ่มนัด เปลี่ยนชื่อ รีเฟรชแล้วยังเห็นชื่อใหม่ ยกเลิกการลบแล้วนัดยังอยู่ ลบจริงแล้วหาย
+
+### ขั้น 12 ตรวจหน้าจอทั้งสี่สถานะ · 1 ชม. 30 นาที
+
+**เป้าหมาย** ให้ผู้ใช้รู้ว่าเว็บกำลังทำอะไรทั้งบนมือถือและคอม<br>
+**เปิดดู** [Loading, Empty, ErrorMessage](../apps/ui/src/components/Fields.tsx), [ไทย](../apps/ui/messages/th.json), [อังกฤษ](../apps/ui/messages/en.json)<br>
+**ทำ** ใช้ Events กับ Errors แปล code ที่ได้ ถ้าไม่รู้จักใช้ UNKNOWN ลองบัญชีว่าง ลองจบก่อนเริ่ม และจำลองเน็ตช้าใน DevTools<br>
+**ข้ามก่อน** ภาพเคลื่อนไหวและการแต่งให้เหมือนตัวอย่างทุกจุด<br>
+**ผ่านเมื่อ** เห็นกำลังโหลด ว่าง สำเร็จ และผิดพลาดแยกกัน ทั้งสองภาษาอ่านได้ที่ 375px และ 1280px โดยไม่เลื่อนแนวนอน
+
+**ส่ง PR C** แนบภาพสองขนาดและอธิบายว่าตอนพิมพ์ชื่อกับตอนกดบันทึก ข้อมูลอยู่ที่ไหน
+
+<a id="d"></a>
+## D · เข้าระบบและตรวจสิทธิ์ · 5 ชม.
+
+### ขั้น 13 เชื่อม login และ logout · 2 ชม.
+
+**เป้าหมาย** เว็บรู้ว่าใครกำลังใช้งานแม้เปิดหน้าใหม่<br>
+**เปิดดู** [LoginForm](../apps/ui/src/components/LoginForm.tsx), [AuthController](../apps/api/src/auth/auth.controller.ts) และหน้า agenda<br>
+**ทำ** ตอนเปิดหน้า เรียก GET /backend/auth/me ถ้า 401 แสดง LoginForm ถ้าเครือข่ายล้มเหลวแจ้ง error ส่ง email และ password ไป POST /backend/auth/login ป้องกันกดซ้ำ เมื่อได้ 200 แสดงรายการของผู้ใช้ Browser เก็บ httpOnly cookie เอง เมื่อ logout ผ่าน POST /backend/auth/logout ได้ 204 หรือเมื่อ session หมดอายุให้ล้าง user และรายการเก่า<br>
+**ข้ามก่อน** การสร้างหน้าสมัครและระบบ JWT เอง ห้ามเก็บ token ใน localStorage<br>
+**ผ่านเมื่อ** รหัสผิดมีข้อความเตือน เข้าถูกแล้วรีเฟรชยังอยู่ กดออกแล้วไม่เห็นนัดเดิมโดยไม่ต้องไป practice
+
+### ขั้น 14 พิสูจน์ว่าเพื่อนเปลี่ยนนัดเราไม่ได้ · 3 ชม.
+
+**เป้าหมาย** แยกข้อมูลของ A และ B ที่เซิร์ฟเวอร์<br>
+**เปิดดู** [Guard](../apps/api/src/auth/auth.guard.ts), service ของนัด และ [ตัวอย่างแยกบัญชี](../apps/ui/e2e/auth.spec.ts)<br>
+**ทำ** ให้ A สร้างนัด จด id เปิด B ในหน้าต่างส่วนตัว ตรวจรายการ แล้วลองส่ง PATCH กับ DELETE ไป id เดิมจาก B ด้วย request ตามตัวอย่างในขั้น 15 ตรวจสิทธิ์ที่ service ทุกครั้ง อย่าพึ่งแค่ซ่อนปุ่ม<br>
+**ข้ามก่อน** ผู้ดูแลระบบและการแชร์ปฏิทิน<br>
+**ผ่านเมื่อ** ไม่ login ได้ 401, B ไม่เห็นนัด A และแก้/ลบได้ 403 ทั้งคู่, A กลับมาเห็นข้อมูลเดิม
+
+**ส่ง PR D** อธิบายว่า 401 กับ 403 ต่างกันอย่างไรและใครเป็นผู้กำหนด userId
+
+<a id="e"></a>
+## E · ตรวจและสาธิต · 4 ชม.
+
+### ขั้น 15 ให้คอมตรวจห้ากรณี · 2 ชม. 30 นาที
+
+**เป้าหมาย** ใช้การทดสอบอัตโนมัติพิสูจน์สิ่งที่ลองเอง<br>
+**เปิดดู** [ตัวอย่างจำลองฐานข้อมูล](../apps/api/src/notes/notes.service.spec.ts), [ทดสอบเวลา](../apps/ui/src/lib/thai-date.test.ts), [loginAs](../apps/ui/e2e/auth.ts)<br>
+**ทำ** เขียนเพิ่มเองทีละกรณี เตรียมข้อมูล → ลองทำ → เทียบผล
+
+1. API Vitest ปฏิเสธ PATCH ที่แก้เวลาเดียวแล้วช่วงผิด
+2. API Vitest ห้ามแก้ของคนอื่น ตรวจว่าไม่มีการเขียนลง DB
+3. UI Vitest เพิ่มกรณีเวลาหรือ validation ที่ยังไม่เคยทดสอบ
+4. Playwright ผ่านหน้าเว็บ login → เพิ่ม → reload → แก้ → ลบ
+5. Playwright ใช้ `await loginAs(page.request, 'a')` และ `await loginAs(request, 'b')` สร้างนัดด้วย page.request ตรวจว่า GET ของ request ไม่มี id นั้น และ PATCH กับ DELETE ได้ 403 ตรวจนัด A ยังเหมือนเดิม ลบข้อมูลทดสอบด้วย A ใช้เส้นทางขึ้นต้น /backend
+
+**ข้ามก่อน** เปอร์เซ็นต์ coverage และการเขียน workflow เอง<br>
+**ผ่านเมื่อ** เปิด API และฐานฝึกอยู่ แล้ว C ที่รากรันผ่านทั้งสองบรรทัด ตรวจว่ารวม test ที่เพิ่งเขียน
 
 ```bash
 (cd apps/api && npm test)
 (cd apps/ui && npm test && npx playwright test)
 ```
 
-ถ้าเชื่อมต่อไม่ได้ ตรวจ docker compose ps และพอร์ต 5433, 3001, 3000, 3100 อย่าเปิด server ซ้ำ หลังลง package หรือแก้ .env ให้หยุด process ที่เกี่ยวข้องด้วย Ctrl+C แล้วเปิดใหม่ หาก migration ขอ reset ให้หยุดและถามพี่ก่อน ระวังข้อมูลหาย
+### ขั้น 16 ซ้อมเปิดงานแบบใช้งานจริง · 1 ชม. 30 นาที
 
-**อธิบายใน PR** ตาม GET /notes จาก [Server Component](../apps/ui/src/app/notes/page.tsx) ผ่าน [Notes module](../apps/api/src/notes) ไปถึงตาราง Note ต่างจากการเรียกผ่าน browser อย่างไร
-
-## 2 · ฐานข้อมูลและ API (7 ชม.)
-
-ใช้ 2 ชม. ทำ schema และ migration, 3.5 ชม. ทำ CRUD, 1.5 ชม. ตรวจข้อมูลและลอง API
-
-1. ใน [schema.prisma](../apps/api/prisma/schema.prisma) เพิ่ม Event ที่มี id แบบ Int อัตโนมัติ, title String, startAt และ endAt DateTime, location String? และ userId Int ผูก relation กับ User พร้อมฝั่งย้อนกลับ User หนึ่งคนมีหลาย Event
-2. รัน `npm run db:migrate -- --name add_events` ใน apps/api ตรวจ migration และ commit ด้วย
-3. เริ่มที่ [EventsModule](../apps/api/src/events/events.module.ts) ลงทะเบียน controller และ service แล้ว import ใน AppModule ทำตาม Notes แยก DTO ของ body และ params ห้าม Prisma ใน controller
-4. ใช้ `@UseGuards(AuthGuard)` ที่ controller และรับ `@CurrentUser() user: PublicUser` ตาม [ตัวอย่าง me](../apps/api/src/auth/auth.controller.ts) ส่ง user.id ให้ service ตั้งแต่แรก ห้ามรับ userId จาก body
-5. ใช้บัญชีฝึก **a@example.com** และ **b@example.com** รหัสเดียวกันคือคำว่า `demo` ติดกันสามครั้ง เฉพาะในเครื่อง ลองผ่าน [loginAs](../apps/ui/e2e/auth.ts) หรือ HTTP client ที่เก็บ cookie ได้
-
-| Method | Path | ผลที่ต้องได้ |
-|---|---|---|
-| GET | /events | 200 array เฉพาะเจ้าของ เรียง startAt จากน้อยไปมาก |
-| POST | /events | 201 event ใหม่ กำหนดเจ้าของจาก session |
-| PATCH | /events/:id | 200 event หลังเปลี่ยนเฉพาะ field ที่ส่ง |
-| DELETE | /events/:id | 204 ไม่มี body |
-
-ตัวอย่าง JSON สำหรับ POST
-
-```json
-{"title":"ติวคณิต","startAt":"2026-12-21T02:00:00.000Z","endAt":"2026-12-21T03:00:00.000Z","location":"201"}
-```
-
-ตรวจ title หลัง trim ต้องไม่ว่าง, id เป็นจำนวนเต็มบวก, เวลา ISO UTC ลงท้าย Z ใช้ DTO และ class-validator ข้อมูลผิดตอบ 400 INVALID_INPUT เช็ก endAt หลัง startAt และวันเดียวกันตาม [sameBangkokDay](../apps/api/src/events/bangkok.ts) ใน service ถ้า PATCH เวลาเดียวให้เทียบกับค่าที่เหลือจาก DB ผิดช่วงตอบ 400 INVALID_RANGE ไม่พบตอบ 404 EVENT_NOT_FOUND คนอื่นแก้หรือลบตอบ 403 FORBIDDEN ส่ง error แบบ `{ "code": "INVALID_RANGE" }`
-
-**อธิบายใน PR** ทำไมต้องเทียบเวลาใน service และทำไมต้องมี foreign key
-
-## 3 · หน้า agenda (8 ชม.)
-
-ใช้ 3 ชม. ทำรายการและฟอร์ม, 3.5 ชม. ต่อ API และ 1.5 ชม. ตรวจสถานะกับขนาดจอ
-
-- สร้าง `apps/ui/src/app/agenda/page.tsx` และลิงก์จากหน้าแรก ใช้ Client Component สำหรับ state และ event handlers
-- ก่อนต่อ login ในขั้น 4 ใช้ `await loginAs(page.request, 'a')` ใน Playwright ก่อน page.goto หรือส่ง POST /backend/auth/login จากหน้า localhost ผ่าน DevTools ด้วยบัญชีฝึกเท่านั้น
-- เรียก `/backend/events` จาก browser แสดงตามวัน ใช้ [thai-date.ts](../apps/ui/src/lib/thai-date.ts) สำหรับ groupByDay, formatDay, formatTime, toLocalInput และ toUtc รับ datetime-local ละเอียดถึงนาที แสดงเวลาไทยทั้งสองภาษา
-- ใช้ [Field, Button และสถานะ](../apps/ui/src/components/Fields.tsx) ทำฟอร์มเดียวสำหรับเพิ่มและแก้ไข ยืนยันก่อนลบ ตรวจ response.ok ก่อนอัปเดตรายการ หลัง reload ต้องยังเห็นผล
-- ใน useEffect ใช้ active flag กับผล fetch ใน .then แสดง Loading, Empty, ErrorMessage ใช้ข้อความ Events และ Errors ใน messages ทั้งสองภาษา ถ้าไม่รู้จัก code ใช้ UNKNOWN
-- ทดสอบจอ 375px และ 1280px สลับภาษา ลองเวลาที่ UTC อยู่วันก่อนหน้า
-
-**อธิบายใน PR** state ไหนอยู่แค่ในฟอร์ม ข้อมูลไหนต้องอยู่ใน DB
-
-## 4 · ผู้ใช้และสิทธิ์ (5 ชม.)
-
-ใช้ 2 ชม. เชื่อม [LoginForm](../apps/ui/src/components/LoginForm.tsx) และ session, 1.5 ชม. ตรวจสิทธิ์ใน service, 1.5 ชม. ทดสอบสองบัญชี
-
-| Browser path | ผล |
-|---|---|
-| POST /backend/auth/login | ส่ง email กับ password ได้ 200 พร้อม id, email และ httpOnly cookie |
-| GET /backend/auth/me | 200 ได้ผู้ใช้ปัจจุบัน หรือ 401 ถ้าไม่มี session |
-| POST /backend/auth/logout | 204 ล้าง cookie แล้วให้หน้าเว็บล้าง user และรายการ |
-| POST /backend/auth/register | มีให้แล้ว ส่ง email กับ password ยาวอย่างน้อย 8 ตัวอักษร ไม่ต้องสร้างหน้าสมัคร |
-
-อ่าน me ตอนโหลดหน้า แสดงฟอร์มเมื่อยังไม่ได้ login แสดงข้อผิดพลาดเมื่อกรอกผิดและป้องกันกดซ้ำ ใช้ cookie ผ่าน rewrite ไม่เก็บ JWT ใน localStorage ถ้า session หมดอายุให้กลับไป login และล้างรายการเก่า ตรวจสิทธิ์ใน service ทุกครั้งที่แก้หรือลบ
-
-**อธิบายใน PR** 401 ต่างจาก 403 อย่างไร ทำไมซ่อนปุ่มอย่างเดียวไม่พอ
-
-## 5 · ทดสอบและสาธิต (4 ชม.)
-
-เพิ่มเอง 5 กรณี ใช้ 1.5 ชม. สำหรับ unit tests และ 1 ชม. สำหรับ Playwright
-
-- API Vitest สองกรณี ปฏิเสธช่วงเวลาผิดตอน PATCH และห้ามแก้ข้อมูลคนอื่น ดู [ตัวอย่าง mock Prisma](../apps/api/src/notes/notes.service.spec.ts)
-- UI Vitest หนึ่งกรณี ตรวจ validation หรือเวลาเพิ่มเติมจากตัวอย่าง
-- Playwright หนึ่ง flow ผ่านหน้าเว็บ login → เพิ่ม → reload → แก้ → ลบ
-- Playwright อีกหนึ่ง flow ใช้ page.request เป็น A และ request เป็น B ตาม [ตัวอย่าง](../apps/ui/e2e/auth.spec.ts) ให้ A สร้างนัด ตรวจ B ไม่เห็นใน GET และ PATCH กับ DELETE ของ B ได้ 403 ทั้งคู่ ตรวจข้อมูล A ยังอยู่แล้วลบด้วย A
-
-รันชุดทดสอบขั้น 1 อีกครั้ง จากนั้นหยุด dev server ทั้งสองด้วย Ctrl+C ก่อน build ใช้ terminal A เดิมที่มี JWT_SECRET และ B เดิม
+**เป้าหมาย** เปิดโปรแกรมที่ build แล้วและอธิบายการทำงานหนึ่งรอบ<br>
+**เปิดดู** [Mini CI](../.github/workflows/ci.yml) กับ [แบบส่งงาน](../.github/pull_request_template.md)<br>
+**ทำ** หยุด dev server ของ A และ B ด้วย Ctrl+C ก่อน build เปิด Docker ไว้ ทำใน B เดิมที่ `apps/api` ซึ่งมี JWT_SECRET อยู่ แล้วปล่อยให้ทำงาน
 
 ```bash
-# A ใน apps/api
 npm run test:e2e && npm run build && npm run start:prod
 ```
 
+ใน A เดิมที่ `apps/ui` แล้วปล่อยให้ทำงาน
+
 ```bash
-# B ใน apps/ui
 npm run build && npm start
 ```
 
-ใช้ 45 นาทีลอง login และสร้างนัดใน production mode ตรวจ [Mini CI](../.github/workflows/ci.yml) ที่ PR แล้วใช้ 45 นาทีเขียนวิธีรันและสาธิต อธิบายว่า secret อยู่ไหน ทำไมต้องใช้ db:deploy ก่อนเริ่ม API และสาธิตแก้โค้ดเล็ก ๆ ให้พี่ดู
+**ข้ามก่อน** การขึ้น cloud การสมัครบริการภายนอกและ AI หน้า /practice ปิดในโหมดนี้<br>
+**ผ่านเมื่อ** [agenda](http://localhost:3000/agenda) เปิดได้ login และบันทึกได้ ตรวจผล Mini CI ใน PR พร้อมชี้จากปุ่มบันทึกถึง DB และแก้เล็ก ๆ ให้พี่ดู
 
-**นอกขอบเขต** ตารางรายเดือน, all-day, ข้ามวัน, แจ้งเตือนเวลาชน, Swagger, Python, Gemini และ cloud deploy ไม่มีคะแนนบังคับ ไม่ต้องเปิดบัญชีหรือใช้บัตร ถ้าอยากฝึกเพิ่มหลังจบ ลองใช้ JSON ตัวอย่างเป็นข้อมูลจำลองให้ตรวจและยืนยันก่อนบันทึก ดูคำศัพท์ใน [GLOSSARY](../GLOSSARY.md)
+**ส่ง PR E** แนบผล ใส่วิธีรันและอธิบายว่าเก็บคีย์ที่ไหน ทำไมต้องใช้ db:deploy ก่อนเปิด API สาธิต 5–10 นาทีภายในงบรอบนี้
+
+**สำรอง 4 ชม.** ใช้แก้สิ่งที่ติด รวมทุกอย่างไม่เกิน 30 ชม. ถ้าหมดเวลาให้ส่งพร้อมผลที่ตรวจได้จริงและจุดที่ยังติด

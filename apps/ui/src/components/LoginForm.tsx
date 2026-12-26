@@ -9,7 +9,7 @@ type Props = {
   error?: string;
 };
 
-// ขั้น 4 ให้ parent ส่ง onLogin ที่เรียก /backend/auth/login เข้ามา
+// ขั้น 13 ให้ parent ส่ง onLogin ที่เรียก /backend/auth/login เข้ามา
 export function LoginForm({ onLogin, pending, error }: Props) {
   const t = useTranslations('Auth');
   return (

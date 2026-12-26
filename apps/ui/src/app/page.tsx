@@ -23,7 +23,7 @@ export default async function HomePage() {
         {[2, 7, 8, 5, 4].map((hours, index) => (
           <details key={index} open={index === 0} className="group border-b border-slate-200 py-4">
             <summary className="flex cursor-pointer list-none items-center gap-3 font-medium">
-              <span className="font-mono text-teal-700">0{index + 1}</span>
+              <span className="font-mono text-teal-700">{'ABCDE'[index]}</span>
               {t('s' + (index + 1))}
               <span className="ml-auto text-sm whitespace-nowrap text-slate-600">{t('hours', { hours })}</span>
               <span aria-hidden className="group-open:rotate-45">+</span>

@@ -23,6 +23,7 @@ test-results/
 blob-report/
 
 # staff-only / tools
+/.mini-guided/
 superpowers/
 .superpowers/
 .DS_Store
