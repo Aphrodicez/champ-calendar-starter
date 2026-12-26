@@ -15,7 +15,9 @@
     "d4": "Connect the login form. Check that B cannot list, edit or delete A’s events.",
     "s5": "Test and demonstrate",
     "d5": "Run Vitest and Playwright, check CI, try the production build and explain your code.",
-    "guide": "Follow the 16 steps in docs/mini.md. Submit once via Google Forms after milestone E."
+    "s6": "Optional bonus: Deploy online",
+    "d6": "Follow docs/deployment.md to host the website and API on Vercel and the database on Neon. Try saving an event with your local servers off.",
+    "guide": "Complete the 16 steps in docs/mini.md. Submit once via Google Forms after E or try bonus F first."
   },
   "Practice": {
     "heading": "Try the local API",

@@ -1,6 +1,6 @@
 # Submit your calendar
 
-Submit **one Google Form after milestone E**. The five milestones are checkpoints for your own progress. Pushing code to GitHub saves your work. The form sends it for grading.
+Submit **one Google Form** after E or after the optional deployment bonus. The five required milestones are checkpoints for your own progress. Pushing code to GitHub saves your work. The form sends it for grading.
 
 ## 1. Check the finished app
 
@@ -16,7 +16,7 @@ Submit **one Google Form after milestone E**. The five milestones are checkpoint
 | Form field | Required? | What to enter |
 | --- | --- | --- |
 | GitHub repository | Yes | Open your project on GitHub and copy its address. |
-| Live website | Optional | If you deployed the app, paste its live URL. Otherwise, leave this field blank. |
+| Live website | Optional | If you completed [bonus F](deployment.md), paste the public website URL ending in `/agenda`. Otherwise, leave this field blank. |
 
 Make sure the course reviewer can open your repository. A `localhost` address only works on your computer.
 

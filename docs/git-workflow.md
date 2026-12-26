@@ -41,4 +41,4 @@ git push origin main
 
 Check your repository on GitHub for the new commit. Open **Actions → Mini CI** to see the automated checks. If a check fails, open the first failing step, fix the problem and push the correction.
 
-Continue to the [next milestone](mini.md) independently. After E, follow the [final submission checklist](submission.md).
+Continue to the [next milestone](mini.md) independently. After E, follow the [final submission checklist](submission.md) or try [bonus F](deployment.md) first.

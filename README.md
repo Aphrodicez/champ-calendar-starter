@@ -6,7 +6,8 @@ Build a private appointment list. Sign in, add “Math tutoring” in room 201, 
 
 1. **Start here.** Open the website with the commands below. If you need a project folder, follow [Get your copy](docs/git-workflow.md#get-your-copy) first.
 2. **[Follow the 16 steps](docs/mini.md#step-2)** from A to E. [Save your work on GitHub](docs/git-workflow.md#save-a-milestone) after each milestone and continue on your own.
-3. **[Submit once via Google Forms](docs/submission.md)** after E. Your GitHub repository URL is the only required field. If you deployed the app, you can also include the live website URL.
+3. **Optional bonus F.** [Deploy the calendar on Vercel and Neon](docs/deployment.md) using their free plans. You can skip this and submit after E.
+4. **[Submit once via Google Forms](docs/submission.md)**. Your GitHub repository URL is the only required field. If you deployed the app, you can also include the live website URL.
 
 **Need help?** Ask in the course Discord forum. Include your step number, what you expected and the first error. Remove passwords and personal details. You can move on without waiting for approval.
 
@@ -25,7 +26,7 @@ Check that Node prints v24. The other commands enter the website folder, install
 
 Open [localhost:3000](http://localhost:3000). Thai is the default. Select **English** to match the picture. Try opening milestone A. The notes link needs the services you will start in step 3.
 
-![Starter homepage in English with milestones A to E](docs/images/starter.png)
+![Starter homepage in English with milestones A to E and optional deployment bonus F](docs/images/starter.png)
 
 **[Continue to step 2](docs/mini.md#step-2)** to change a heading on this page.
 

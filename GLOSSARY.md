@@ -25,6 +25,8 @@ Follow one click on **Save** through the [diagram](README.md#what-happens-when-y
 | UTC | The common time standard used to store dates before displaying them in Bangkok time. |
 | Commit | A saved version of your code with a unique ID so you can find it again. |
 | Push | Sending your local commits to GitHub. |
+| Deployment | Running the app on a hosting service so another device can open it when your computer is off. |
+| Migration deployment | Applying saved changes to database tables with `npm run db:deploy`. This command does not publish your website. |
 | CI | Automated checks that run on GitHub when you push to main. |
 
 See the [session guide](docs/session-token-jwt.md) and [browser request guide](docs/cors-and-proxy.md) for examples.

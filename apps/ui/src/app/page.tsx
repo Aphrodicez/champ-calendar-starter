@@ -16,7 +16,7 @@ export default async function HomePage() {
       </div>
       <div>
         <h2 className="mb-4 text-2xl font-semibold">{t('plan')}</h2>
-        {['A', 'B', 'C', 'D', 'E'].map((milestone, index) => (
+        {['A', 'B', 'C', 'D', 'E', 'F'].map((milestone, index) => (
           <details key={milestone} open={index === 0} className="group border-b border-slate-200 py-4">
             <summary className="flex cursor-pointer list-none items-center gap-3 font-medium">
               <span className="font-mono text-teal-700">{milestone}</span>

@@ -2,7 +2,7 @@
 
 Start with [the README](../README.md). Work through A to E in order. After each milestone, [save your work on GitHub](git-workflow.md#save-a-milestone). Submit once through the [Google Form](submission.md) after E. Use the course Discord forum whenever you need help.
 
-[A. Setup](#a) / [B. Database and API](#b) / [C. Agenda](#c) / [D. Accounts](#d) / [E. Tests and demo](#e)
+[A. Setup](#a) / [B. Database and API](#b) / [C. Agenda](#c) / [D. Accounts](#d) / [E. Tests and demo](#e) / [F. Optional deployment](#f)
 
 <a id="a"></a>
 ## A. See how the starter works
@@ -170,4 +170,11 @@ npm run build && npm start
 
 Open [the local agenda](http://localhost:3000/agenda), sign in and create an event. Practice is disabled in production. Running the production build on your computer completes this step. Deploying the app to a hosting service is optional.
 
-**Check E.** Can you trace a save from the button to PostgreSQL and explain why migrations matter? [Save E](git-workflow.md#save-a-milestone), check [CI](../.github/workflows/ci.yml) and [submit your finished project via Google Forms](submission.md).
+**Check E.** Can you trace a save from the button to PostgreSQL and explain why migrations matter? [Save E](git-workflow.md#save-a-milestone) and check [CI](../.github/workflows/ci.yml). All required work is complete. [Submit now](submission.md) or try F first.
+
+<a id="f"></a>
+## F. Optional bonus — Deploy your calendar
+
+Follow the [Vercel and Neon walkthrough](deployment.md) to put the website, API and database online. Use fictional appointments only.
+
+**Check F.** Stop your local servers. Can you sign in on the live website and see a saved edit after refreshing? [Submit once](submission.md) with your repository URL and optional live website URL.
