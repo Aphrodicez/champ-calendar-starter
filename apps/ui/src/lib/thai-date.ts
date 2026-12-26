@@ -25,8 +25,8 @@ export function formatTime(iso: string): string {
   }).format(new Date(iso));
 }
 
-export function formatDay(iso: string, locale: string): string {
-  return new Intl.DateTimeFormat(locale, { timeZone: 'Asia/Bangkok', dateStyle: 'full' }).format(new Date(iso));
+export function formatDay(iso: string): string {
+  return new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Bangkok', dateStyle: 'full' }).format(new Date(iso));
 }
 
 export function groupByDay<T extends { startAt: string }>(events: T[]) {

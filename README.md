@@ -37,7 +37,7 @@ npm run dev
 
 Check that Node prints v24. The other commands enter the website folder, install its packages and start the website. Leave this terminal open.
 
-Open [localhost:3000](http://localhost:3000). Thai is the default. Select **English** to match the picture. Try opening milestone A. The notes link needs the services you will start in step 3.
+Open [localhost:3000](http://localhost:3000). You should see **Build a personal calendar**. Open milestone A to see your first task. The notes link needs the services you will start in step 3.
 
 ![Starter homepage in English with milestones A to E and optional deployment bonus F](docs/images/starter.png)
 

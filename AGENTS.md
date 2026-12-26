@@ -17,7 +17,7 @@ This repo is a **learning project**. The person you are helping is a student who
 
 ## Stack
 
-- `apps/ui`: Next.js 16 App Router, Tailwind 4, next-intl (cookie `NEXT_LOCALE`, `th` default, `en`). Browser calls go through the `/backend/*` rewrite to the API. Read `apps/ui/node_modules/next/dist/docs/` for the installed Next version (e.g. Next 16 uses `src/proxy.ts`, not `middleware.ts`). In client components, call `setState` inside a fetch's `.then` with an `active` flag, never synchronously in `useEffect` (lint rule `react-hooks/set-state-in-effect`).
+- `apps/ui`: Next.js 16 App Router, Tailwind 4, English only. Browser calls go through the `/backend/*` rewrite to the API. Read `apps/ui/node_modules/next/dist/docs/` for the installed Next version (e.g. Next 16 uses `src/proxy.ts`, not `middleware.ts`). In client components, call `setState` inside a fetch's `.then` with an `active` flag, never synchronously in `useEffect` (lint rule `react-hooks/set-state-in-effect`).
 - `apps/api`: NestJS 12, ESM (relative imports end in `.js`), Vitest, oxlint, Prisma 7 with `@prisma/adapter-pg`, Postgres. Example module: `src/notes`.
 
 ## Rules (enforced by lint, CI or review)
@@ -29,6 +29,6 @@ This repo is a **learning project**. The person you are helping is a student who
 5. `/health` must not touch the DB.
 6. No important state in memory or local files; persist in Postgres.
 7. Auth: `bcryptjs` cost 12; never return or log `passwordHash`; one generic login error; unique email; JWT in an `httpOnly` cookie, Guard also accepts `Authorization: Bearer`; 401 when not logged in, 403 when not the owner; always check ownership in the service.
-8. UI: all text in `messages/th.json` and `messages/en.json`; API errors are codes translated by the UI; store UTC, display Thai time; loading skeleton, empty and error states; works at 375px and 1280px; every form field has a label.
+8. UI: write plain English text in components; map API errors to English messages; store UTC, display Bangkok time; loading skeleton, empty and error states; works at 375px and 1280px; every form field has a label.
 9. Tests: unit tests for service logic (Vitest in API); Playwright for flows, including "user B gets 403 on user A's event" via the `request` fixture.
 10. Students commit and push to `main` in their own repositories. Milestones are independent checkpoints. After E students can submit immediately or try optional bonus F in docs/deployment.md first. Submit once via Google Forms. Use Discord for support.

@@ -18,7 +18,7 @@ Derive identity from the Guard. Filter lists by owner and check ownership in the
 
 ## Website
 
-Keep all interface text in both translation files and translate API error codes. Store UTC and display Bangkok time. Label every field. Show a loading skeleton, empty list and helpful errors. Try both 375px and 1280px widths.
+Write the interface in English and show helpful messages for API error codes. Store UTC and display Bangkok time. Label every field. Show a loading skeleton, empty list and helpful errors. Try both 375px and 1280px widths.
 
 ## Review
 

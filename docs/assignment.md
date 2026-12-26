@@ -19,14 +19,14 @@ In C, copy the parentheses in commands like `(cd apps/api && npm test)`. They ke
 
 ### Step 1. Open the homepage
 
-Follow the [startup commands](../README.md) once. Leave Terminal A running in apps/ui. Open [the website](http://localhost:3000) and switch to English. You should see **Build a personal calendar**. Leave Notes and Docker for step 3.
+Follow the [startup commands](../README.md) once. Leave Terminal A running in apps/ui. Open [the website](http://localhost:3000). You should see **Build a personal calendar**. Leave Notes and Docker for step 3.
 
 <a id="step-2"></a>
 ### Step 2. Change one heading
 
 Leave A running. Open a second window at the project root and call it **Terminal C**. Run `git status -sb` and `git remote -v`. Check that you are on `main` in [your own copy](git-workflow.md#get-your-copy) before editing.
 
-Find Workshop.title in [English](../apps/ui/messages/en.json) and [Thai](../apps/ui/messages/th.json). Change the values, keeping the keys, quotes and commas. Save, switch languages and refresh. Both new headings should appear in their respective languages. Skip the translation library internals.
+Open [the homepage component](../apps/ui/src/app/page.tsx). Find `Build a personal calendar` inside the `<h1>` heading. Replace just those words with `My personal calendar`. Keep the opening and closing tags. Save the file and refresh the page. You should see your new heading.
 
 ### Step 3. Start the database and API
 
@@ -58,7 +58,7 @@ npm run start:dev
 
 Generate a fresh key when opening a new B shell and sign in again. Restart the affected process after changing packages or settings. Never start duplicate servers.
 
-Check [health](http://localhost:3001/health) for `{"status":"ok"}` and [Notes](http://localhost:3000/notes) for three seeded notes. Health checks only the API. Notes also checks the database. Skip cloud setup.
+Check [health](http://localhost:3001/health) for `{"status":"ok"}` and [Notes](http://localhost:3000/notes) for three example notes on a fresh install. Running the seed again keeps existing notes in their original language. Health checks only the API. Notes also checks the database. Skip cloud setup.
 
 ### Step 4. Follow one note
 
@@ -72,7 +72,7 @@ In C, run the supplied checks.
 (cd apps/ui && npm test && npx playwright test)
 ```
 
-**Check A.** Can you see the updated headings and the three notes? Which program sends GET /notes and which file queries the database? [Save A](git-workflow.md#save-a-milestone).
+**Check A.** Can you see the updated heading and the Notes page? Which program sends GET /notes and which file queries the database? [Save A](git-workflow.md#save-a-milestone).
 
 <a id="b"></a>
 ## B. Store and manage appointments
@@ -91,7 +91,7 @@ Check the new [migration](../apps/api/prisma/migrations) for the table and forei
 
 ### Step 6. Save an appointment
 
-First try [practice](http://localhost:3000/practice) in development. Switch to English, log out if needed and click **Who am I?** Expect 401. Sign in with `a@example.com` and the word `demo` repeated three times without spaces. Use the same practice password for `b@example.com`. Refresh and check again. You should see A with status 200. See the [working example](../apps/ui/e2e/practice.spec.ts).
+First try [practice](http://localhost:3000/practice) in development. Log out if needed and click **Who am I?** Expect 401. Sign in with `a@example.com` and the word `demo` repeated three times without spaces. Use the same practice password for `b@example.com`. Refresh and check again. You should see A with status 200. See the [working example](../apps/ui/e2e/practice.spec.ts).
 
 Follow [Notes](../apps/api/src/notes). Create the controller, service and input classes (DTOs) in [events](../apps/api/src/events). Register the controller and service in EventsModule, then import it in [AppModule](../apps/api/src/app.module.ts). Follow [the me endpoint](../apps/api/src/auth/auth.controller.ts) for AuthGuard and CurrentUser. Pass the verified user ID to the service. Reject userId in the request body.
 
@@ -120,7 +120,7 @@ Try POST, GET, PATCH, GET, DELETE and GET in practice. The room changes to 302 a
 
 ### Step 9. Draw two appointments
 
-Create `apps/ui/src/app/agenda/page.tsx` and link to it from [the homepage](../apps/ui/src/app/page.tsx). Display two temporary examples using one reusable component. Use both language files. Compare [the target](images/agenda.png) with [your page](http://localhost:3000/agenda). Two visible entries are enough here.
+Create `apps/ui/src/app/agenda/page.tsx` and link to it from [the homepage](../apps/ui/src/app/page.tsx). Display two temporary examples using one reusable component. Write the labels in English, as in the homepage component. Compare [the target](images/agenda.png) with [your page](http://localhost:3000/agenda). Two visible entries are enough here.
 
 ### Step 10. Replace the examples with real data
 
@@ -134,7 +134,7 @@ Create, rename and refresh. Cancel a deletion, verify the entry remains, then co
 
 ### Step 12. Check four screen states
 
-Use Loading, Empty and ErrorMessage from Fields.tsx. Translate Events and Errors in both languages. Fall back to UNKNOWN for unrecognized codes. Simulate a slow connection, an empty list, a successful request and an invalid range. Check for horizontal scrolling at 375px and 1280px. Skip decorative effects.
+Use Loading, Empty and ErrorMessage from Fields.tsx. Show a helpful English message for each API error code. For example, show “Check your start and end times” for `INVALID_RANGE`. For unknown codes, show “Something went wrong. Try again.” Simulate a slow connection, an empty list, a successful request and an invalid range. Check for horizontal scrolling at 375px and 1280px. Skip decorative effects.
 
 **Check C.** Try both screen widths. Where does an unsaved title live? What survives refresh? [Save C](git-workflow.md#save-a-milestone).
 

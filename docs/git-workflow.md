@@ -23,10 +23,10 @@ Work on `main` in your own copy. Use Terminal C at the project root. Start by li
 git status --short
 ```
 
-For A, select the two files you edited. For later milestones, replace those paths with your changed files, including new files and migrations.
+For A, select the homepage file you edited. For later milestones, replace that path with your changed files, including new files and migrations.
 
 ```bash
-git add apps/ui/messages/th.json apps/ui/messages/en.json
+git add apps/ui/src/app/page.tsx
 git diff --cached
 ```
 
@@ -35,7 +35,7 @@ Press `q` to close the diff. Make sure it contains only your intended changes. N
 Save the changes and send them to GitHub. Change the message to describe your milestone.
 
 ```bash
-git commit -m "A: Update both workshop headings"
+git commit -m "A: Update the homepage heading"
 git push origin main
 ```
 

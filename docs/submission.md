@@ -7,7 +7,7 @@ Submit **one Google Form** after E or after the optional deployment bonus. The f
 - [ ] I can sign in, create an appointment, change the room, refresh and see the saved change.
 - [ ] I can delete an appointment and sign out.
 - [ ] Account B cannot see, edit or delete account A’s appointments.
-- [ ] I checked the agenda at 375px and 1280px and switched languages.
+- [ ] I checked the agenda at 375px and 1280px and confirmed the dates display in English using Bangkok time.
 - [ ] My five new tests, the production builds and the GitHub Actions checks pass.
 - [ ] I pushed my final code and migrations to my own `main` and excluded secrets.
 

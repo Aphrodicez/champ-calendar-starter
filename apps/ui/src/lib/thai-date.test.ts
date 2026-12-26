@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { groupByDay, toLocalInput, toThaiDateKey, toUtc } from './thai-date';
+import { formatDay, groupByDay, toLocalInput, toThaiDateKey, toUtc } from './thai-date';
 
 it('round trips a Bangkok midnight regardless of the computer timezone', () => {
   const input = '2026-01-01T00:00';
@@ -22,4 +22,8 @@ describe('toThaiDateKey', () => {
   it('moves to the next day after 17:00 UTC (midnight in Thailand)', () => {
     expect(toThaiDateKey('2026-12-18T17:00:00.000Z')).toBe('2026-12-19');
   });
+});
+
+it('displays the Bangkok day in English across midnight', () => {
+  expect(formatDay('2026-12-18T17:00:00Z')).toBe('Saturday, December 19, 2026');
 });

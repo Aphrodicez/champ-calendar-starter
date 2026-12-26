@@ -1,11 +1,7 @@
-import { getTranslations } from 'next-intl/server';
 import { getNotes, type Note } from '@/lib/api';
 
-// Server Component: ดึงข้อมูลบน server ของ Next แล้วส่ง HTML ที่เสร็จแล้วไปให้ browser
-// ขั้น 10 เมื่อเรียกจาก browser ให้ใช้ /backend ผ่าน Next
+// This Server Component fetches notes before sending the page to the browser.
 export default async function NotesPage() {
-  const t = await getTranslations('Notes');
-
   let notes: Note[] | null = null;
   try {
     notes = await getNotes();
@@ -16,17 +12,17 @@ export default async function NotesPage() {
   return (
     <section className="space-y-4">
       <header>
-        <h1 className="text-2xl font-bold">{t('title')}</h1>
-        <p className="text-sm text-slate-600">{t('description')}</p>
+        <h1 className="text-2xl font-bold">Example notes</h1>
+        <p className="text-sm text-slate-600">Fetched from the API on the server (Server Component). Use it as a pattern.</p>
       </header>
 
       {notes === null && (
         <p role="alert" className="rounded-md bg-red-50 p-3 text-red-800">
-          {t('loadError')}
+          Could not load notes. Check that the API and database are running, then refresh.
         </p>
       )}
 
-      {notes?.length === 0 && <p className="text-slate-500">{t('empty')}</p>}
+      {notes?.length === 0 && <p className="text-slate-500">No notes yet.</p>}
 
       {notes && notes.length > 0 && (
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

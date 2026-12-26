@@ -1,25 +1,22 @@
 'use client';
 
 import Link from 'next/link';
-import { useTranslations } from 'next-intl';
 import { useState } from 'react';
-import { LanguageSwitcher } from './LanguageSwitcher';
 
-// Navbar: desktop เห็นลิงก์เรียงกัน / มือถือ (< md) ซ่อนลิงก์ไว้หลังปุ่ม hamburger
+// The mobile menu opens with a button. Desktop links are always visible.
 export function Navbar() {
-  const t = useTranslations('Navbar');
   const [open, setOpen] = useState(false);
 
   const links = [
-    { href: '/', label: t('home') },
-    { href: '/notes', label: t('notes') },
+    { href: '/', label: 'Home' },
+    { href: '/notes', label: 'Example notes' },
   ];
 
   return (
     <header className="border-b border-slate-200 bg-white">
       <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
         <Link href="/" className="font-semibold">
-          {t('brand')}
+          ChAMP Calendar
         </Link>
 
         <button
@@ -27,7 +24,7 @@ export function Navbar() {
           className="rounded-md p-2 md:hidden"
           aria-expanded={open}
           aria-controls="main-nav"
-          aria-label={open ? t('closeMenu') : t('openMenu')}
+          aria-label={open ? 'Close menu' : 'Open menu'}
           onClick={() => setOpen(!open)}
         >
           <span aria-hidden className="block text-xl leading-none">
@@ -44,7 +41,6 @@ export function Navbar() {
               {link.label}
             </Link>
           ))}
-          <LanguageSwitcher />
         </nav>
       </div>
     </header>

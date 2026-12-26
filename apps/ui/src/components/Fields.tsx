@@ -1,5 +1,4 @@
 import type { ComponentProps } from 'react';
-import { useTranslations } from 'next-intl';
 
 export function Field({ label, ...props }: ComponentProps<'input'> & { label: string }) {
   return (
@@ -15,13 +14,11 @@ export function Button(props: ComponentProps<'button'>) {
 }
 
 export function Loading() {
-  const t = useTranslations('Events');
-  return <div role="status" className="h-24 animate-pulse rounded-xl bg-slate-200"><span className="sr-only">{t('loading')}</span></div>;
+  return <div role="status" className="h-24 animate-pulse rounded-xl bg-slate-200"><span className="sr-only">Loading…</span></div>;
 }
 
 export function Empty() {
-  const t = useTranslations('Events');
-  return <p className="rounded-xl border border-dashed border-slate-300 p-8 text-center">{t('empty')}</p>;
+  return <p className="rounded-xl border border-dashed border-slate-300 p-8 text-center">No events yet</p>;
 }
 
 export function ErrorMessage({ message }: { message: string }) {
