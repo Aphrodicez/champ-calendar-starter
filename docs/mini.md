@@ -154,7 +154,7 @@ Use [separate sessions](../apps/ui/e2e/auth.spec.ts). Have A create an event. Ch
 
 Repeat the test commands from step 4. Confirm your cases ran. Use the supplied CI workflow.
 
-### Step 16. Run the production build
+### Step 16. Run the production build locally
 
 Stop both development servers with Ctrl+C. Leave PostgreSQL running. In B, inside apps/api with JWT_SECRET set, run:
 
@@ -168,6 +168,6 @@ In A, inside apps/ui, run:
 npm run build && npm start
 ```
 
-Log in through the agenda and create an event. Practice is disabled in production. No hosting account is required.
+Open [the local agenda](http://localhost:3000/agenda), sign in and create an event. Practice is disabled in production. Running the production build on your computer completes this step. Deploying the app to a hosting service is optional.
 
 **Check E.** Can you trace a save from the button to PostgreSQL and explain why migrations matter? [Save E](git-workflow.md#save-a-milestone), check [CI](../.github/workflows/ci.yml) and [submit your finished project via Google Forms](submission.md).

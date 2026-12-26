@@ -6,7 +6,7 @@ Build a private appointment list. Sign in, add “Math tutoring” in room 201, 
 
 1. **Start here.** Open the website with the commands below. If you need a project folder, follow [Get your copy](docs/git-workflow.md#get-your-copy) first.
 2. **[Follow the 16 steps](docs/mini.md#step-2)** from A to E. [Save your work on GitHub](docs/git-workflow.md#save-a-milestone) after each milestone and continue on your own.
-3. **[Submit once via Google Forms](docs/submission.md)** after E. Prepare your repository, final commit, GitHub Actions run and demo video links.
+3. **[Submit once via Google Forms](docs/submission.md)** after E. Your GitHub repository URL is the only required field. If you deployed the app, you can also include the live website URL.
 
 **Need help?** Ask in the course Discord forum. Include your step number, what you expected and the first error. Remove passwords and personal details. You can move on without waiting for approval.
 

@@ -11,18 +11,14 @@ Submit **one Google Form after milestone E**. The five milestones are checkpoint
 - [ ] My five new tests, the production builds and the GitHub Actions checks pass.
 - [ ] I pushed my final code and migrations to my own `main` and excluded secrets.
 
-## 2. Collect four links
+## 2. Prepare your submission
 
-| Link | Where to get it |
-| --- | --- |
-| Repository | Open your project on GitHub and copy its address. |
-| Final commit | On the Code tab, click the latest commit message on main. Copy the page address containing `/commit/`. |
-| GitHub Actions | Open **Actions → Mini CI** and select the successful run for that same commit. Copy the run address. |
-| Demo video | Upload a screen recording to a course-approved service and copy the viewing link. |
+| Form field | Required? | What to enter |
+| --- | --- | --- |
+| GitHub repository | Yes | Open your project on GitHub and copy its address. |
+| Live website | Optional | If you deployed the app, paste its live URL. Otherwise, leave this field blank. |
 
-In your recording, sign in as A, create an appointment, edit it and refresh. Switch to B to show that A’s appointment is private. Return to A to delete it. Show the passing tests. Keep passwords, cookies, private messages and .env off screen. A webcam and a hosted website are optional.
-
-Make sure the course reviewer can open the repository and video. Keep private links out of Discord.
+Make sure the course reviewer can open your repository. A `localhost` address only works on your computer.
 
 ## 3. Send the form
 
@@ -30,6 +26,4 @@ Make sure the course reviewer can open the repository and video. Keep private li
 
 This link is a placeholder. If it is still here when you finish, check the course announcements in Discord for the live form.
 
-Enter your course details and paste the four links. Explain how Save reaches the database, how the API checks ownership, one problem you solved and any help you received. You can answer in English or Thai.
-
-Select **Submit** and wait for the confirmation screen. Keep a copy of your final commit link. If asked to revise, push the fixes and use the same form with the updated links.
+Paste your repository URL and, if applicable, your live website URL. Select **Submit** and wait for the confirmation screen.
