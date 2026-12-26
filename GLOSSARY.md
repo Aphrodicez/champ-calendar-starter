@@ -26,7 +26,6 @@
 5. **Migration** คือชุดคำสั่งเปลี่ยน schema ที่ commit ร่วมกับโค้ด ดู [ตาราง User](apps/api/prisma/migrations/20261226000100_mini_users/migration.sql)
 6. **Fixture** เตรียมสถานะเริ่มต้นของ test เช่น [loginAs](apps/ui/e2e/auth.ts) ใช้สร้าง session แยกสำหรับ A และ B
 
-**ทำไมต้องรู้ชื่อ:** ถ้ารู้ว่าสิ่งที่เห็นเรียกว่าอะไร จะค้นเจอ ถามคนในทีมรู้เรื่อง และสั่ง AI ได้แม่นกว่ามาก เช่น "ทำ bottom sheet สำหรับแก้ event บนมือถือ" ได้ผลตรงกว่า "ทำกล่องเด้งจากข้างล่าง"
 
 คำที่มี 📁 คือมีตัวอย่างอยู่ใน repo นี้
 
@@ -47,7 +46,6 @@
 | **Empty state** 📁 | หน้าตาตอนไม่มีข้อมูล ("ยังไม่มีโน้ต") |
 | **Skeleton** 📁 | กล่องเทากะพริบระหว่างโหลด (`notes/loading.tsx`) |
 | **Spinner** | วงกลมหมุนระหว่างรอ |
-| **Banner** 📁 | แถบแจ้งเตือนเต็มความกว้าง (`WakeBanner.tsx`) |
 | **Form / Input / Label** | ฟอร์ม, ช่องกรอก, ข้อความกำกับช่อง |
 
 ## Layout
@@ -92,8 +90,6 @@
 | **Dependency Injection** 📁 | Nest สร้าง service แล้วส่งให้ตาม constructor |
 | **Middleware** | โค้ดที่รันก่อนถึง controller ทุก request |
 | **Guard** | ตัวตัดสินว่า request นี้ผ่านได้ไหม (ใช้ทำ auth) |
-| **Cron / Interval** 📁 | งานที่รันตามเวลา (`ai-wake.service.ts`) |
-| **Swagger / OpenAPI** | หน้าเอกสาร API ที่กด "Try it out" ยิงได้จริง |
 
 ## HTTP
 
@@ -137,21 +133,18 @@
 
 > **Migration กับ Seed ต่างกัน:** migration เปลี่ยน **โครงสร้าง** (เพิ่มตาราง/คอลัมน์) ส่วน seed ใส่ **ข้อมูล**
 
-## Deploy และระบบ
+## เครื่องมือและการเปิดระบบ
 
 | คำ | ความหมาย |
 |---|---|
 | **Environment variable (env)** 📁 | ค่าตั้งที่ต่างกันแต่ละที่ เช่น ที่อยู่ DB (`.env.example`) |
 | **Build** | แปลงโค้ดให้พร้อมรันจริง |
-| **Container / Image** 📁 | กล่องที่มีแอปพร้อมทุกอย่างที่ต้องใช้ / แม่แบบของกล่อง (`Dockerfile`) |
-| **Package manager** 📁 | ตัวลง library ให้โปรเจกต์: npm ฝั่ง Node (`package.json`), uv ฝั่ง Python (`requirements.txt`) |
-| **Lockfile / pin เวอร์ชัน** 📁 | จดเวอร์ชันที่ใช้ให้ทุกเครื่องได้ตรงกัน (`package-lock.json`, `fastapi==0.168.3` ใน `requirements.txt`) |
-| **Virtual environment (venv)** 📁 | ห้องเก็บ package ของ Python แยกตามโปรเจกต์ อยู่ที่ `apps/ai/.venv` ใช้ผ่าน `uv run` |
+| **Container / Image** | สภาพแวดล้อมที่ใช้รัน PostgreSQL และแม่แบบที่ใช้สร้างมัน |
+| **Package manager** | npm ติดตั้งเครื่องมือที่ระบุใน package.json |
+| **Lockfile** | package-lock.json ระบุเวอร์ชันที่ npm ci จะติดตั้ง |
 | **Docker Compose** 📁 | เปิด container ตามที่เขียนไว้ในไฟล์ (`docker-compose.yml` ของเรามี Postgres) |
-| **CI / CD** 📁 | รัน test อัตโนมัติทุก PR / deploy อัตโนมัติเมื่อ merge |
-| **Server** | เครื่องที่เปิดรอ request ตลอด (Nest บน Render) |
-| **Serverless** | ไม่ต้องดูแลเครื่อง ผู้ให้บริการเปิด-ปิดให้ตามการใช้ (Next บน Vercel) |
-| **Cold start** 📁 | ช่วงที่ service เพิ่งตื่น ตอบช้ากว่าปกติ ([docs/cold-start.md](docs/cold-start.md)) |
+| **CI** | GitHub Actions ตรวจโค้ด รัน test และ build ใน PR |
+| **Server** | โปรแกรมที่รอรับคำขอ เช่น NestJS ที่พอร์ต 3001 |
 | **Health check** 📁 | endpoint ไว้เช็กว่ายังมีชีวิต (`/health`) |
 | **Staging / Production** | ที่ทดสอบก่อนขึ้นจริง / ของจริงที่ผู้ใช้ใช้ |
 | **Log** | ข้อความที่แอปเขียนไว้ดูย้อนหลังว่าเกิดอะไร |
@@ -173,19 +166,6 @@
 | **Ticket / Issue** | งาน 1 ชิ้นที่ต้องทำ |
 | **Sprint / Backlog** | รอบทำงาน 1–2 สัปดาห์ / รายการงานที่ยังไม่ได้ทำ |
 | **Bug / Hotfix** | ข้อผิดพลาด / แก้ด่วนบน production |
-
-## AI
-
-| คำ | ความหมาย |
-|---|---|
-| **LLM** | โมเดลภาษา เช่น Gemini, Claude |
-| **Prompt** | ข้อความที่ส่งให้ AI |
-| **Structured output** | สั่งให้ AI ตอบเป็น JSON ตาม schema |
-| **Hallucination** | AI ตอบมั่ว ๆ ด้วยความมั่นใจ |
-| **Token** | หน่วยนับข้อความของ AI (คิดเงิน/โควตาตามนี้) |
-| **Rate limit / Quota** | จำกัดจำนวนครั้ง / จำนวนที่ใช้ได้ต่อช่วงเวลา |
-| **Tool calling / Agent** | AI เลือกเรียกฟังก์ชันของเราเอง |
-| **Prompt injection** | ข้อความในข้อมูลที่หลอกให้ AI ทำตาม |
 
 ## คำที่ได้ยินในทีมบ่อย
 

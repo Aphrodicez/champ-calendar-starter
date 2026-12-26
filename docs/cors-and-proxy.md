@@ -16,22 +16,8 @@ Access to fetch at 'http://localhost:3001/events' from origin 'http://localhost:
 has been blocked by CORS policy
 ```
 
-## ทางแก้ 1: ให้ API อนุญาต
+## Mini ใช้เส้นทางเดียวกับหน้าเว็บ
 
-```ts
-app.enableCors({ origin: env.WEB_URL, credentials: true });
-```
+Browser เรียก /backend/events ที่ localhost:3000 แล้ว Next.js ส่งต่อไป localhost:3001/events ตาม [next.config.ts](../apps/ui/next.config.ts) จึงส่ง cookie ได้ใน origin เดียวกัน ดูตัวอย่างที่ [Practice](../apps/ui/src/app/practice/Practice.tsx)
 
-ใช้ได้ แต่ถ้าใช้ cookie ข้ามโดเมนตอน deploy (Vercel ↔ Render) cookie จะกลายเป็น third-party ซึ่ง browser หลายตัวบล็อก
-
-## ทางแก้ 2: proxy ผ่าน Next (โปรเจกต์นี้ใช้ทางนี้)
-
-`apps/ui/next.config.ts` มี rewrite ไว้แล้ว:
-
-```
-browser → https://เว็บเรา/backend/events → (Next ส่งต่อ) → https://api.onrender.com/events
-```
-
-Browser เห็นแค่ origin เดียว จึงไม่มี CORS และ cookie เป็นของโดเมนเรา
-
-**กฎ:** ใน Client Component เรียก `/backend/...` เสมอ ใน Server Component เรียก `API_URL` ตรงได้ (ดู `src/lib/api.ts`)
+หน้าโน้ตเป็น Server Component จึงเรียก API โดยตรงจาก [getNotes](../apps/ui/src/lib/api.ts) ได้

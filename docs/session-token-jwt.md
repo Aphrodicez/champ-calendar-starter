@@ -25,7 +25,7 @@ eyJhbGciOi...  .  eyJzdWIiOjEsImV4cCI6...  .  Xk3P...
 - ❌ ยกเลิกก่อนหมดอายุยาก (เลยตั้งอายุสั้น เช่น 1–7 วัน)
 - ⚠️ **payload อ่านได้ทุกคน** (แค่ base64) ห้ามใส่รหัสผ่านหรือข้อมูลลับ ลายเซ็นแค่กันการ **แก้** ไม่ได้กันการ **อ่าน**
 
-ลองเอา JWT ไปวางที่ jwt.io ดูได้ (ใช้ของทดสอบเท่านั้น)
+อย่าส่ง token หรือ cookie ไปยังเว็บไซต์ภายนอก
 
 ## เก็บ token ไว้ไหน
 
@@ -34,7 +34,7 @@ eyJhbGciOi...  .  eyJzdWIiOjEsImV4cCI6...  .  Xk3P...
 | `localStorage` | ได้ | ไม่ | ถ้ามีสคริปต์แปลกปลอม (XSS) ขโมยได้ |
 | Cookie `httpOnly` | **ไม่ได้** | ได้ | ต้องระวัง CSRF (ใช้ `sameSite: 'lax'` ช่วย) |
 
-**โปรเจกต์นี้ใช้ JWT ใน cookie `httpOnly`** และ Guard รับ `Authorization: Bearer` ได้ด้วย ไว้ก็อป token ไปทดสอบใน Swagger/Postman
+**โปรเจกต์นี้ใช้ JWT ใน cookie `httpOnly`** และ Guard รับ `Authorization: Bearer` ได้ด้วย สำหรับทดสอบ API
 
 ## ทำไม cookie ใช้ได้ แม้หน้าเว็บกับ API อยู่คนละโดเมน
 

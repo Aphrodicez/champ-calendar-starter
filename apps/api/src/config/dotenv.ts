@@ -2,7 +2,7 @@ import { config } from 'dotenv';
 import { resolve } from 'node:path';
 
 // โหลด .env จาก root ของ repo ตอนรันในเครื่อง
-// บน Render/Docker ไม่มีไฟล์นี้ ค่าจะมาจาก environment ของเครื่องแทน
+// ค่าที่ตั้งไว้ใน terminal เช่น JWT_SECRET จะมีผลก่อนค่าจากไฟล์
 export function loadDotenv(): void {
   config({ path: resolve(import.meta.dirname, '../../../../.env'), quiet: true });
 }
