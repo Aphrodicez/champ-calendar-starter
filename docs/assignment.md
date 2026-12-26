@@ -7,6 +7,16 @@ Start with [the README](../README.md). Work through A to E in order. After each 
 <a id="a"></a>
 ## A. See how the starter works
 
+Use [Git Bash on Windows or Terminal on Mac](../README.md#choose-your-terminal). Open each window at the project root, where `ls` shows `README.md` and `apps`. The letters below are labels for your windows.
+
+| Window | Open in | What to do |
+| --- | --- | --- |
+| A | Step 1 | Run the website in `apps/ui` and leave it running. |
+| C | Step 2 | Stay at the project root for Git, Docker and tests. |
+| B | Step 3 | Run the API in `apps/api` and leave it running. |
+
+In C, copy the parentheses in commands like `(cd apps/api && npm test)`. They keep the folder change temporary so the next command starts at the project root.
+
 ### Step 1. Open the homepage
 
 Follow the [startup commands](../README.md) once. Leave Terminal A running in apps/ui. Open [the website](http://localhost:3000) and switch to English. You should see **Build a personal calendar**. Leave Notes and Docker for step 3.
@@ -14,20 +24,22 @@ Follow the [startup commands](../README.md) once. Leave Terminal A running in ap
 <a id="step-2"></a>
 ### Step 2. Change one heading
 
-Open another Git Bash window at the project root for commands and Git. Call it Terminal C. Run `git status -sb` and `git remote -v`. Check that you are on `main` in [your own copy](git-workflow.md#get-your-copy) before editing.
+Leave A running. Open a second window at the project root and call it **Terminal C**. Run `git status -sb` and `git remote -v`. Check that you are on `main` in [your own copy](git-workflow.md#get-your-copy) before editing.
 
 Find Workshop.title in [English](../apps/ui/messages/en.json) and [Thai](../apps/ui/messages/th.json). Change the values, keeping the keys, quotes and commas. Save, switch languages and refresh. Both new headings should appear in their respective languages. Skip the translation library internals.
 
 ### Step 3. Start the database and API
 
-Install and open Docker Desktop. In C, run the checks and copy the settings only if the file is missing.
+Install Docker Desktop for [Windows](https://docs.docker.com/desktop/setup/install/windows-install/) or [Mac](https://docs.docker.com/desktop/setup/install/mac-install/). On Mac, check **Apple menu → About This Mac** to choose the Apple silicon or Intel download. Open Docker Desktop and wait for it to start.
+
+In **Terminal C**, run the setup check. Once you see `Ready for ChAMP Calendar`, run the second line. It copies the settings only if the file is missing.
 
 ```bash
 bash scripts/check-setup.sh
 test -f .env || cp .env.example .env
 ```
 
-Expect `Ready for ChAMP Calendar`. Verify DATABASE_URL points to your local training database and uses the same port as DB_PORT, normally 5433. Keep .env private. If you used an earlier starter with this database, check the [migration note](troubleshooting.md) before continuing. Stop if you are unsure which database you are using.
+Open `.env` in your editor. Verify DATABASE_URL points to your local training database and uses the same port as DB_PORT, normally 5433. Keep .env private. If you used an earlier starter with this database, check the [migration note](troubleshooting.md) before continuing. Stop if you are unsure which database you are using.
 
 ```bash
 docker compose up -d --wait
@@ -36,7 +48,7 @@ docker compose up -d --wait
 
 Docker runs only PostgreSQL. The second command installs the API packages, applies existing migrations and adds [practice data](../apps/api/prisma/seed.ts).
 
-Open Terminal B at the root. Run these commands and leave it open.
+Open a third window at the project root and call it **Terminal B**. Run these commands and leave it open.
 
 ```bash
 cd apps/api

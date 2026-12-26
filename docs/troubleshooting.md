@@ -1,10 +1,13 @@
 # Troubleshooting
 
-In Git Bash, use `pwd` to see your folder. At the project root, `ls` shows README.md and apps. Keep Terminal A for the website, B for the API and C for checks. Avoid starting the same service twice.
+Use [Git Bash on Windows or Terminal on Mac](../README.md#choose-your-terminal). Run `pwd` to see your current folder and `ls` to list its contents. At the project root you should see `README.md` and `apps`. Keep Terminal A for the website, B for the API and C for checks. Avoid starting the same service twice.
 
 | Symptom | Check first |
 |---|---|
-| Node or npm is missing | Reopen Git Bash after installation. Check `node -v` for v24. If you already installed it with nvm, run `nvm use 24`. |
+| Windows says `export` is not recognized or blocks `npm.ps1` | Open Git Bash in the project folder and retry the step there. |
+| Mac shows `read: -p: no coprocess` in bonus F | Run `bash` in Terminal C, then run the entire prompt block again. |
+| Node or npm is missing | Reopen your terminal after installation. Check `node -v` for v24 and `npm -v` for a version number. If you already installed Node 24 with nvm, run `nvm use 24`. |
+| `cd apps/ui` or `cd apps/api` says the folder does not exist | Check `pwd`. If you are inside `apps/ui` or `apps/api`, run `cd ../..` to return to the project root. Check with `ls`. |
 | npm cannot find package.json | Run website commands in apps/ui and API commands in apps/api. |
 | Homepage fails | Read the first error in A. Check whether another server occupies port 3000. |
 | Notes fail | Open [health](http://localhost:3001/health). If it fails, check B. If it works, check PostgreSQL separately. |

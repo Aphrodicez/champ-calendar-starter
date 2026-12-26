@@ -18,9 +18,14 @@ You will [import the same GitHub repository twice](https://vercel.com/docs/monor
 
 ## F2. Create an empty database and apply your migrations
 
+The private prompts in F2 and F6 use Bash. Start at the project root in **Terminal C**.
+
+- **Windows** — Use Git Bash as before.
+- **Mac** — Type `bash` and press Return once. Keep this window open through F6. If you open a new Terminal window, run `bash` again before using the prompts.
+
 1. Create a new project on Neon Free. Choose a region close to where your API will run.
 2. Open **Connect** and select your new database. Turn connection pooling **off** and copy the **direct** connection string. Keep all the SSL settings in the URL.
-3. Open Git Bash in the repository root. Run the block below. At the prompt, paste the direct string and press Enter. The input stays hidden.
+3. In C, run the entire block below. At the prompt, paste the direct string and press Enter. The input stays hidden.
 
 ```bash
 (
@@ -47,7 +52,7 @@ Open the production homepage and copy its address, including `https://` and excl
 
 Import the same repository again under a different project name. Set **Root Directory** to `apps/api` and select **NestJS**. Keep the default build and output settings. [Vercel detects the supplied NestJS entry point](https://vercel.com/docs/frameworks/backend/nestjs) in [src/main.ts](../apps/api/src/main.ts).
 
-Generate a fresh signing secret in Git Bash with `openssl rand -hex 32`. Keep the result private. Add these **Production** environment variables to the API project before deploying.
+In C, generate a fresh signing secret with `openssl rand -hex 32`. Keep the result private. Add these **Production** environment variables to the API project before deploying.
 
 | Name | Value |
 | --- | --- |
@@ -67,7 +72,7 @@ Open the **website** address with `/backend/health` appended. Expect the same he
 
 ## F6. Create a test account and prove it works
 
-The local practice accounts do not exist on Neon. The practice page is disabled in production. Use the supplied registration endpoint once from Git Bash. Run this block and enter your **website** address from F3 when prompted. Use a unique test password of 12–64 ASCII characters. Keep it private.
+The local practice accounts do not exist on Neon. The practice page is disabled in production. In [the Bash window from F2](#f2-create-an-empty-database-and-apply-your-migrations), run this block once to register a test account. Enter your **website** address from F3 when prompted. Use a unique test password of 12–64 ASCII characters. Keep it private.
 
 ```bash
 (

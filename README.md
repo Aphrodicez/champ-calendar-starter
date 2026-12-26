@@ -4,16 +4,29 @@ Build a private appointment list. Sign in, add “Math tutoring” in room 201, 
 
 ## Read in this order
 
-1. **Start here.** Open the website with the commands below. If you need a project folder, follow [Get your copy](docs/git-workflow.md#get-your-copy) first.
+1. **Start here.** [Choose your terminal](#choose-your-terminal) and open the website.
 2. **[Follow the 16 steps](docs/assignment.md#step-2)** from A to E. [Save your work on GitHub](docs/git-workflow.md#save-a-milestone) after each milestone and continue on your own.
 3. **Optional bonus F.** [Deploy the calendar on Vercel and Neon](docs/deployment.md) using their free plans. You can skip this and submit after E.
 4. **[Submit once via Google Forms](docs/submission.md)**. Your GitHub repository URL is the only required field. If you deployed the app, you can also include the live website URL.
 
 **Need help?** Ask in the course Discord forum. Include your step number, what you expected and the first error. Remove passwords and personal details. You can move on without waiting for approval.
 
+## Choose your terminal
+
+Install [Node.js 24](https://nodejs.org/en/download) and [Git](https://git-scm.com/downloads). You can wait until step 3 to install Docker Desktop.
+
+| Computer | Where to run commands | How to open a terminal in the project folder |
+| --- | --- | --- |
+| Windows | **Git Bash**, included with Git for Windows | In File Explorer, right-click inside the folder and select **Open Git Bash here**. You may need **Show more options** first. |
+| Mac | **Terminal** with the default shell (zsh) | Press **Command + Space**, search for **Terminal** and open it. Type `cd` followed by a space, drag the folder from Finder into Terminal and press Return. |
+
+If you need a project folder, [get your copy](docs/git-workflow.md#get-your-copy) first. After cloning, you can keep using that terminal.
+
 ## Step 1. Open the website
 
-Install [Node.js 24](https://nodejs.org/en/download) and [Git](https://git-scm.com/downloads). Open the folder containing this README and `apps` in your editor. Open Git Bash there. This is **Terminal A**.
+Open the project folder in your editor. In your terminal, run `ls`. If you see both `README.md` and `apps`, you are at the **project root**. Start each new terminal here.
+
+Call this first window **Terminal A**. On either computer, run the commands below one line at a time. Stop if a command fails and check [troubleshooting](docs/troubleshooting.md).
 
 ```bash
 node -v

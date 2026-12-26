@@ -4,7 +4,7 @@
 
 If you already have your own copy, skip cloning. Otherwise, open the course template on GitHub. Choose **Use this template → Create a new repository**. Name it `champ-calendar` under your own account and copy only the default branch.
 
-In Git Bash, replace YOUR-NAME with your GitHub username.
+Open **Git Bash** on Windows or **Terminal** on Mac in the folder where you want to keep the project. See [how to open a terminal in a folder](../README.md#choose-your-terminal). Replace `YOUR-NAME` with your GitHub username. The first command creates the `champ-calendar` folder and the second takes you inside it.
 
 ```bash
 git clone https://github.com/YOUR-NAME/champ-calendar.git
@@ -13,7 +13,7 @@ git status -sb
 git remote -v
 ```
 
-Check that you are on `main` and that `origin` points to your own repository. [Return to the README](../README.md).
+Check that you are on `main` and that `origin` points to your own repository. Keep this window open as Terminal A and [start the website](../README.md#step-1-open-the-website).
 
 ## Save a milestone
 
