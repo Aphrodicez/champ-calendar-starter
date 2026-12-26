@@ -2,7 +2,7 @@
 
 ## Before students open the repository
 
-Distribute only the mini branch as the default branch of the student template. Keep mini-complete on the instructor machine. Give each copy its own local database. Run one copy of the API and website at a time because the projects share ports. Start with the README and let each student open the homepage before introducing Docker.
+Start students on main in their own copy of the course template. Keep the solution private. Give each copy its own local database. Run one copy of the API and website at a time because the projects share ports. Start with the README and let each student open the homepage before introducing Docker.
 
 Use one appointment throughout the lesson. Ask the student to save Math tutoring in room 201, change the room to 302 and refresh. Ask who can see the change. Return to that question when you introduce the second account.
 
@@ -32,6 +32,8 @@ Expect 401 without a session and 403 when B tries to change A’s event. Verify 
 
 ## E. Review the evidence
 
+Review five pull requests, one per milestone A through E. Students send you each link with their test results and an answer to the review question. Check that the target is main in their own repository. Ask for changes on the same pull request. After approval and passing checks, students squash merge and update main before starting the next milestone.
+
 Ask the student to run the tests and predict which would fail if the ownership check disappeared. Look for two service tests, one UI test and two browser flows. Verify that the two accounts use separate sessions.
 
 Stop development servers before building. Ask the student to sign in and save an event in production mode, explain why migrations matter and trace one request from Save to the database. Ask for one small live edit, such as changing the title validation rule.
@@ -46,6 +48,6 @@ Award 20 points for the agenda and form, 20 for the four API operations and 15 f
 
 ## Instructor files
 
-Read the [student path](mini.md) and [guided tasks](guided.md). From the repository root on the instructor machine, run `node scripts/mini-guided.mjs cohort1`. The script reads the local mini-complete branch and writes five exercise folders under `.mini-guided/cohort1`. Use a fresh name for another group. Give students only the current folder and compare files before making changes. Never replace a student's database or apply duplicate migrations.
+Read the [student path](mini.md) and [guided tasks](guided.md). From the repository root on the instructor machine, run `node scripts/mini-guided.mjs cohort1`. The script reads the local instructor solution and writes five exercise folders under `.mini-guided/cohort1`. Use a fresh name for another group. Give students only the current folder and compare files before making changes. Never replace a student's database or apply duplicate migrations.
 
 For an independent copy of the solution, follow its README and use a separate local training database. Keep the complete branch and instructor files private.

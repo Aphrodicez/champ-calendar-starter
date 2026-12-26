@@ -14,7 +14,7 @@ Follow the [startup commands](../README.md) once. Leave Terminal A running in ap
 <a id="step-2"></a>
 ### Step 2. Change one heading
 
-Open another Git Bash window at the project root for commands and Git. Call it Terminal C. [Start branch mini-a](git-workflow.md#start-a-milestone) before editing.
+Open another Git Bash window at the project root for commands and Git. Call it Terminal C. [Start branch milestone-a](git-workflow.md#start-a-milestone) before editing.
 
 Find Workshop.title in [English](../apps/ui/messages/en.json) and [Thai](../apps/ui/messages/th.json). Change the values, keeping the keys, quotes and commas. Save, switch languages and refresh. Both new headings should appear in their respective languages. Skip the translation library internals.
 
@@ -101,7 +101,7 @@ Add PATCH and DELETE at /events/:id. Validate a positive integer ID and the PATC
 
 Try POST, GET, PATCH, GET, DELETE and GET in practice. The room changes to 302 and the final list excludes that event. PATCH returns 200 and DELETE returns 204 with no body. The practice page targets only the ID just created there. Skip recurring and all-day events.
 
-**Submit B** with the migration. Why must a start-only edit check the stored end?
+**[Submit B](git-workflow.md#submit-a-milestone)** with the migration. Why must a start-only edit check the stored end?
 
 <a id="c"></a>
 ## C. Build the agenda
@@ -124,7 +124,7 @@ Create, rename and refresh. Cancel a deletion, verify the entry remains, then co
 
 Use Loading, Empty and ErrorMessage from Fields.tsx. Translate Events and Errors in both languages. Fall back to UNKNOWN for unrecognized codes. Simulate a slow connection, an empty list, a successful request and an invalid range. Check for horizontal scrolling at 375px and 1280px. Skip decorative effects.
 
-**Submit C** with both screenshots. Where does an unsaved title live? What survives refresh?
+**[Submit C](git-workflow.md#submit-a-milestone)** with both screenshots. Where does an unsaved title live? What survives refresh?
 
 <a id="d"></a>
 ## D. Connect accounts and permissions
@@ -139,7 +139,7 @@ On POST /backend/auth/logout returning 204 or on session expiry, clear both user
 
 Use [separate sessions](../apps/ui/e2e/auth.spec.ts). Have A create an event. Check that B cannot list it. Send PATCH and DELETE directly as B using the request fixture in step 15. Both should return 403. Verify A still sees the original entry. An unauthenticated request should return 401.
 
-**Submit D** and explain why hiding the Delete button cannot replace the service check.
+**[Submit D](git-workflow.md#submit-a-milestone)** and explain why hiding the Delete button cannot replace the service check.
 
 <a id="e"></a>
 ## E. Test and demonstrate
@@ -170,4 +170,4 @@ npm run build && npm start
 
 Log in through the agenda and create an event. Practice is disabled in production. No hosting account is required.
 
-**Submit E** with the [checklist](../.github/pull_request_template.md). Show [CI](../.github/workflows/ci.yml), explain where secrets belong and why migrations matter, then trace a save from the button to PostgreSQL. Make a small change during review and explain it.
+**[Submit E](git-workflow.md#submit-a-milestone)** with the [checklist](../.github/pull_request_template.md). Show [CI](../.github/workflows/ci.yml), explain where secrets belong and why migrations matter, then trace a save from the button to PostgreSQL. Make a small change during review and explain it.

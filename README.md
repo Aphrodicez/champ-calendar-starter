@@ -6,7 +6,7 @@ Build a private appointment list. Sign in, add “Math tutoring” in room 201, 
 
 1. **Start here.** Open the website with the commands below. If you need a project folder, follow [Get your copy](docs/git-workflow.md#get-your-copy) first.
 2. **[Follow the 16 steps](docs/mini.md#step-2)** from A to E. Open only the milestone you are working on. If your mentor gave you exercise files, use the [guided checkpoints](docs/guided.md) alongside it.
-3. **[Submit your work](docs/git-workflow.md#submit-a-milestone)** once per milestone. Use the [PR checklist](.github/pull_request_template.md) before asking for review.
+3. **[Submit your work](docs/git-workflow.md#submit-a-milestone)** through five pull requests, one per milestone into your own `main`. Send each link to your mentor. Use the [PR checklist](.github/pull_request_template.md) before asking for review.
 
 ## Step 1. Open the website
 
