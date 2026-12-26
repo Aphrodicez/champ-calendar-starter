@@ -1,6 +1,6 @@
 # Mini coding rules
 
-Use the [glossary](GLOSSARY.md) for unfamiliar terms. Check these rules before each [submission](docs/git-workflow.md#submit-a-milestone).
+Use the [glossary](GLOSSARY.md) for unfamiliar terms. Check these rules before [final submission](docs/submission.md).
 
 ## API and database
 
@@ -24,4 +24,4 @@ Keep all interface text in both translation files and translate API error codes.
 
 Write service and UI tests with Vitest. Use Playwright for browser flows, including a request from B that gets 403 for A’s event. Keep the supplied lint rules, integrity checks and CI intact.
 
-Create one branch and PR per milestone in your own repository. Rebase on main before review and squash merge after approval. Explain every change you submit, including any code an assistant suggested.
+[Save each milestone](docs/git-workflow.md#save-a-milestone) on your own main branch. Submit once via Google Forms after E. Explain every change you submit, including any code an assistant suggested.

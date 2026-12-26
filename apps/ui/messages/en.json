@@ -15,7 +15,7 @@
     "d4": "Connect the login form. Check that B cannot list, edit or delete A’s events.",
     "s5": "Test and demonstrate",
     "d5": "Run Vitest and Playwright, check CI, try the production build and explain your code.",
-    "guide": "Follow docs/mini.md one step at a time. There are 16 short steps and 5 submissions."
+    "guide": "Follow the 16 steps in docs/mini.md. Submit once via Google Forms after milestone E."
   },
   "Practice": {
     "heading": "Try the local API",

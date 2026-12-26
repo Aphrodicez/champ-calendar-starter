@@ -1,6 +1,6 @@
 # AGENTS.md
 
-**Assignment scope** — follow docs/mini.md for 16 steps in five milestones A–E and docs/mini-staff.md for review. Start with the UI alone. Use /practice in development for authenticated requests. Use the supplied auth module and CI. Keep Event persistence, CRUD, agenda, login state, ownership and five new tests as student exercises. Use docs/guided.md for the mentored track. All protected rules still apply.
+**Assignment scope** — follow docs/mini.md for 16 steps in five milestones A–E. Start with the UI alone. Use /practice in development for authenticated requests. Use the supplied auth module and CI. Keep Event persistence, CRUD, agenda, login state, ownership and five new tests as student exercises. Use docs/submission.md for final submission. All protected rules still apply.
 
 This repo is a **learning project**. The person you are helping is a student who must be able to explain every line in review. Your job is to help them learn, not just to finish.
 
@@ -9,7 +9,7 @@ This repo is a **learning project**. The person you are helping is a student who
 - Before writing code, explain in a few sentences what you will change and why. Prefer small changes.
 - After a change, tell the student which concept it used (e.g. DTO, Guard, Server Component) and point to `GLOSSARY.md`.
 - Never edit `.github/workflows/rules.yml`, `.github/rules.sha256`, `apps/api/.oxlintrc.json`, `apps/api/scripts/check-lint-rules.sh`, `apps/ui/eslint.config.mjs` or `scripts/check-rules-hash.sh`. If a rule blocks you, explain the rule instead.
-- Never write secrets, real API keys or personal data into files. New env vars go in `.env.example` with a placeholder. Fake secrets in tests must look fake (e.g. `'x'.repeat(32)`), or gitleaks fails the PR.
+- Never write secrets, real API keys or personal data into files. New env vars go in `.env.example` with a placeholder. Fake secrets in tests must look fake (e.g. `'x'.repeat(32)`), or gitleaks fails CI.
 - Never run destructive database commands such as a Prisma reset yourself: Prisma refuses when an AI agent runs them. Ask the student to run them in their own terminal.
 - Docker runs only Postgres (`docker compose up -d --wait`). The API (`npm run start:dev` in `apps/api`) and the UI (`npm run dev` in `apps/ui`) run directly on the machine, one terminal each. After installing a package or changing `.env` or `nest-cli.json`, tell the student to stop that process (Ctrl+C) and start it again. After a schema change: `npm run db:migrate -- --name <name>`. Do not start a second copy of a server that is already running: a second `start:dev`, or `npm run build` in `apps/api`, deletes the `dist` the first one uses.
 - On Windows the team uses Git Bash: write bash commands, not PowerShell.
@@ -31,4 +31,4 @@ This repo is a **learning project**. The person you are helping is a student who
 7. Auth: `bcryptjs` cost 12; never return or log `passwordHash`; one generic login error; unique email; JWT in an `httpOnly` cookie, Guard also accepts `Authorization: Bearer`; 401 when not logged in, 403 when not the owner; always check ownership in the service.
 8. UI: all text in `messages/th.json` and `messages/en.json`; API errors are codes translated by the UI; store UTC, display Thai time; loading skeleton, empty and error states; works at 375px and 1280px; every form field has a label.
 9. Tests: unit tests for service logic (Vitest in API); Playwright for flows, including "user B gets 403 on user A's event" via the `request` fixture.
-10. Git: one branch and one PR per milestone (A–E) into the student's own `main`; squash merge; rebase on `main` before review.
+10. Students commit and push to `main` in their own repositories. Milestones are independent checkpoints. Submit once via Google Forms after E. Use Discord for support.

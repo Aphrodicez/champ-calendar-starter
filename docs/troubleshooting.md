@@ -17,6 +17,6 @@ In Git Bash, use `pwd` to see your folder. At the project root, `ls` shows READM
 | Playwright cannot launch | Run `(cd apps/ui && npx playwright install chromium)` in C. Keep API and PostgreSQL running. The tests use port 3100 to simulate API failure. |
 | Config changes have no effect | Stop the affected process with Ctrl+C and restart it after package or environment changes. If the API port changes, export API_URL in A too. |
 
-For help, give your mentor the step, command, expected result and first error. Remove personal information, passwords and cookies. Never send .env.
+For help, post in the course Discord forum with the step, command, expected result and first error. Remove personal information, passwords and cookies. Never send .env.
 
 [Back to the steps](mini.md)

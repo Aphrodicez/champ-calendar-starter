@@ -23,7 +23,8 @@ Follow one click on **Save** through the [diagram](README.md#what-happens-when-y
 | CRUD | Create, read, update and delete, the four actions you can take on events. |
 | State | Information the page remembers, such as an unsaved room number. |
 | UTC | The common time standard used to store dates before displaying them in Bangkok time. |
-| PR | A pull request lets a mentor review changes on your branch before you merge them. |
-| CI | Automated checks that run on GitHub when you submit code. |
+| Commit | A saved version of your code with a unique ID you can link to in the final form. |
+| Push | Sending your local commits to GitHub. |
+| CI | Automated checks that run on GitHub when you push to main. |
 
 See the [session guide](docs/session-token-jwt.md) and [browser request guide](docs/cors-and-proxy.md) for examples.
