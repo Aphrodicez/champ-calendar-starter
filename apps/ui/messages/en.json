@@ -1,5 +1,57 @@
 {
-  "Metadata": { "title": "ChAMP Calendar" },
+  "Metadata": { "title": "ChAMP Calendar Mini" },
+  "Workshop": {
+    "label": "SPRINT 0  /  MINI",
+    "title": "Build a personal calendar",
+    "intro": "Follow an appointment from a form to the database. Use two local accounts to check who can view and edit it.",
+    "plan": "Workshop plan",
+    "hours": "{hours}h",
+    "limit": "30 hours maximum",
+    "buffer": "26 hours of work  •  4 hours for debugging",
+    "s1": "Set up your workspace",
+    "d1": "Open the example notes and trace a request through the API to PostgreSQL.",
+    "s2": "Database and API",
+    "d2": "Link Event to User. Implement GET, POST, PATCH and DELETE with validation.",
+    "s3": "Build the agenda",
+    "d3": "Reuse one form for create and edit. Display Bangkok time on mobile and desktop.",
+    "s4": "Sessions and permissions",
+    "d4": "Connect the login form. Check that B cannot list, edit or delete A’s events.",
+    "s5": "Test and demonstrate",
+    "d5": "Run Vitest and Playwright, check CI, try the production build and explain your code.",
+    "guide": "Open docs/mini.md in the project for commands and submission criteria."
+  },
+  "Auth": {
+    "login": "Log in",
+    "logout": "Log out",
+    "email": "Email",
+    "password": "Password",
+    "pending": "Logging in…"
+  },
+  "Events": {
+    "title": "My events",
+    "add": "Add event",
+    "edit": "Edit",
+    "delete": "Delete",
+    "confirm": "Delete this event?",
+    "name": "Title",
+    "start": "Starts",
+    "end": "Ends",
+    "location": "Location",
+    "save": "Save",
+    "cancel": "Cancel",
+    "empty": "No events yet",
+    "loading": "Loading…"
+  },
+  "Errors": {
+    "INVALID_LOGIN": "Incorrect email or password",
+    "INVALID_INPUT": "Check your input",
+    "EMAIL_TAKEN": "Email already in use",
+    "UNAUTHENTICATED": "Please log in",
+    "FORBIDDEN": "You cannot change this event",
+    "EVENT_NOT_FOUND": "Event not found",
+    "INVALID_RANGE": "End time must be later on the same day",
+    "UNKNOWN": "Something went wrong. Try again."
+  },
   "Navbar": {
     "brand": "ChAMP Calendar",
     "home": "Home",

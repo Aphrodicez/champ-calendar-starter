@@ -37,7 +37,7 @@ export function Navbar() {
 
         <nav
           id="main-nav"
-          className={`${open ? 'flex' : 'hidden'} absolute inset-x-0 top-14 flex-col gap-2 border-b border-slate-200 bg-white px-4 py-3 md:static md:flex md:flex-row md:items-center md:gap-6 md:border-0 md:p-0`}
+          className={`${open ? 'flex' : 'hidden'} absolute inset-x-0 top-14 z-10 flex-col gap-2 border-b border-slate-200 bg-white px-4 py-3 md:static md:flex md:flex-row md:items-center md:gap-6 md:border-0 md:p-0`}
         >
           {links.map((link) => (
             <Link key={link.href} href={link.href} className="hover:underline" onClick={() => setOpen(false)}>

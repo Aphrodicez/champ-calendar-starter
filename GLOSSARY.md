@@ -1,5 +1,14 @@
 # Glossary: คำที่ต้องรู้
 
+## Mini · ตามคำขอหนึ่งครั้ง
+
+1. **Client Component** รับข้อมูลในฟอร์มและเรียก `/backend/events` ผ่าน rewrite ดู [LoginForm](apps/ui/src/components/LoginForm.tsx) เป็นตัวอย่างการส่งค่ากลับไป parent
+2. **Authentication** ระบุตัวผู้ใช้จาก JWT ใน cookie ผ่าน [Guard](apps/api/src/auth/auth.guard.ts) แล้ว `@CurrentUser()` ส่งผู้ใช้ที่ตรวจแล้วให้ controller
+3. **DTO** กำหนดรูปแบบข้อมูลเข้า เช่น [CredentialsDto](apps/api/src/auth/credentials.dto.ts) และ ValidationPipe ปฏิเสธ field นอกเหนือจากที่กำหนด
+4. **Authorization** ตรวจใน service ว่าผู้ใช้นั้นมีสิทธิ์ทำรายการนี้หรือไม่ เปรียบเทียบ user.id กับเจ้าของใน DB
+5. **Migration** คือชุดคำสั่งเปลี่ยน schema ที่ commit ร่วมกับโค้ด ดู [ตาราง User](apps/api/prisma/migrations/20261226000100_mini_users/migration.sql)
+6. **Fixture** เตรียมสถานะเริ่มต้นของ test เช่น [loginAs](apps/ui/e2e/auth.ts) ใช้สร้าง session แยกสำหรับ A และ B
+
 **ทำไมต้องรู้ชื่อ:** ถ้ารู้ว่าสิ่งที่เห็นเรียกว่าอะไร จะค้นเจอ ถามคนในทีมรู้เรื่อง และสั่ง AI ได้แม่นกว่ามาก เช่น "ทำ bottom sheet สำหรับแก้ event บนมือถือ" ได้ผลตรงกว่า "ทำกล่องเด้งจากข้างล่าง"
 
 คำที่มี 📁 คือมีตัวอย่างอยู่ใน repo นี้

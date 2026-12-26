@@ -1,0 +1,54 @@
+name: Mini CI
+on:
+  pull_request:
+  push:
+    branches: [main, mini]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: apps/*/package-lock.json
+      - name: Start local PostgreSQL
+        run: |
+          cp .env.example .env
+          docker compose up -d --wait
+      - name: Check API and apply migrations
+        working-directory: apps/api
+        run: |
+          export JWT_SECRET="$(openssl rand -hex 32)"
+          npm ci
+          npm run lint
+          npm run typecheck
+          npm test
+          npm run db:deploy
+          npm run db:seed
+          npm run test:e2e
+          npm run build
+      - name: Check UI
+        working-directory: apps/ui
+        run: |
+          npm ci
+          npm run lint
+          npm run typecheck
+          npm test
+          npm run build
+          npx playwright install --with-deps chromium
+      - name: Browser tests
+        run: |
+          export JWT_SECRET="$(openssl rand -hex 32)"
+          node apps/api/dist/main.js &
+          api=$!
+          trap 'kill "$api"' EXIT
+          curl --fail --retry 15 --retry-delay 1 --retry-connrefused http://localhost:3001/health
+          cd apps/ui
+          npx playwright test --workers=2

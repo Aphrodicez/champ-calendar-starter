@@ -9,8 +9,9 @@ const envSchema = z.object({
   DATABASE_URL: z.url(),
   PORT: z.coerce.number().int().positive().default(3001),
   WEB_URL: baseUrl,
-  AI_URL: baseUrl,
-  AI_SHARED_SECRET: z.string().min(16),
+  JWT_SECRET: z.string().min(32),
+  AI_URL: baseUrl.optional(),
+  AI_SHARED_SECRET: z.string().min(16).optional(),
 });
 
 export type Env = z.infer<typeof envSchema>;

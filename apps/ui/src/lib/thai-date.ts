@@ -5,3 +5,30 @@
 export function toThaiDateKey(iso: string): string {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Bangkok' }).format(new Date(iso));
 }
+
+// datetime-local ไม่มี timezone กำกับ จึงระบุ +07:00 ก่อนแปลงเป็น UTC
+export function toUtc(input: string): string {
+  const date = new Date(input + '+07:00');
+  if (!Number.isFinite(date.getTime()) || toLocalInput(date.toISOString()) !== input) {
+    throw new RangeError('INVALID_INPUT');
+  }
+  return date.toISOString();
+}
+
+export function toLocalInput(iso: string): string {
+  return toThaiDateKey(iso) + 'T' + formatTime(iso);
+}
+
+export function formatTime(iso: string): string {
+  return new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Bangkok', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+  }).format(new Date(iso));
+}
+
+export function formatDay(iso: string, locale: string): string {
+  return new Intl.DateTimeFormat(locale, { timeZone: 'Asia/Bangkok', dateStyle: 'full' }).format(new Date(iso));
+}
+
+export function groupByDay<T extends { startAt: string }>(events: T[]) {
+  return Object.groupBy(events, event => toThaiDateKey(event.startAt));
+}

@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { Navbar } from '@/components/Navbar';
-import { WakeBanner } from '@/components/WakeBanner';
 import './globals.css';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -17,7 +16,6 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
     <html lang={locale} className="h-full antialiased">
       <body className="flex min-h-full flex-col bg-slate-50 text-slate-900">
         <NextIntlClientProvider>
-          <WakeBanner />
           <Navbar />
           <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6">{children}</main>
         </NextIntlClientProvider>

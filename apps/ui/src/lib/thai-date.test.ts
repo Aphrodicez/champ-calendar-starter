@@ -1,5 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import { toThaiDateKey } from './thai-date';
+import { groupByDay, toLocalInput, toThaiDateKey, toUtc } from './thai-date';
+
+it('round trips a Bangkok midnight regardless of the computer timezone', () => {
+  const input = '2026-01-01T00:00';
+  expect(toUtc(input)).toBe('2025-12-31T17:00:00.000Z');
+  expect(toLocalInput(toUtc(input))).toBe(input);
+  expect(() => toUtc('2026-02-30T08:00')).toThrow('INVALID_INPUT');
+});
+
+it('groups by Bangkok date across UTC midnight', () => {
+  const events = [{ startAt: '2026-01-01T23:00Z' }, { startAt: '2026-01-02T01:00Z' }];
+  expect(groupByDay(events)['2026-01-02']).toEqual(events);
+});
 
 // รัน: npm test (Vitest) ตั้งชื่อไฟล์ *.test.ts ไว้ข้างไฟล์ที่ทดสอบ
 describe('toThaiDateKey', () => {

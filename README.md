@@ -1,3 +1,21 @@
+# ChAMP Calendar Mini
+
+สร้างเว็บนัดหมายส่วนตัวด้วย Next.js, NestJS, Prisma และ PostgreSQL ใน **5 ขั้น รวม 26 ชม. เผื่อแก้บั๊ก 4 ชม. หยุดที่ 30 ชม.** ใช้เครื่องตัวเอง ไม่ต้องใช้ Python, Gemini, บัตรหรือ cloud
+
+**[เริ่มที่นี่ · ติดตั้งและทำงานทั้ง 5 ขั้น](docs/mini.md)** · [สำหรับพี่และเกณฑ์คะแนน](docs/mini-staff.md) · [คำศัพท์](GLOSSARY.md)
+
+| มีให้แล้ว | งานของนักเรียน |
+|---|---|
+| Docker, User, บัญชีฝึก 2 คน, Notes | เพิ่ม Event, relation และ migration |
+| Login API, Guard และฟอร์ม | ต่อ session และตรวจเจ้าของนัด |
+| ตัวช่วยเวลาไทยและข้อความ TH/EN | สร้างรายการนัด ฟอร์ม และ CRUD API |
+| Vitest, Playwright, Mini CI | เพิ่ม 5 กรณี ลอง production build และสาธิต |
+
+ครั้งแรกเปิด Docker Desktop ใช้ Node 24 และรัน `bash scripts/mini-check.sh` จากราก repo จากนั้นทำตามคู่มือขั้น 1 เมื่อเปิด API ให้ตั้ง `export JWT_SECRET="$(openssl rand -hex 32)"` ใน terminal เดียวกัน ห้าม commit คีย์
+
+<details>
+<summary>เอกสารรุ่นเต็มจาก main สำหรับอ้างอิงเท่านั้น ไม่ใช้เป็นขั้นตอนของ Mini</summary>
+
 # ChAMP Calendar Starter
 
 Starter สำหรับ Sprint 0 ของ ChAMP Dev: แต่ละคนทำ **เว็บปฏิทิน (Calendar)** ของตัวเองครบทั้งระบบ ตั้งแต่หน้าเว็บ, API, ฐานข้อมูล, login, AI จนถึง deploy จริงด้วยบริการแบบฟรี
@@ -252,3 +270,5 @@ docker compose up -d --wait
 `.github/workflows/rules.yml` เป็นของพี่: เช็ก lint, กฎของ repo และหา secret ที่หลุดในทุก PR **ห้ามแก้** (มีการเช็ก hash) ถ้าคิดว่ากฎผิด เปิด issue คุยได้เลย
 
 CI ของเราเอง (test, build) เขียนเองใน `ci.yml` ในขั้น 6
+
+</details>

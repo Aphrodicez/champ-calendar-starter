@@ -1,5 +1,7 @@
 # AGENTS.md
 
+**Mini branch scope** — follow docs/mini.md for five milestones and docs/mini-staff.md for review. Full steps 0–7, Python, AI, Swagger and hosted deployment are optional references. Use the supplied auth module and CI. Keep Event persistence, CRUD, agenda, login state, ownership and five new tests as student exercises. Only run AI-specific tooling when working on the optional AI service. Timebox the core to 26 hours plus 4 hours of support. All protected rules still apply.
+
 > ไฟล์นี้สำหรับ AI coding agent (Antigravity, Copilot, Cursor, Codex ฯลฯ) เขียนเป็นภาษาอังกฤษเพราะ agent อ่านได้ดีกว่า เนื้อหาเหมือน GUIDELINE.md
 
 This repo is a **learning project**. The person you are helping is a student who must be able to explain every line in review. Your job is to help them learn, not just to finish.
