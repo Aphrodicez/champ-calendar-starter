@@ -1,0 +1,14 @@
+flowchart LR
+    UI("Website • Next.js<br/>Enter an appointment")
+    API("Server • NestJS<br/>Check identity and dates")
+    DB[("PostgreSQL<br/>Store the event")]
+    UI -->|Save| API
+    API -->|Write| DB
+    DB -->|Saved record| API
+    API -->|Saved event| UI
+    classDef client fill:#e1f6f0,stroke:#0f766e,color:#073d38,stroke-width:2px
+    classDef server fill:#073d38,stroke:#073d38,color:#ffffff
+    classDef data fill:#ebf9cd,stroke:#59821f,color:#243e12,stroke-width:2px
+    class UI client
+    class API server
+    class DB data

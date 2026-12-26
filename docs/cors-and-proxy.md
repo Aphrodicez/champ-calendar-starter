@@ -1,23 +1,9 @@
-# CORS และ proxy
+# Why the browser calls /backend
 
-## CORS คืออะไร
+An origin combines protocol, host and port. The website on localhost:3000 and API on localhost:3001 have different origins. A browser restricts cross-origin responses unless the server explicitly allows them.
 
-Browser มีกฎ: หน้าเว็บที่โหลดจาก **origin หนึ่ง** (เช่น `http://localhost:3000`) จะอ่าน response จาก **origin อื่น** (เช่น `http://localhost:3001`) ไม่ได้ เว้นแต่ server ปลายทางตอบ header อนุญาต (`Access-Control-Allow-Origin`)
+In a Client Component, request `/backend/events`. The browser sends the request to the website. The [Next.js rewrite](../apps/ui/next.config.ts) forwards it to `/events` on the API. This lets the browser use its existing cookie. See [Practice](../apps/ui/src/app/practice/Practice.tsx).
 
-origin = scheme + โดเมน + พอร์ต ต่างกันแค่พอร์ตก็นับเป็นคนละ origin
+The Notes page runs on the Next.js server. Its [getNotes helper](../apps/ui/src/lib/api.ts) can call the public API directly. A server-side fetch does not automatically forward the browser's session cookie.
 
-- `curl`, Postman, Server Component ของ Next **ไม่เจอ CORS** เพราะไม่ใช่ browser
-- `fetch` ใน Client Component **เจอ**
-
-เจอแล้วหน้าตาเป็นแบบนี้ใน DevTools → Console:
-
-```
-Access to fetch at 'http://localhost:3001/events' from origin 'http://localhost:3000'
-has been blocked by CORS policy
-```
-
-## Mini ใช้เส้นทางเดียวกับหน้าเว็บ
-
-Browser เรียก /backend/events ที่ localhost:3000 แล้ว Next.js ส่งต่อไป localhost:3001/events ตาม [next.config.ts](../apps/ui/next.config.ts) จึงส่ง cookie ได้ใน origin เดียวกัน ดูตัวอย่างที่ [Practice](../apps/ui/src/app/practice/Practice.tsx)
-
-หน้าโน้ตเป็น Server Component จึงเรียก API โดยตรงจาก [getNotes](../apps/ui/src/lib/api.ts) ได้
+[Back to milestone C](mini.md#c)

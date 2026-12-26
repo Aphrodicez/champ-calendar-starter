@@ -1,51 +1,23 @@
-# Mini แบบมีพี่ช่วย · ลองเองทีละช่อง
+# Guided checkpoints
 
-สำหรับคนที่ยังไม่เคยทำเว็บ เริ่มจาก [หน้าแรก](../README.md) ทำรอบเดียวกับเพื่อนและหยุดที่ 30 ชั่วโมงเหมือนกัน
-พี่แจกเฉพาะไฟล์ฝึกของรอบนั้นจากชุด **Mini guided** แต่ละรอบเปิดไฟล์ที่มี `TODO` ทีละจุด ลองทายผลก่อน พิมพ์เอง แล้วแสดงสิ่งที่เปลี่ยนให้พี่ดู ไม่คัดลอกทับไฟล์ที่ทำไปแล้ว
+Use this alongside [the student guide](mini.md) if your mentor gives you an exercise folder. Start with the README inside that folder. Compare each file with your version before copying any lines. Look for TODO. Predict the result, change one thing and show your mentor what happened.
 
-| รอบ | นักเรียนทำเอง | พี่เตรียมให้ |
-|---|---|---|
-| A · 2 ชม. | เปลี่ยนคำบนจอและตามข้อมูลหนึ่งรายการ | ช่วยเปิดบริการและทำ PR แรกด้วยกัน |
-| B · 7 ชม. | เติมที่มาของเจ้าของนัด ตรวจความสัมพันธ์ ต่อ GET กับ POST | แบบตาราง โครง API การแก้และลบ |
-| C · 8 ชม. | ต่อฟอร์มกับชื่อ เวลา และรายการจริง | หน้ารายการ ฟอร์มและตัวช่วยแปลงเวลา |
-| D · 5 ชม. | ตรวจ session และสิทธิ์ A/B | โค้ดจัดการ user และ logout |
-| E · 4 ชม. | เติมการตรวจผล unit หนึ่งข้อและ browser หนึ่งข้อ | สาธิต build กับ CI และอ่าน test ที่เหลือด้วยกัน |
+## A. Find the heading
 
-## A · เปลี่ยนอย่างเดียวแล้วดูผล
+Find Workshop.title in both message files. Change only the value and switch languages. Compare one note in the browser with GET /notes. Show which code displays it and which code retrieves it.
 
-เปิด [ข้อความไทย](../apps/ui/messages/th.json) ให้พี่ชี้ `Workshop.title` ลองเปลี่ยนแค่คำหลังเครื่องหมาย : เก็บเครื่องหมายคำพูดและจุลภาคไว้ ทำซ้ำใน [อังกฤษ](../apps/ui/messages/en.json) แล้วสลับภาษา
+## B. Fill in the owner
 
-- ถ้าไม่เปลี่ยน ตรวจว่าแก้ข้อความใน Workshop และบันทึกไฟล์แล้ว
-- **แสดงให้พี่ดู** หัวข้อสองภาษาและโน้ตแรกที่เหมือนกันในหน้าเว็บกับ [ข้อมูลดิบ](http://localhost:3001/notes)
-- **ไปต่อ** เมื่อชี้ได้ว่าอันไหนหน้าจอ อันไหนข้อมูล
+Draw a line from Event.userId to User.id. Fill in the missing relation field before generating the migration. Check with your mentor if a migration already exists. Replace both placeholder zeros in the service with the identity from the Guard. Use /practice to create an event as A. B should see an empty list on a fresh account.
 
-## B · นัดนี้ของใคร
+## C. Connect the form
 
-วาด User สองแถวกับ Event หนึ่งแถว ลากเส้นจาก `Event.userId` ไปยัง `User.id` ดูแบบ schema ที่ให้มา ให้พี่เว้นความสัมพันธ์ไว้ก่อนรัน migration ในขั้น 5 ถ้ามี migration แล้วให้เทียบกับไฟล์เดิมก่อน
+Sign in at /practice before opening /agenda in the same browser. Match each form name to the key read by FormData. Choose POST for new appointments and PATCH for edits. Change room 201 to 302, save and refresh. Show where the new room came from.
 
-- **ลองเติม** ใน service เมื่อต้องการเฉพาะนัดตัวเอง ให้กรองด้วย `where: { userId: ____ }` ในการสร้างให้ส่งเจ้าของเดียวกันเข้า `data` ค่าช่องว่างมาจากคนที่ผ่าน Guard แล้ว
-- **ทายก่อนกด** ถ้าสร้างด้วย A แล้วเปิดเป็น B จะมีกี่รายการ สมมติ B ยังไม่เคยสร้างนัด
-- **แสดงให้พี่ดู** กด POST และ GET ที่ [practice](http://localhost:3000/practice) แล้วเห็นนัดเฉพาะ A ถ้าขึ้น 401 ให้ login ก่อน ถ้าขึ้น 404 ให้ดูการลงทะเบียน module
+## D. Protect an event
 
-## C · คลิกแล้วข้อมูลเปลี่ยน
+Compare the new agenda page with your existing page and fill in the current-user endpoint. Apply the ownership exercise only inside the service's owner check. Keep writes blocked until you have compared the stored owner with the signed-in ID. Show that A can edit and B receives 403.
 
-เปิดฟอร์มที่พี่ให้ หา `name="title"` แล้วตามไปที่ `values.get(...)` ชื่อในวงเล็บต้องตรงกับชื่อช่อง ลองทายว่าถ้าพิมพ์ชื่อแล้วปิดก่อนบันทึกข้อมูลจะอยู่ไหม
+## E. Finish two assertions
 
-- **ลองเติม** อ่านค่าช่องชื่อเข้าข้อมูลที่จะส่ง เลือก POST สำหรับนัดใหม่และ PATCH สำหรับนัดเดิม ใช้ตัวช่วยเวลาเมื่ออ่านช่อง startAt และ endAt
-- **แสดงให้พี่ดู** สร้าง “ติวคณิต” 09:00–10:00 แก้ห้องเป็น 302 แล้ว refresh ยังเห็นชื่อ เวลาและห้องถูกต้อง
-- ถ้าพลาด ดูคำขอใน Network ว่าเป็น /backend/events แล้วแยก 400 ข้อมูลผิด ออกจาก 401 ต้องเข้าระบบใหม่
-
-## D · ใครกำลังใช้เว็บและใครมีสิทธิ์
-
-ลองในสองหน้าต่าง หน้าปกติเป็น A หน้าต่างส่วนตัวเป็น B ให้พี่ชี้จุดที่อ่าน `/backend/auth/me` และจุดที่เปรียบเทียบเจ้าของใน service
-
-- **ลองเติม** ถ้า `event.userId !== ____` ให้ปฏิเสธด้วย 403 ลองตอบจากตารางก่อนเขียนว่า 1 เทียบกับ 1 และ 1 เทียบกับ 2 ต้องเกิดอะไร ระหว่างที่ยังเติมไม่เสร็จให้ปฏิเสธการเขียนไว้ก่อน
-- **แสดงให้พี่ดู** logout แล้วรายการหายและ me ตอบ 401 ใช้ test สองบัญชีของพี่ตรวจว่า B ทำ PATCH และ DELETE ไม่ได้ทั้งคู่
-
-## E · พิสูจน์คำตอบ
-
-1. ใน test ฝั่ง API กำหนดนัดเดิม 09:00–10:00 ลองแก้เวลาเริ่มเป็น 11:00 โดยไม่ส่งเวลาจบ เติมสถานะที่คาดและตรวจว่าไม่มีการเขียนลง DB
-2. ใน Playwright ใช้ `page.request` เป็น A และ `request` เป็น B เติมผลที่คาดเมื่อ B สั่งลบนัด A และตรวจว่านัดยังอยู่ ลองอธิบายว่าทำไมใช้สอง session
-3. ใช้คำสั่ง [ขั้น 15–16](mini.md#e) ให้พี่สาธิตการ build แล้วลองตามหนึ่งรอบ
-
-**ส่งงาน** บอกพี่ว่าส่วนไหนเติมเอง ส่วนไหนใช้ไฟล์ฝึกและอะไรที่ยังไม่เข้าใจ ดู [วิธีส่ง](git-workflow.md) หากเวลาไม่พอส่งเท่าที่ทำได้ ใช้เวลาเผื่อรวมทุกครั้งไม่เกิน 4 ชม.
+Predict the results of an invalid partial update and another user's delete request. Replace the two placeholder status codes and run the tests again. Explain why the results differ. Follow your mentor through the production build. In the PR, explain what you completed, which files you received and where you still need help.

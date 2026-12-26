@@ -9,12 +9,12 @@ if (!/^[a-zA-Z0-9_-]+$/.test(kit)) throw new Error('Choose a simple folder name'
 const root = join('.mini-guided', kit);
 if (existsSync(root)) throw new Error('Kit already exists. Choose a new name.');
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).replaceAll('\r\n', '\n');
-const source = git('rev-parse', '--verify', 'refs/heads/mini-instructor').trim();
+const source = git('rev-parse', '--verify', 'refs/heads/mini-complete').trim();
 const files = new Map();
 
 function lesson(round, instructions) {
   files.set(round + '/README.md', '# Mini · ' + round + '\n\n' + instructions +
-    '\n\nอ่าน docs/guided.md รอบเดียวกันก่อนทำ เทียบไฟล์ก่อนนำไปใช้ อย่าเขียนทับงานของตัวเอง\n');
+    '\n\nRead the matching section in docs/guided.md. Compare files before copying so you keep your own work.\n');
 }
 
 function exercise(round, path, gaps = []) {
@@ -26,22 +26,22 @@ function exercise(round, path, gaps = []) {
   files.set(round + '/' + path, code);
 }
 
-lesson('A', 'TODO เปิดข้อความไทยและอังกฤษใน apps/ui/messages เปลี่ยน Workshop.title ทั้งคู่ แล้วลองเปิด /practice เทียบ 401 กับ 200 ตามตัวอย่างทดสอบด้านล่าง');
+lesson('A', 'Change Workshop.title in both message files. Compare 401 and 200 on /practice using the example test.');
 exercise('A', 'apps/ui/e2e/practice.spec.ts');
 
-lesson('B', 'เติมชื่อฟิลด์ใน schema ก่อนรัน migration ขั้น 5 ด้วยตัวเอง จากนั้นต่อ controller กับ service และเติมเจ้าของใน GET และ POST แทนเลข 0 ทดสอบใน /practice ด้วย A และ B');
+lesson('B', 'Fill in the schema before running the step 5 migration. Trace the controller to the service. Replace 0 with the owner in GET and POST. Try both accounts on /practice.');
 exercise('B', 'apps/api/prisma/schema.prisma', [
-  ['@relation(fields: [userId], references: [id])', '@relation(fields: [TODO], references: [id]) // TODO ชื่อคอลัมน์เจ้าของ'],
+  ['@relation(fields: [userId], references: [id])', '@relation(fields: [TODO], references: [id]) // TODO owner column'],
 ]);
 for (const file of ['app.module', 'events/events.module', 'events/events.controller', 'events/events.dto']) {
   exercise('B', 'apps/api/src/' + file + '.ts');
 }
 exercise('B', 'apps/api/src/events/events.service.ts', [
-  ['where: { userId },', 'where: { userId: 0 }, // TODO GET เฉพาะเจ้าของ'],
-  ['        userId,', '        userId: 0, // TODO POST รับเจ้าของจาก Guard'],
+  ['where: { userId },', 'where: { userId: 0 }, // TODO GET only the current user’s events'],
+  ['        userId,', '        userId: 0, // TODO POST use the identity from the Guard'],
 ]);
 
-lesson('C', 'ใช้ไฟล์หน้ารายการใน apps/ui/src/app/agenda สร้างลิงก์จากหน้าแรกตามตัวอย่างที่ให้ ลอง login ที่ /practice ก่อน เปิด /agenda แล้วเติมชื่อช่อง เวลา และ method');
+lesson('C', 'Link the homepage to /agenda. Sign in on /practice. Fill in the form field names and request methods.');
 exercise('C', 'apps/ui/src/app/page.tsx');
 exercise('C', 'apps/ui/src/app/agenda/Agenda.tsx', [
   ["values.get('title')", "values.get('TODO')"],
@@ -60,16 +60,16 @@ export default function AgendaPage() {
 }
 `);
 
-lesson('D', 'เทียบ page.tsx กับหน้ารอบก่อนแล้วต่อ session ให้ถูกเส้นทาง ทำแบบฝึกสิทธิ์ใน ownership.txt เฉพาะใน owned() ที่มีอยู่ ห้ามทับ service ทั้งไฟล์');
+lesson('D', 'Compare page.tsx with your previous page and connect the session route. Use ownership.txt inside owned() only. Keep the rest of your service.');
 exercise('D', 'apps/ui/src/app/agenda/page.tsx', [
   ["fetch('/backend/auth/me',", "fetch('/backend/auth/TODO',"],
 ]);
-files.set('D/ownership.txt', `// TODO ใช้ id ของคนที่ผ่าน Guard เทียบกับเจ้าของนัด
-// 0 จะปฏิเสธทุกคนระหว่างฝึก อย่าลบเงื่อนไขออก
+files.set('D/ownership.txt', `// TODO Compare the owner with the user identified by the Guard.
+// The placeholder blocks everyone. Keep the check in place.
 if (event.userId !== 0) throw new ForbiddenException({ code: 'FORBIDDEN' });
 `);
 
-lesson('E', 'รัน test ดูว่าข้อไหนแดงก่อน เติมสถานะที่คาดแทน 0 ใน API unit และ browser test แล้วรันใหม่ อธิบายว่าทำไมทั้งสองข้อได้คนละค่า');
+lesson('E', 'Run the tests. Replace 0 with the expected responses in the service and browser tests. Run again and explain why the codes differ.');
 exercise('E', 'apps/api/src/events/events.service.spec.ts', [
   ['status: 400', 'status: 0 /* TODO invalid time */'],
 ]);

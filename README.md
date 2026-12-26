@@ -1,61 +1,48 @@
 # ChAMP Calendar Mini
 
-> **เริ่มตรงนี้** วันนี้ลองเปิดหน้าเว็บให้ได้ก่อน ใช้แค่ Node.js 24 กับโฟลเดอร์โปรเจกต์
-> ยังไม่ต้องเปิดฐานข้อมูล สมัครบริการออนไลน์ หรือลง Python
+Build a private appointment list. Sign in, add “Math tutoring” in room 201, change the room and reload the page. The new room should still be there. A second account should never see or change the appointment.
 
-เราจะสร้างสมุดนัดส่วนตัวบนเว็บ ลองนึกถึงการจด “ติวคณิต 09:00–10:00 ห้อง 201”
-เมื่อทำเสร็จ เราจะเข้าระบบ เพิ่ม ดู แก้ และลบนัดได้ ปิดเว็บแล้วกลับมานัดยังอยู่ และเพื่อนเปลี่ยนนัดเราไม่ได้
+## Read in this order
 
-## 30 นาทีแรก · เปิดเว็บ
+1. **Start here.** Open the website with the commands below. If you need a project folder, follow [Get your copy](docs/git-workflow.md#get-your-copy) first.
+2. **[Follow the 16 steps](docs/mini.md#step-2)** from A to E. Open only the milestone you are working on. If your mentor gave you exercise files, use the [guided checkpoints](docs/guided.md) alongside it.
+3. **[Submit your work](docs/git-workflow.md#submit-a-milestone)** once per milestone. Use the [PR checklist](.github/pull_request_template.md) before asking for review.
 
-1. ใช้โฟลเดอร์ Mini ที่พี่แจก หรือกด **Use this template** จากเทมเพลต Mini ของพี่ แล้ว clone สำเนาของตัวเอง ดู [วิธีรับโปรเจกต์](docs/git-workflow.md)
-2. ติดตั้ง [Node.js 24](https://nodejs.org/en/download) และ [Git for Windows](https://git-scm.com/download/win) ถ้ายังไม่มี เปิดโฟลเดอร์ใน [VS Code](https://code.visualstudio.com/) หรือโปรแกรมแก้โค้ดที่ใช้ประจำ
-3. เปิด **Git Bash** ในโฟลเดอร์ที่เห็นไฟล์นี้กับโฟลเดอร์ `apps` เรียกว่า “รากโปรเจกต์” ตรวจ `node -v` ให้ขึ้น v24 แล้วพิมพ์ทีละบรรทัด
+## Step 1. Open the website
+
+Install [Node.js 24](https://nodejs.org/en/download) and [Git](https://git-scm.com/downloads). Open the folder containing this README and `apps` in your editor. Open Git Bash there. This is **Terminal A**.
 
 ```bash
+node -v
 cd apps/ui
 npm ci
 npm run dev
 ```
 
-บรรทัดแรกเข้าโฟลเดอร์หน้าเว็บ บรรทัดที่สองดาวน์โหลดเครื่องมือ บรรทัดสุดท้ายเปิดเว็บ **ปล่อยหน้าต่างนี้ไว้** เรียกว่า Terminal A
+Check that Node prints v24. The other commands enter the website folder, install its packages and start the website. Leave this terminal open.
 
-เปิด [localhost:3000](http://localhost:3000) ลองกด English แล้วกลับเป็นภาษาไทย เห็นหน้าด้านล่างถือว่าสำเร็จ
-ปุ่มโน้ตจะใช้ได้เมื่อทำขั้น 3 แล้ว ถ้าเปิดไม่ได้ ดู [วิธีแก้ปัญหา](docs/troubleshooting.md)
+Open [localhost:3000](http://localhost:3000). Thai is the default. Select **English** to match the picture. Try opening milestone A. The notes link needs the services you will start in step 3.
 
-![หน้าเริ่มต้น มีปุ่มสลับภาษาและแผนงาน A ถึง E](docs/images/starter.png)
+![Starter homepage in English with milestones A to E](docs/images/starter.png)
 
-**[ทำต่อที่ขั้น 2 ในคู่มือนักเรียน](docs/mini.md#step-2)** ถ้าเคยเปิดเว็บแล้ว เริ่มจากขั้นที่ค้างไว้ได้เลย
+**[Continue to step 2](docs/mini.md#step-2)** to change a heading on this page.
 
-## ข้อมูลไปไหนเมื่อกดบันทึก
+## What happens when you save?
 
-```text
-หน้าจอของเรา            ผู้ช่วยตรวจนัด            สมุดเก็บข้อมูล
-Frontend               Backend                 Database
-Next.js :3000   ────►  NestJS :3001    ────►   PostgreSQL :5433
-กรอกชื่อนัด              ตรวจเจ้าของและเวลา         เก็บนัดไว้
-เห็นรายการใหม่   ◄────   ส่งผลกลับ       ◄────    ยืนยันว่าบันทึกแล้ว
-```
+The frontend collects the form entries. The backend checks the signed-in user and the appointment details. The database keeps the record after you close the browser.
 
-มีระบบเข้าสู่ระบบฝั่งเซิร์ฟเวอร์ บัญชีฝึกสองคน และตัวอย่างโน้ตให้แล้ว งานของเราคือเชื่อมหน้าเว็บกับข้อมูลนัดและตรวจสิทธิ์
+![Mermaid diagram showing the request from Next.js to NestJS and PostgreSQL and the saved event returning](docs/images/architecture.png)
 
-| ส่งงาน | ทำอะไร | เวลา |
-|---|---|---:|
-| A · 1–4 | เปิดเว็บ ตามดูที่มาของโน้ต | 2 ชม. |
-| B · 5–8 | สร้างที่เก็บนัดและคำสั่งจัดการนัด | 7 ชม. |
-| C · 9–12 | ทำรายการนัดและฟอร์ม | 8 ชม. |
-| D · 13–14 | เชื่อมการเข้าสู่ระบบและตรวจสิทธิ์ | 5 ชม. |
-| E · 15–16 | ทดสอบและสาธิต | 4 ชม. |
+[Edit the Mermaid source](docs/architecture.mmd)
 
-ทำงาน 26 ชม. เผื่อแก้ปัญหา 4 ชม. **หยุดที่ 30 ชม.** รวมติดตั้ง อ่านคู่มือ ส่งงาน และแก้ตามคำแนะนำ
-ถ้าเริ่มเขียนโปรแกรมครั้งแรก ให้พี่เปิด [แบบฝึกมีตัวช่วย](docs/guided.md) ด้วยกัน
+## What you will build
 
-## เมื่อทำเสร็จ
+The starter includes sample notes, sign-in services, two practice accounts, reusable form controls and automated checks. You will build the event table, four API operations, agenda and session handling, then test ownership.
 
-ตัวอย่างจากงานที่ทำครบแล้ว เลือกหน้าตาเองได้ หน้า `/agenda` เป็นงานที่จะสร้างในขั้น 9
+![Finished agenda with appointments grouped by day and controls to add, edit and delete](docs/images/agenda.png)
 
-![ตัวอย่างรายการนัดที่บันทึกแล้ว แยกตามวัน มีปุ่มเพิ่ม แก้ไข และลบ](docs/images/agenda.png)
+[Mobile example](docs/images/agenda-mobile.png)
 
-[ดูหน้าจอมือถือกว้าง 375px](docs/images/agenda-mobile.png)
+## Look up as needed
 
-[คู่มือ 16 ขั้น](docs/mini.md) · [10 คำแรก](GLOSSARY.md) · [ส่งงาน](docs/git-workflow.md) · [สำหรับพี่](docs/mini-staff.md)
+[Glossary](GLOSSARY.md) · [Troubleshooting](docs/troubleshooting.md) · [Coding rules](GUIDELINE.md) · [Instructor guide](docs/mini-staff.md)

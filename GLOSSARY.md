@@ -1,194 +1,29 @@
-# Glossary: คำที่ต้องรู้
+# Mini glossary
 
-## 10 คำแรกสำหรับ Mini
+Follow one click on **Save** through the [diagram](README.md#what-happens-when-you-save).
 
-| คำ | ความหมาย |
-|---|---|
-| Repo | โฟลเดอร์โปรเจกต์ที่เก็บโค้ด คู่มือ และประวัติการเปลี่ยนแปลง |
-| Terminal / Git Bash | หน้าต่างที่เราพิมพ์คำสั่งให้เครื่องทำงาน |
-| Node.js / npm | Node รันโปรแกรม JavaScript ส่วน npm ดาวน์โหลดเครื่องมือและเรียกคำสั่งของโปรเจกต์ |
-| Frontend | ส่วนที่ผู้ใช้มองเห็นและกดได้ อยู่ใน `apps/ui` |
-| Backend | โปรแกรมใน `apps/api` ที่รับคำขอ ตรวจเงื่อนไข และจัดการข้อมูล |
-| API | ข้อตกลงว่าหน้าเว็บต้องขออะไรแบบไหนและจะได้อะไรกลับมา |
-| Database / PostgreSQL | ที่เก็บนัดซึ่งยังจำข้อมูลได้แม้เราจะปิดเว็บ |
-| Prisma / Migration | Prisma ช่วยคุยกับฐานข้อมูล ส่วน migration คือไฟล์บอกวิธีเปลี่ยนโครงสร้างตาราง |
-| Docker | เครื่องมือที่เปิดฐานข้อมูลตามที่พี่เตรียมไว้ในเครื่องของเรา |
-| Git / Pull Request (PR) | Git บันทึกการแก้ไข ส่วน PR คือคำขอให้พี่ตรวจงานก่อนรวมเข้ากับงานหลัก |
+| Term | What it means in this project |
+| --- | --- |
+| Frontend or UI | The website where you enter an appointment. |
+| Client Component | A part of the website that can react to typing and clicks in your browser. |
+| Server Component | A part of the website that runs on the server, like the Notes page that fetches data before sending you the result. |
+| Backend or API | The program that accepts requests and decides what can be saved. |
+| Route | A method and address such as `POST /events` that tell the API what you want to do. |
+| Session | The way the app remembers who signed in between requests. |
+| Cookie | A small value the browser stores and sends back with requests. |
+| JWT | A signed token the API checks to identify the account. |
+| Guard | The identity check before a protected request reaches the controller. |
+| DTO | A description of which fields the request accepts and what values they can contain. |
+| Controller | The code that receives a request and passes it to a service. |
+| Service | The code that checks the rules, including who owns the event. |
+| Prisma | The library the service uses to read and write database rows. |
+| PostgreSQL | The database that keeps your events after you refresh. |
+| Docker Compose | The tool that starts the local database with the supplied settings. |
+| Migration | A recorded change to the database structure, like adding the Event table. |
+| CRUD | Create, read, update and delete, the four actions you can take on events. |
+| State | Information the page remembers, such as an unsaved room number. |
+| UTC | The common time standard used to store dates before displaying them in Bangkok time. |
+| PR | A pull request lets a mentor review changes on your branch before you merge them. |
+| CI | Automated checks that run on GitHub when you submit code. |
 
-[กลับไปทำทีละขั้น](docs/mini.md) · คำอื่นด้านล่างเปิดค้นเมื่อต้องใช้เท่านั้น
-
-## Mini · ตามคำขอหนึ่งครั้ง
-
-1. **Client Component** รับข้อมูลในฟอร์มและเรียก `/backend/events` ผ่าน rewrite ดู [LoginForm](apps/ui/src/components/LoginForm.tsx) เป็นตัวอย่างการส่งค่ากลับไป parent
-2. **Authentication** ระบุตัวผู้ใช้จาก JWT ใน cookie ผ่าน [Guard](apps/api/src/auth/auth.guard.ts) แล้ว `@CurrentUser()` ส่งผู้ใช้ที่ตรวจแล้วให้ controller
-3. **DTO** กำหนดรูปแบบข้อมูลเข้า เช่น [CredentialsDto](apps/api/src/auth/credentials.dto.ts) และ ValidationPipe ปฏิเสธ field นอกเหนือจากที่กำหนด
-4. **Authorization** ตรวจใน service ว่าผู้ใช้นั้นมีสิทธิ์ทำรายการนี้หรือไม่ เปรียบเทียบ user.id กับเจ้าของใน DB
-5. **Migration** คือชุดคำสั่งเปลี่ยน schema ที่ commit ร่วมกับโค้ด ดู [ตาราง User](apps/api/prisma/migrations/20261226000100_mini_users/migration.sql)
-6. **Fixture** เตรียมสถานะเริ่มต้นของ test เช่น [loginAs](apps/ui/e2e/auth.ts) ใช้สร้าง session แยกสำหรับ A และ B
-
-
-คำที่มี 📁 คือมีตัวอย่างอยู่ใน repo นี้
-
-## UI (สิ่งที่เห็นบนจอ)
-
-| คำ | ความหมาย |
-|---|---|
-| **Navbar** 📁 | แถบเมนูด้านบน (`apps/ui/src/components/Navbar.tsx`) |
-| **Hamburger menu** 📁 | ปุ่ม ☰ บนมือถือ กดแล้วเมนูโผล่ |
-| **Sidebar** | แถบเมนูด้านข้าง มักอยู่บน desktop |
-| **Modal / Dialog** | กล่องที่ลอยกลางจอ บังเนื้อหาข้างหลัง ต้องปิดก่อนทำอย่างอื่น |
-| **Bottom sheet** | แผ่นที่เลื่อนขึ้นจากขอบล่าง ใช้แทน modal บนมือถือ |
-| **Toast** | ข้อความเล็ก ๆ เด้งขึ้นมาแล้วหายเอง เช่น "บันทึกแล้ว" |
-| **Dropdown** | กดแล้วมีรายการให้เลือกลงมา |
-| **Tabs** | แถบสลับมุมมอง เช่น เดือน / รายการ |
-| **Card** 📁 | กล่องสี่เหลี่ยมที่รวมข้อมูล 1 ชิ้น (โน้ตแต่ละอันในหน้า Notes) |
-| **Badge / Chip** | ป้ายเล็ก ๆ เช่น ชื่อ event ในช่องวันที่ |
-| **Empty state** 📁 | หน้าตาตอนไม่มีข้อมูล ("ยังไม่มีโน้ต") |
-| **Skeleton** 📁 | กล่องเทากะพริบระหว่างโหลด (`notes/loading.tsx`) |
-| **Spinner** | วงกลมหมุนระหว่างรอ |
-| **Form / Input / Label** | ฟอร์ม, ช่องกรอก, ข้อความกำกับช่อง |
-
-## Layout
-
-| คำ | ความหมาย |
-|---|---|
-| **Responsive** 📁 | หน้าเปลี่ยนตามขนาดจอ |
-| **Breakpoint** 📁 | ความกว้างที่ layout เปลี่ยน เช่น `md:` ของ Tailwind = 768px |
-| **Mobile-first** | เขียนสำหรับจอเล็กก่อน แล้วค่อยเพิ่มสำหรับจอใหญ่ (แบบที่ Tailwind ทำ) |
-| **Viewport** | พื้นที่ที่มองเห็นใน browser |
-| **Flexbox** 📁 | จัดของเรียงแถวเดียว (แนวนอนหรือตั้ง) |
-| **Grid** 📁 | จัดของเป็นตาราง เหมาะกับปฏิทิน 7 คอลัมน์ |
-
-## Frontend
-
-| คำ | ความหมาย |
-|---|---|
-| **Component** 📁 | ชิ้นส่วน UI ที่ใช้ซ้ำได้ |
-| **Props** | ค่าที่ส่งเข้า component |
-| **Children** 📁 | เนื้อหาที่ซ้อนอยู่ใน component (`layout.tsx` รับ `children`) |
-| **State** 📁 | ค่าที่เปลี่ยนได้และทำให้หน้าวาดใหม่ (`open` ใน Navbar) |
-| **Hook** 📁 | ฟังก์ชัน `use...` ของ React เช่น `useState`, `useEffect` |
-| **Route** | URL แต่ละหน้า (`/notes`) |
-| **Layout** 📁 | โครงที่หลายหน้าใช้ร่วมกัน (`app/layout.tsx`) |
-| **Server Component** 📁 | component ที่รันบน server ของ Next ดึงข้อมูลได้ตรง (`notes/page.tsx`) |
-| **Client Component** 📁 | component ที่รันใน browser มี `'use client'` บนสุด ใช้ state/คลิกได้ |
-| **Hydration** | ตอนที่ React ใน browser "ปลุก" HTML จาก server ให้กดได้ |
-| **Lazy load** | โหลดของเมื่อจำเป็น เช่น รูปที่ยังไม่เลื่อนถึง |
-| **i18n** 📁 | ทำให้เว็บรองรับหลายภาษา (`messages/*.json`) |
-| **Proxy / Rewrite** 📁 | Next ส่งต่อ `/backend/...` ไปที่ API (`next.config.ts`) |
-
-## Backend
-
-| คำ | ความหมาย |
-|---|---|
-| **API / Endpoint** 📁 | ที่อยู่ให้โปรแกรมอื่นเรียก เช่น `GET /notes` |
-| **Controller** 📁 | รับ request ส่งต่อ service |
-| **Service** 📁 | business logic และคุยกับ DB |
-| **Module** 📁 | กลุ่ม controller + service ของเรื่องเดียวกันใน Nest |
-| **DTO** 📁 | รูปร่างข้อมูลที่ยอมรับ พร้อมกฎตรวจ (`dto/create-note.dto.ts`) |
-| **Validation** 📁 | ตรวจว่าข้อมูลถูกต้องก่อนใช้ |
-| **Dependency Injection** 📁 | Nest สร้าง service แล้วส่งให้ตาม constructor |
-| **Middleware** | โค้ดที่รันก่อนถึง controller ทุก request |
-| **Guard** | ตัวตัดสินว่า request นี้ผ่านได้ไหม (ใช้ทำ auth) |
-
-## HTTP
-
-| คำ | ความหมาย |
-|---|---|
-| **Method** | `GET` อ่าน / `POST` สร้าง / `PATCH` แก้บางส่วน / `PUT` แทนทั้งก้อน / `DELETE` ลบ |
-| **Status code** | 200 ok, 201 สร้างแล้ว, 204 ไม่มีเนื้อหา, 400 ข้อมูลผิด, 401 ยังไม่ login, 403 ไม่มีสิทธิ์, 404 ไม่เจอ, 409 ชนกัน, 429 ยิงถี่เกิน, 500 server พัง, 503 ยังไม่พร้อม |
-| **Header** | ข้อมูลกำกับ request/response เช่น `Content-Type`, `Authorization` |
-| **Body** | เนื้อหาของ request/response (มักเป็น JSON) |
-| **Query / Param** | `?from=2026-12-01` / `/events/:id` |
-| **CORS** | กฎของ browser ที่กันเว็บโดเมนหนึ่งเรียก API อีกโดเมน ([docs/cors-and-proxy.md](docs/cors-and-proxy.md)) |
-| **Timeout** | เลิกรอเมื่อเกินเวลาที่กำหนด |
-
-## Auth
-
-| คำ | ความหมาย |
-|---|---|
-| **Authentication** | พิสูจน์ว่า **เป็นใคร** (login) → พังได้ 401 |
-| **Authorization** | ตัดสินว่า **ทำอะไรได้** (แก้ของคนอื่นได้ไหม) → พังได้ 403 |
-| **Hash** | แปลงรหัสผ่านทางเดียว ย้อนกลับไม่ได้ (`bcryptjs`) |
-| **Salt** | ค่าสุ่มที่ผสมก่อน hash ให้รหัสเดียวกันได้ hash ไม่เหมือนกัน |
-| **Session / Token / JWT** | วิธีจำว่าใคร login อยู่ ดู [docs/session-token-jwt.md](docs/session-token-jwt.md) |
-| **Cookie / httpOnly** | ข้อมูลที่ browser ส่งไปกับทุก request / แบบที่ JavaScript อ่านไม่ได้ |
-| **OAuth** | login ผ่านเจ้าอื่น เช่น "เข้าด้วย Google" |
-
-## Database
-
-| คำ | ความหมาย |
-|---|---|
-| **Schema** 📁 | โครงสร้างตาราง (`prisma/schema.prisma`) |
-| **Model / Table / Row / Column** | ตาราง / แถว / คอลัมน์ |
-| **Primary key** 📁 | คอลัมน์ที่ระบุแถวไม่ซ้ำ (`id`) |
-| **Foreign key / Relation** | คอลัมน์ที่ชี้ไปอีกตาราง เช่น `event.userId` |
-| **Unique constraint** | DB ห้ามค่าซ้ำ เช่น email |
-| **Migration** 📁 | ไฟล์ที่เปลี่ยนโครงสร้าง DB ทีละขั้น (`prisma/migrations`) |
-| **Seed** 📁 | ข้อมูลตั้งต้นสำหรับพัฒนา (`prisma/seed.ts`) |
-| **ORM** 📁 | ตัวช่วยเขียน query ด้วยโค้ดแทน SQL (Prisma) |
-| **Transaction** | หลายคำสั่งที่ต้องสำเร็จพร้อมกันหรือไม่สำเร็จเลย |
-| **Index** | ตัวช่วยค้นหาเร็ว |
-| **N+1** | query 1 ครั้งได้รายการ แล้ว query อีกครั้งต่อทุกแถว: ช้ามาก |
-
-> **Migration กับ Seed ต่างกัน:** migration เปลี่ยน **โครงสร้าง** (เพิ่มตาราง/คอลัมน์) ส่วน seed ใส่ **ข้อมูล**
-
-## เครื่องมือและการเปิดระบบ
-
-| คำ | ความหมาย |
-|---|---|
-| **Environment variable (env)** 📁 | ค่าตั้งที่ต่างกันแต่ละที่ เช่น ที่อยู่ DB (`.env.example`) |
-| **Build** | แปลงโค้ดให้พร้อมรันจริง |
-| **Container / Image** | สภาพแวดล้อมที่ใช้รัน PostgreSQL และแม่แบบที่ใช้สร้างมัน |
-| **Package manager** | npm ติดตั้งเครื่องมือที่ระบุใน package.json |
-| **Lockfile** | package-lock.json ระบุเวอร์ชันที่ npm ci จะติดตั้ง |
-| **Docker Compose** 📁 | เปิด container ตามที่เขียนไว้ในไฟล์ (`docker-compose.yml` ของเรามี Postgres) |
-| **CI** | GitHub Actions ตรวจโค้ด รัน test และ build ใน PR |
-| **Server** | โปรแกรมที่รอรับคำขอ เช่น NestJS ที่พอร์ต 3001 |
-| **Health check** 📁 | endpoint ไว้เช็กว่ายังมีชีวิต (`/health`) |
-| **Staging / Production** | ที่ทดสอบก่อนขึ้นจริง / ของจริงที่ผู้ใช้ใช้ |
-| **Log** | ข้อความที่แอปเขียนไว้ดูย้อนหลังว่าเกิดอะไร |
-
-## Git และการทำงานเป็นทีม
-
-| คำ | ความหมาย |
-|---|---|
-| **Repo / Clone** | ที่เก็บโค้ด / สำเนาลงเครื่อง |
-| **Template / Fork** | สร้าง repo ใหม่จากแม่แบบ (ไม่ผูกกัน) / สำเนาที่ผูกกับ repo ต้นทาง (ใช้ส่ง PR กลับไปโปรเจกต์ open source) |
-| **Branch** | เส้นงานแยกจาก `main` |
-| **Commit** | บันทึกการเปลี่ยนแปลง 1 ครั้ง |
-| **Pull Request (PR)** | ขอรวม branch เข้า `main` พร้อมให้คนรีวิว |
-| **Merge / Squash** | รวม / รวมทุก commit เป็นก้อนเดียว |
-| **Rebase** | ย้าย commit ของเราไปต่อท้าย `main` ล่าสุด |
-| **Merge conflict** | สองฝั่งแก้บรรทัดเดียวกัน git ตัดสินเองไม่ได้ |
-| **Upstream** | repo ต้นทางที่เราดึงของใหม่มา |
-| **Code review** | คนอื่นอ่านโค้ดก่อนรวม |
-| **Ticket / Issue** | งาน 1 ชิ้นที่ต้องทำ |
-| **Sprint / Backlog** | รอบทำงาน 1–2 สัปดาห์ / รายการงานที่ยังไม่ได้ทำ |
-| **Bug / Hotfix** | ข้อผิดพลาด / แก้ด่วนบน production |
-
-## คำที่ได้ยินในทีมบ่อย
-
-| คำ | ความหมาย |
-|---|---|
-| **Deploy / Ship** | เอาขึ้นของจริง |
-| **Revert** | ย้อน commit ที่ทำพัง |
-| **Refactor** | ปรับโค้ดให้ดีขึ้นโดยพฤติกรรมไม่เปลี่ยน |
-| **Tech debt** | โค้ดที่ทำแบบรีบไว้ ต้องกลับมาแก้ทีหลัง |
-| **Edge case** | กรณีขอบ ๆ ที่ไม่ค่อยเกิดแต่ทำพังได้ |
-| **Happy path** | กรณีที่ทุกอย่างเป็นไปตามปกติ |
-| **Reproduce (repro)** | ทำให้บั๊กเกิดซ้ำได้ |
-| **LGTM** | "Looks good to me" รีวิวผ่าน |
-| **WIP** | ยังทำไม่เสร็จ |
-| **Blocker** | ติดอยู่ ไปต่อไม่ได้ |
-| **Nit** | ติเล็ก ๆ ไม่สำคัญมาก |
-
-## คู่ที่คนชอบสับสน
-
-- **Modal vs Bottom sheet:** ลอยกลางจอ vs เลื่อนขึ้นจากล่าง
-- **Hamburger menu vs Sidebar:** ปุ่มเปิดเมนู vs แถบเมนูด้านข้างที่อาจเปิดค้างไว้
-- **Migration vs Seed:** โครงสร้าง vs ข้อมูล
-- **Authentication vs Authorization:** เป็นใคร (401) vs ทำอะไรได้ (403)
-- **Server vs Serverless:** เปิดรอตลอด vs เปิดเมื่อมีคนใช้ (ทั้งคู่มี server จริง แค่ใครดูแล)
-- **Server Component vs Client Component:** รันบน server vs รันใน browser
-- **Unit test vs E2E test:** ทดสอบฟังก์ชันเดียว vs ทดสอบทั้งระบบผ่าน browser
+See the [session guide](docs/session-token-jwt.md) and [browser request guide](docs/cors-and-proxy.md) for examples.

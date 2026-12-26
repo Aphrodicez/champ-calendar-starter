@@ -1,10 +1,11 @@
-## Mini · รอบ A / B / C / D / E
+## Milestone A / B / C / D / E
 
-เลือกหนึ่งรอบ เขียนสิ่งที่ทำ เวลารวมที่ใช้ และตอบคำถามท้ายรอบใน `docs/mini.md`
+Choose one milestone. Describe the change and answer its review question in `docs/mini.md`.
 
-- [ ] ส่งเข้า main ของตัวเองและ rebase ก่อน review
-- [ ] แนบผลทดสอบและตรวจ CI หรือบอกจุดที่ติด
-- [ ] ถ้าแก้หน้าเว็บ แนบภาพ 375px และ 1280px
-- [ ] ตรวจว่าไม่มี .env คีย์ หรือข้อมูลส่วนตัว อธิบายโค้ดและระบุส่วนที่พี่ช่วยได้
+- [ ] I rebased on my own main branch and checked the PR target.
+- [ ] I included test results and checked CI, or described the failure.
+- [ ] For UI changes, I attached screenshots at 375px and 1280px.
+- [ ] I excluded secrets and personal data.
+- [ ] I can explain the code and have identified any help I received.
 
-ครบ 30 ชม. ส่งงานที่มีได้เลย พร้อมสิ่งที่ยังทำไม่เสร็จ
+List any unfinished work and what you tried.

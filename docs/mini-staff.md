@@ -1,50 +1,51 @@
-# Mini · คู่มือพี่ดูแล workshop
+# Mini instructor guide
 
-[คู่มือนักเรียน](mini.md) · [แบบมีตัวช่วย](guided.md) · [คำศัพท์](../GLOSSARY.md)
+## Before students open the repository
 
-## ก่อนแจก
+Distribute only the mini branch as the default branch of the student template. Keep mini-complete on the instructor machine. Give each copy its own local database. Run one copy of the API and website at a time because the projects share ports. Start with the README and let each student open the homepage before introducing Docker.
 
-1. ใช้ snapshot ของ **mini** เป็น main ของ template สำหรับรุ่นนี้ ตรวจว่าเด็กได้ docs/mini.md ไม่ใช่ template รุ่นเต็ม แจกบน GitHub โดยไม่ส่ง .env หรือฐานข้อมูล
-2. ทำรอบ A จาก clone ใหม่บน Windows และลอง PR หนึ่งครั้ง ตรวจ rules, secrets, Mini CI ตัวตรวจของ staff ยัง lint Python บน GitHub แต่เด็กไม่ต้องลง Python
-3. เตรียมชุดฝึกด้านล่าง เมื่อชนเวลาให้ช่วยเฉพาะจุดที่ติด บันทึกส่วนที่ได้รับความช่วยเหลือ
-4. จับเวลาทดลองกับนักเรียนระดับเป้าหมาย รวมติดตั้งและแก้ตาม review ตั้งเป้าค่ากลาง 22–24 ชม. และ P90 ต่ำกว่า 30 ชม. หากเกินให้เพิ่มตัวอย่างหรือย้ายงานไป starter ก่อนเปิดรุ่นถัดไป ตัวเลขนี้เป็นเป้าหมายที่ต้องทดสอบ
+Use one appointment throughout the lesson. Ask the student to save Math tutoring in room 201, change the room to 302 and refresh. Ask who can see the change. Return to that question when you introduce the second account.
 
-## ตอน review
+## A. Trace a note from the screen to storage
 
-| หัวข้อ | คะแนน | หลักฐาน |
-|---|---:|---|
-| หน้าเว็บและ state | 20 | CRUD ผ่านหน้าเดียว โหลด ว่าง ผิดพลาด สองขนาดจอ |
-| API | 20 | 4 routes แยก controller และ service |
-| DB | 15 | relation, migration และ reload |
-| Auth | 15 | login, logout, me, แยกข้อมูล A/B ใน service |
-| Validation | 10 | DTO, PATCH บาง field, เวลาไทย |
-| Tests | 10 | 5 กรณีใหม่ ทดสอบ 403 ผ่าน request |
-| Deploy | 5 | build, CI, อธิบาย secrets และ migration |
-| ความเข้าใจ | 5 | ตาม request แล้วแก้สดจุดเล็ก ๆ ได้ |
-| รวม | 100 | ไม่ต้องใช้ AI หรือ deploy ขึ้น internet |
+Show the language switcher. Ask the student to find Workshop.title in both message files and predict what a refresh will keep. Once the API and database run, compare the notes page with the JSON from GET /notes.
 
-นัดคุย 5–10 นาทีในเวลาขั้น 16 ให้เปิดงานในเครื่อง ถามว่าใครกำหนด userId ลองแก้ validation แล้วรัน test ห้ามชดเชยเกิน 30 ชม. ประเมินจากงานที่ส่งและสิ่งที่อธิบายได้
+Ask why a green health check can coexist with a broken notes page. The health route only checks the API process. Notes also need PostgreSQL. Have the student point to the Next.js server request, the NestJS controller and the Prisma query.
 
-## ทางเลือกสำหรับคนเริ่มเขียนโปรแกรม
+## B. Decide who owns an appointment
 
-จัดกลุ่มก่อนเริ่ม ใช้เวลาเท่าเดิม ประเมินสิ่งที่ทำเองและอธิบายได้ตาม [แบบฝึก](guided.md) นักเรียนเติมการเชื่อมข้อมูลและเขียน test อย่างละหนึ่ง พี่สาธิต build
+Draw two users and one event. Ask the student to connect Event.userId to User.id. In development, open /practice. Check the current user before and after login. Show how the Guard gives the controller an identity, then follow it into the service.
 
-### เตรียมไฟล์เฉพาะรอบ
+Create the appointment and ask the student to move its start past its existing end. The service must combine the proposed start with the stored end and reject the invalid range. Check that the original row stays intact.
 
-ใน repo ของพี่ที่มีสาขา local `mini-instructor` ใช้ Git Bash จากรากสาขา mini รัน `node scripts/mini-guided.mjs` เพื่อสร้างชุดฝึกใน `.mini-guided/` ที่ Git ละเว้น สคริปต์อ่านตัวอย่างจาก Git จึงไม่ต้องสลับสาขา ไม่เขียนทับชุดเดิม หากต้องสร้างซ้ำให้ใช้ชื่อใหม่ เช่น `node scripts/mini-guided.mjs round2`
+## C. Separate an unsaved draft from a saved event
 
-แจกทีละโฟลเดอร์ เริ่มจาก README ของรอบนั้น ใช้เป็นไฟล์เทียบกับงานเดิมก่อนรวมเฉพาะส่วนที่ขาด อย่าทับงานหรือใช้ migration ซ้ำ อย่าแจก branch เฉลยหรือรวมเข้า starter ถ้าเครื่องผู้สอนไม่มีสาขานี้ ให้ใช้ชุดที่เตรียมจากเครื่องต้นฉบับ
+Type a new room and reload before saving. Repeat after saving. Ask the student to explain the different outcomes using form state and PostgreSQL. Show that 02:00 UTC appears as 09:00 in Bangkok.
 
-| รอบ | ให้พี่สาธิต | จุดตรวจเมื่อเด็กเติม TODO |
-|---|---|---|
-| A | เปิดเว็บก่อน Docker แล้วเทียบหน้าโน้ตกับข้อมูลดิบ | หัวข้อเปลี่ยนสองภาษาและ login ที่ /practice ได้ |
-| B | แสดง Controller → Service และอ่านไฟล์ migration | A บันทึกได้ B ได้รายการว่าง |
-| C | เปิด /practice ก่อน /agenda ชี้ช่องชื่อในฟอร์ม | สร้าง แก้ ลบและ reload ได้ |
-| D | เปิดสอง session ให้ดูและชี้จุดที่อ่าน me | เจ้าของแก้ได้ คนอื่นได้ 403 |
-| E | รัน CI ในเครื่องตามขั้น 15–16 | นักเรียนอธิบายผลล้มเหลวก่อนเติมและผลผ่านหลังเติมได้ |
+Inspect the agenda at 375px and 1280px. Switch languages, use an empty account and try a rejected edit. The student should preserve the draft after a failed request and explain the message.
 
-พี่ตรวจไฟล์สำเร็จได้ด้วย `git show mini-instructor:apps/api/src/events/events.service.ts` และดูประวัติรายรอบด้วย `git log --oneline mini-instructor -- apps` ใช้ DB ฝึกแยกจากของเด็กเสมอ
+## D. Prove that two users have different permissions
 
-## ส่วนต่อยอดหลังจบ
+Use a normal browser window for A and a private window for B. Let A create an event. Ask B to list events, then attempt to edit and delete that specific ID through the API. B must see neither the event nor a successful change.
 
-ใช้ JSON ตัวอย่างในขั้น 6 ให้ผู้ใช้ตรวจร่างก่อนบันทึก โดยไม่ส่งข้อมูลออกนอกเครื่อง บัญชี demo และ Notes สาธารณะมีไว้ใช้ในเครื่องเท่านั้น
+Expect 401 without a session and 403 when B tries to change A’s event. Verify the original row as A. Ask why hiding an Edit button cannot enforce ownership. The service must check the owner for every change.
+
+## E. Review the evidence
+
+Ask the student to run the tests and predict which would fail if the ownership check disappeared. Look for two service tests, one UI test and two browser flows. Verify that the two accounts use separate sessions.
+
+Stop development servers before building. Ask the student to sign in and save an event in production mode, explain why migrations matter and trace one request from Save to the database. Ask for one small live edit, such as changing the title validation rule.
+
+## Guided checkpoints
+
+When a learner gets stuck, ask for a prediction and the first observable difference. Offer the matching exercise folder and record which parts the learner completed. For the guided track, assess the relation, list and create operations, form wiring, ownership decision and two test assertions. Demonstrate the other operations together.
+
+## Review rubric
+
+Award 20 points for the agenda and form, 20 for the four API operations and 15 for the database relationship and migration. Award 15 for sessions and ownership, 10 for validation, 10 for tests, 5 for the production build and CI, and 5 for explaining the code. Record any cross-account access failure explicitly and revisit it with the student.
+
+## Instructor files
+
+Read the [student path](mini.md) and [guided tasks](guided.md). From the repository root on the instructor machine, run `node scripts/mini-guided.mjs cohort1`. The script reads the local mini-complete branch and writes five exercise folders under `.mini-guided/cohort1`. Use a fresh name for another group. Give students only the current folder and compare files before making changes. Never replace a student's database or apply duplicate migrations.
+
+For an independent copy of the solution, follow its README and use a separate local training database. Keep the complete branch and instructor files private.

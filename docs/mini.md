@@ -1,53 +1,42 @@
-# Calendar Mini · ทำทีละขั้น
+# Build your personal calendar
 
-เปิดเฉพาะรอบที่กำลังทำ กดพับในตัวแก้ไขได้ คิดเวลาอ่าน ติดตั้ง ทำงาน ส่ง PR และแก้ตาม review รวมกัน
-ทำ 26 ชม. สำรอง 4 ชม. ถ้าติดเกินงบรอบให้ขอ [ตัวช่วย](guided.md) **ครบ 30 ชม. ให้หยุดทำและส่งเท่าที่มี** บอกสิ่งที่เหลือ ไม่ต้องทำชดเชย
+Start with [the README](../README.md). Work through A to E in order. Each milestone ends with one pull request (PR). If your mentor supplied exercise files, keep [the guided checkpoints](guided.md) open beside this page.
 
-[รอบ A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [แก้ปัญหา](troubleshooting.md) · [ศัพท์](../GLOSSARY.md)
-
-**เตรียมตัว** ถ้าเคยใช้ตัวแปร ฟังก์ชัน ฟอร์ม และ React เบื้องต้น ลองทำเองตามคู่มือนี้ ถ้ายังไม่เคยเขียนโปรแกรม ให้พี่เปิด [แบบฝึกมีตัวช่วย](guided.md) ไปพร้อมกัน
-ตัวอย่างทั้งเล่มใช้ “ติวคณิต” 21 ธ.ค. 2026 เวลาไทย 09:00–10:00 ห้อง 201
+[A. Setup](#a) / [B. Database and API](#b) / [C. Agenda](#c) / [D. Accounts](#d) / [E. Tests and demo](#e)
 
 <a id="a"></a>
-## A · เปิดระบบและตามดูข้อมูล · 2 ชม.
+## A. See how the starter works
 
-### ขั้น 1 เปิดหน้าแรก · 30 นาที
+### Step 1. Open the homepage
 
-**เป้าหมาย** เห็นหน้าเว็บบนเครื่องตัวเอง<br>
-**เปิดดู** [README พร้อมคำสั่งและภาพ](../README.md) และ [หน้าหลัก](../apps/ui/src/app/page.tsx)<br>
-**ทำ** รันสามคำสั่งใน README เพียงครั้งเดียว เปิด Terminal A ทิ้งไว้<br>
-**ข้ามก่อน** Docker, API, หน้าโน้ต และการทดสอบ<br>
-**ผ่านเมื่อ** เปิด [localhost:3000](http://localhost:3000) เห็น “สร้างปฏิทินส่วนตัว” กด English แล้วเห็น “Build a personal calendar”
+Follow the [startup commands](../README.md) once. Leave Terminal A running in apps/ui. Open [the website](http://localhost:3000) and switch to English. You should see **Build a personal calendar**. Leave Notes and Docker for step 3.
 
 <a id="step-2"></a>
-### ขั้น 2 เปลี่ยนคำบนจอ · 15 นาที
+### Step 2. Change one heading
 
-**เป้าหมาย** หาที่มาของข้อความบนหน้าเว็บ<br>
-**เปิดดู** [ข้อความไทย](../apps/ui/messages/th.json) และ [อังกฤษ](../apps/ui/messages/en.json)<br>
-**ทำ** เปิด Git Bash อีกหน้าต่างที่รากเรียกว่า C ใช้ [วิธีเริ่มสาขา mini-a](git-workflow.md#first-pr) ก่อนแก้ เปลี่ยนค่า `Workshop.title` ทั้งสองภาษา เก็บชื่อคีย์และเครื่องหมายคำพูดไว้<br>
-**ข้ามก่อน** วิธีทำงานภายในของตัวสลับภาษา<br>
-**ผ่านเมื่อ** เห็นหัวข้อใหม่ทั้งสองภาษาและรีเฟรชแล้วยังเปลี่ยนตามภาษาที่เลือก
+Open another Git Bash window at the project root for commands and Git. Call it Terminal C. [Start branch mini-a](git-workflow.md#start-a-milestone) before editing.
 
-### ขั้น 3 เปิดที่เก็บข้อมูลและเซิร์ฟเวอร์ · 45 นาที
+Find Workshop.title in [English](../apps/ui/messages/en.json) and [Thai](../apps/ui/messages/th.json). Change the values, keeping the keys, quotes and commas. Save, switch languages and refresh. Both new headings should appear in their respective languages. Skip the translation library internals.
 
-**เป้าหมาย** เปิดหน้าโน้ตแล้วเห็นข้อมูลจริง<br>
-**เปิดดู** [ค่าตัวอย่าง](../.env.example) และ [ข้อมูลฝึก](../apps/api/prisma/seed.ts)<br>
-**ทำ** ติดตั้งและเปิด Docker Desktop ตอนนี้ ใช้ Git Bash ซึ่งมี OpenSSL รันใน C จากรากทีละบรรทัด
+### Step 3. Start the database and API
+
+Install and open Docker Desktop. In C, run the checks and copy the settings only if the file is missing.
 
 ```bash
 bash scripts/mini-check.sh
 test -f .env || cp .env.example .env
 ```
 
-ตรวจว่าเห็น Ready for Mini และ DATABASE_URL ใน .env ชี้ไปที่ฐานฝึก localhost พอร์ตเดียวกับ DB_PORT (ปกติ 5433) ถ้าไม่แน่ใจให้พี่ดูก่อน อย่าส่ง .env ให้คนอื่น
+Expect Ready for Mini. Verify DATABASE_URL points to your local training database and uses the same port as DB_PORT, normally 5433. Keep .env private. Stop if you are unsure which database you are using.
 
 ```bash
 docker compose up -d --wait
 (cd apps/api && npm ci && npm run db:deploy && npm run db:seed)
 ```
 
-คำสั่งแรกเปิด PostgreSQL คำสั่งถัดไปติดตั้งเครื่องมือ สร้างตารางจากไฟล์ที่ให้ไว้ และใส่โน้ตกับบัญชีฝึกสองบัญชี
-เปิด Git Bash ใหม่ที่รากเรียกว่า B แล้วปล่อยให้ API ทำงาน
+Docker runs only PostgreSQL. The second command installs the API packages, applies existing migrations and adds [practice data](../apps/api/prisma/seed.ts).
+
+Open Terminal B at the root. Run these commands and leave it open.
 
 ```bash
 cd apps/api
@@ -55,15 +44,15 @@ export JWT_SECRET="$(openssl rand -hex 32)"
 npm run start:dev
 ```
 
-เก็บคีย์ไว้เฉพาะใน B เปิด B ใหม่ให้สุ่มใหม่และ login ใหม่ อย่าเปิด server ซ้ำ เมื่อลง package หรือแก้ .env ให้หยุด process ที่เกี่ยวข้องด้วย Ctrl+C แล้วเปิดใหม่<br>
-**ข้ามก่อน** การเขียน SQL, การตั้งค่า AI และบริการออนไลน์<br>
-**ผ่านเมื่อ** [health](http://localhost:3001/health) ตอบ `{"status":"ok"}` และ [หน้าโน้ต](http://localhost:3000/notes) แสดง “อ่าน README ให้จบ” ต้องตรวจทั้งสองอย่างเพราะ health ไม่อ่าน DB
+Generate a fresh key when opening a new B shell and sign in again. Restart the affected process after changing packages or settings. Never start duplicate servers.
 
-### ขั้น 4 ตามโน้ตจากจอถึงฐานข้อมูล · 30 นาที
+Check [health](http://localhost:3001/health) for `{"status":"ok"}` and [Notes](http://localhost:3000/notes) for three seeded notes. Health checks only the API. Notes also checks the database. Skip cloud setup.
 
-**เป้าหมาย** อธิบายได้ว่าโน้ตหนึ่งรายการมาจากไหน<br>
-**เปิดดู** [หน้าจอ](../apps/ui/src/app/notes/page.tsx) → [getNotes](../apps/ui/src/lib/api.ts) → [Controller](../apps/api/src/notes/notes.controller.ts) → [Service](../apps/api/src/notes/notes.service.ts) → [Note](../apps/api/prisma/schema.prisma)<br>
-**ทำ** เทียบ [ข้อมูลดิบ](http://localhost:3001/notes) กับหน้าโน้ต Next ขอข้อมูลแทนเราในฝั่ง server รันคำสั่งทดสอบตั้งต้นใน C จากราก
+### Step 4. Follow one note
+
+Compare [the raw response](http://localhost:3001/notes) with the website. Trace a single title through the [page](../apps/ui/src/app/notes/page.tsx), [request helper](../apps/ui/src/lib/api.ts), [controller](../apps/api/src/notes/notes.controller.ts), [service](../apps/api/src/notes/notes.service.ts) and [Note model](../apps/api/prisma/schema.prisma). Follow the names first. Leave writing tests for E.
+
+In C, run the supplied checks.
 
 ```bash
 (cd apps/api && npm test)
@@ -71,167 +60,114 @@ npm run start:dev
 (cd apps/ui && npm test && npx playwright test)
 ```
 
-**ข้ามก่อน** รายละเอียดทุกบรรทัดของโค้ดและการเขียน test เอง<br>
-**ผ่านเมื่อ** พบชื่อโน้ตเดียวกันทั้งสองหน้าและชุดทดสอบผ่าน
-
-**[ส่ง PR A](git-workflow.md)** แนบผลและเล่าว่าใครส่ง GET /notes และใครอ่าน DB หลัง merge สร้างสาขารอบ B ทำแบบนี้ทุกรอบ รวม 5 PR
+**[Submit A](git-workflow.md#submit-a-milestone)** with passing results. Which program sends GET /notes and which file queries the database? After each merge, [start the next branch](git-workflow.md#continue).
 
 <a id="b"></a>
-## B · ทำให้เซิร์ฟเวอร์จัดการนัดได้ · 7 ชม.
+## B. Store and manage appointments
 
-### ขั้น 5 วาดตารางแล้วสร้าง Event · 2 ชม.
+### Step 5. Give each event an owner
 
-**เป้าหมาย** ให้นัดหนึ่งรายการมีเจ้าของหนึ่งคน และหนึ่งคนมีหลายนัดได้<br>
-**เปิดดู** [schema.prisma](../apps/api/prisma/schema.prisma) และ [migrations](../apps/api/prisma/migrations)<br>
-**ทำ** วาดตัวอย่างก่อน เพิ่ม Event มี id Int อัตโนมัติ, title String, startAt และ endAt DateTime, location String? และ userId Int เชื่อม User ด้วย relation เพิ่มฝั่งย้อนกลับใน User แล้วรันใน C จากราก
+Open [schema.prisma](../apps/api/prisma/schema.prisma). Leave User and Note in place. Add Event with an automatically generated integer id, title (String), startAt and endAt (DateTime), optional location (String?) and userId (Int). Link userId to User.id and add the reverse list of events to User. One user can own many events.
+
+In C, generate your migration.
 
 ```bash
 (cd apps/api && npm run db:migrate -- --name add_events)
 ```
 
-**ข้ามก่อน** การสร้าง User ใหม่ ตารางอื่น และการปรับความเร็ว ห้าม reset ฐานถ้าเจอคำเตือน ให้ถามพี่ก่อน<br>
-**ผ่านเมื่อ** มีไฟล์ migration ใหม่ที่สร้าง Event และเชื่อม userId กับ User.id เก็บไฟล์นี้ใน PR ด้วย
+Check the new [migration](../apps/api/prisma/migrations) for the table and foreign key. Include it in the PR. If asked to reset, stop and consult your mentor.
 
-### ขั้น 6 บันทึกนัดแรก · 2 ชม.
+### Step 6. Save an appointment
 
-**เป้าหมาย** ส่งข้อมูลจากบัญชีฝึกแล้วได้เลขนัดกลับมา<br>
-**เปิดดู** [หน้าทดลอง](../apps/ui/src/app/practice/Practice.tsx), [ตัวอย่าง me](../apps/api/src/auth/auth.controller.ts), [ตัวอย่าง Notes](../apps/api/src/notes), [EventsModule](../apps/api/src/events/events.module.ts) และ [AppModule](../apps/api/src/app.module.ts)<br>
-**ทำ** เริ่มจากทดลอง login ก่อนเขียน API ดูกล่องด้านล่าง จากนั้นสร้าง controller, service และ DTO ใน `apps/api/src/events` ลงทะเบียนใน EventsModule แล้ว import ใน AppModule ให้ controller รับคำขอและเรียก service ให้ service ติดต่อ Prisma
+First try [practice](http://localhost:3000/practice) in development. Switch to English, log out if needed and click **Who am I?** Expect 401. Sign in with `a@example.com` and the word `demo` repeated three times without spaces. Use the same practice password for `b@example.com`. Refresh and check again. You should see A with status 200. See the [working example](../apps/ui/e2e/practice.spec.ts).
 
-#### ทดลองใช้บัญชีจริงในเครื่องโดยไม่ต้องสร้างหน้า login เอง
+Follow [Notes](../apps/api/src/notes). Create the controller, service and input classes (DTOs) in [events](../apps/api/src/events). Register the controller and service in EventsModule, then import it in [AppModule](../apps/api/src/app.module.ts). Follow [the me endpoint](../apps/api/src/auth/auth.controller.ts) for AuthGuard and CurrentUser. Pass the verified user ID to the service. Reject userId in the request body.
 
-1. เปิด [หน้าทดลอง /practice](http://localhost:3000/practice) ในโหมด dev ถ้าเคย login ให้กดออกก่อน กด **ฉันคือใคร** จะได้ 401
-2. กรอก `a@example.com` รหัสคือคำว่า `demo` พิมพ์ติดกัน 3 ครั้ง บัญชีที่สองคือ `b@example.com` รหัสเดียวกัน ใช้เฉพาะในเครื่อง
-3. กดเข้าสู่ระบบ ได้ 200 ลองรีเฟรชแล้วกดฉันคือใครอีกครั้ง ต้องเห็นอีเมล A เบราว์เซอร์แนบ cookie ให้เอง ดู [ตัวอย่างทดสอบ](../apps/ui/e2e/practice.spec.ts)
-4. ใช้ `@UseGuards(AuthGuard)` กับ EventsController รับ `@CurrentUser() user: PublicUser` แล้วส่ง user.id ให้ service ห้ามรับ userId จาก body
-5. สร้าง POST /events ให้ DTO ตรวจข้อมูลด้วย class-validator แล้วให้ service บันทึก เปิดส่วนทดลองนัด กด POST ครั้งเดียวเมื่อเขียน route แล้ว ปุ่มนี้จะบันทึกตัวอย่างจริง ถ้ายังไม่ได้สร้าง route จะเห็น 404
+Implement POST /events. Open the event controls in practice and send this example when the route is ready.
 
 ```json
-{"title":"ติวคณิต","startAt":"2026-12-21T02:00:00.000Z","endAt":"2026-12-21T03:00:00.000Z","location":"201"}
+{"title":"Math tutoring","startAt":"2026-12-21T02:00:00.000Z","endAt":"2026-12-21T03:00:00.000Z","location":"201"}
 ```
 
-ชื่อต้องไม่ว่างหลังตัดช่องว่าง เวลา ISO UTC ลงท้าย Z ใช้ [sameBangkokDay](../apps/api/src/events/bangkok.ts) ตรวจวันไทยและให้เวลาจบหลังเริ่ม ข้อมูลผิดตอบ 400 INVALID_INPUT ช่วงผิดตอบ 400 พร้อม `{"code":"INVALID_RANGE"}`<br>
-**ข้ามก่อน** การสร้างระบบยืนยันตัวตน การทำหน้าฟอร์ม และการแก้ไขนัด<br>
-**ผ่านเมื่อ** POST ตอบ 201 พร้อม id และเจ้าของมาจากบัญชีที่เข้าระบบ
+Validate a nonblank trimmed title and ISO UTC timestamps ending in Z with class-validator. The service must check that the end follows the start on the [same Bangkok day](../apps/api/src/events/bangkok.ts). Use 400 with INVALID_INPUT or `{"code":"INVALID_RANGE"}` as appropriate. Expect 201 and a new ID for the example. Leave the agenda form for C.
 
-### ขั้น 7 อ่านรายการ · 1 ชม.
+### Step 7. Read your own list
 
-**เป้าหมาย** ขอรายการของคนที่ login เรียงจากเวลาเริ่มน้อยไปมาก<br>
-**เปิดดู** [NotesService](../apps/api/src/notes/notes.service.ts) และ `events.service.ts` ที่เพิ่งสร้าง<br>
-**ทำ** เพิ่ม GET /events ใช้ user.id กรองที่ DB ทดลองด้วยปุ่ม GET ใน /practice<br>
-**ข้ามก่อน** ค้นหา แบ่งหน้า และกรองตามเดือน<br>
-**ผ่านเมื่อ** A เห็นนัดที่สร้างพร้อม 200 และ B ที่ยังไม่มีนัดเห็น `[]` ลอง B ด้วยหน้าต่างส่วนตัวเพื่อให้ cookie แยกกัน
+Add GET /events. Use the verified ID in the Prisma query and sort by startAt ascending. In practice, A should get 200 and see the event. Open B in a private window. A fresh account should see an empty array. Skip search and date filters.
 
-### ขั้น 8 แก้ไขและลบ · 2 ชม.
+### Step 8. Edit and delete
 
-**เป้าหมาย** ให้เจ้าของเปลี่ยนห้องหรือลบนัดได้<br>
-**เปิดดู** [โฟลเดอร์ Events](../apps/api/src/events) ที่เพิ่ม controller, service และ DTO ไว้<br>
-**ทำ** เพิ่ม PATCH /events/:id และ DELETE /events/:id ใช้ DTO สำหรับ id จำนวนเต็มบวกกับ body ของ PATCH ตรวจเจ้าของใน service ก่อนแก้หรือลบ ไม่พบตอบ 404 EVENT_NOT_FOUND ผิดเจ้าของตอบ 403 FORBIDDEN เมื่อส่งเวลาเดียวให้รวมกับค่าเดิมแล้วตรวจช่วงอีกครั้ง<br>
-**ข้ามก่อน** เตือนนัดชน นัดข้ามวันและทั้งวัน<br>
-**ผ่านเมื่อ** ใน /practice ทดลอง POST → GET → PATCH → GET → DELETE → GET เห็น 201, 200, 200, 200, 204, 200 ตามลำดับ ห้องเปลี่ยนเป็น 302 แล้วนัดหายไป ปุ่มแก้/ลบใช้เฉพาะ id ที่เพิ่งสร้างในหน้านั้น ถ้ารีเฟรชให้สร้างตัวอย่างใหม่
+Add PATCH and DELETE at /events/:id. Validate a positive integer ID and the PATCH body using DTOs. In the service, return 404 EVENT_NOT_FOUND for a missing record or 403 FORBIDDEN for another owner. Combine partial edits with stored values before validating the range.
 
-**ส่ง PR B** แนบ migration และอธิบายว่าทำไมต้องอ่านเวลาจบเดิมเมื่อแก้เฉพาะเวลาเริ่ม
+Try POST, GET, PATCH, GET, DELETE and GET in practice. The room changes to 302 and the final list excludes that event. PATCH returns 200 and DELETE returns 204 with no body. The practice page targets only the ID just created there. Skip recurring and all-day events.
+
+**Submit B** with the migration. Why must a start-only edit check the stored end?
 
 <a id="c"></a>
-## C · ทำหน้าเว็บ · 8 ชม.
+## C. Build the agenda
 
-### ขั้น 9 แสดงสองนัด · 1 ชม. 30 นาที
+### Step 9. Draw two appointments
 
-**เป้าหมาย** วาดกล่องนัดแบบเดียวกันสองกล่องจากข้อมูลตัวอย่าง<br>
-**เปิดดู** [หน้าแรก](../apps/ui/src/app/page.tsx), [ตัวอย่างรายการ](../apps/ui/src/app/notes/page.tsx) และ [ภาพเป้าหมาย](images/agenda.png)<br>
-**ทำ** สร้าง `apps/ui/src/app/agenda/page.tsx` เพิ่มลิงก์จากหน้าแรก ลองแสดง “ติวคณิต” และ “เล่นฟุตบอล” จาก array ชั่วคราว ใช้ข้อความจาก messages ทั้งสองภาษาและใส่ 'use client' ในส่วนที่รับการคลิก<br>
-**ข้ามก่อน** การบันทึกจริง การตกแต่ง และปฏิทินรายเดือน<br>
-**ผ่านเมื่อ** คลิกจากหน้าแรกไป [agenda](http://localhost:3000/agenda) แล้วเห็นสองรายการ
+Create `apps/ui/src/app/agenda/page.tsx` and link to it from [the homepage](../apps/ui/src/app/page.tsx). Display two temporary examples using one reusable component. Use both language files. Compare [the target](images/agenda.png) with [your page](http://localhost:3000/agenda). Two visible entries are enough here.
 
-### ขั้น 10 อ่านนัดจากเซิร์ฟเวอร์ · 2 ชม.
+### Step 10. Replace the examples with real data
 
-**เป้าหมาย** แทนที่ข้อมูลตัวอย่างด้วยข้อมูลเจ้าของบัญชี<br>
-**เปิดดู** [ตัวช่วยเวลาไทย](../apps/ui/src/lib/thai-date.ts), [ทางผ่าน API](../apps/ui/next.config.ts) และหน้าที่เพิ่งสร้าง<br>
-**ทำ** ใช้ [practice](http://localhost:3000/practice) login เป็น A แล้ว POST ตัวอย่างหนึ่งครั้ง เปิด agenda ใน browser เดียวกัน เรียก GET `/backend/events` จาก browser ตรวจ response.ok ใช้ useEffect กับ active flag ใน .then เพื่อไม่อัปเดตหน้าที่ปิดแล้ว ใช้ groupByDay, formatDay และ formatTime<br>
-**ข้ามก่อน** การสร้างหน้า login และเครื่องมือจัดการ state เพิ่มเติม<br>
-**ผ่านเมื่อ** รีเฟรชแล้วยังเห็นนัดเวลา 09:00 แม้เวลาใน JSON เป็น 02:00Z
+Log in and create an event in practice. Open the agenda in the same browser. In a Client Component, fetch GET /backend/events through the [rewrite](cors-and-proxy.md). Check response.ok and use an active flag in the effect's promise handlers. Use [groupByDay, formatDay and formatTime](../apps/ui/src/lib/thai-date.ts). Reload and confirm 02:00 UTC displays as 09:00 in Bangkok. Leave the login screen for D.
 
-### ขั้น 11 ต่อฟอร์มเดียวกับสามคำสั่ง · 3 ชม.
+### Step 11. Connect one form
 
-**เป้าหมาย** เพิ่ม แก้ และลบนัดจากหน้าเว็บได้<br>
-**เปิดดู** [Field กับ Button](../apps/ui/src/components/Fields.tsx), [ฟอร์มตัวอย่าง](../apps/ui/src/components/LoginForm.tsx), [เวลา](../apps/ui/src/lib/thai-date.ts)<br>
-**ทำ** เริ่มจากช่องชื่อ เวลาเริ่ม เวลาจบ และสถานที่ ใส่ label ทุกช่อง ใช้ datetime-local ละเอียดถึงนาที แปลงด้วย toUtc ก่อนส่งและ toLocalInput เมื่อแก้ ใช้ POST เมื่อสร้าง PATCH เมื่อแก้ ขอคำยืนยันก่อน DELETE หลังสำเร็จโหลดรายการใหม่ ตรวจ response.ok ก่อนล้างฟอร์ม 204 ไม่มี JSON ให้อ่าน<br>
-**ข้ามก่อน** ลากวาง หน้าต่างซ้อน และปฏิทินสำเร็จรูป<br>
-**ผ่านเมื่อ** เพิ่มนัด เปลี่ยนชื่อ รีเฟรชแล้วยังเห็นชื่อใหม่ ยกเลิกการลบแล้วนัดยังอยู่ ลบจริงแล้วหาย
+Use [Field and Button](../apps/ui/src/components/Fields.tsx) and the [sample form](../apps/ui/src/components/LoginForm.tsx). Label title, start, end and location. Use datetime-local, toUtc before saving and toLocalInput when editing. POST creates and PATCH edits. Ask for confirmation before DELETE. Refresh the list on success and preserve the draft on failure. Skip custom date pickers.
 
-### ขั้น 12 ตรวจหน้าจอทั้งสี่สถานะ · 1 ชม. 30 นาที
+Create, rename and refresh. Cancel a deletion, verify the entry remains, then confirm deletion and verify it disappears.
 
-**เป้าหมาย** ให้ผู้ใช้รู้ว่าเว็บกำลังทำอะไรทั้งบนมือถือและคอม<br>
-**เปิดดู** [Loading, Empty, ErrorMessage](../apps/ui/src/components/Fields.tsx), [ไทย](../apps/ui/messages/th.json), [อังกฤษ](../apps/ui/messages/en.json)<br>
-**ทำ** ใช้ Events กับ Errors แปล code ที่ได้ ถ้าไม่รู้จักใช้ UNKNOWN ลองบัญชีว่าง ลองจบก่อนเริ่ม และจำลองเน็ตช้าใน DevTools<br>
-**ข้ามก่อน** ภาพเคลื่อนไหวและการแต่งให้เหมือนตัวอย่างทุกจุด<br>
-**ผ่านเมื่อ** เห็นกำลังโหลด ว่าง สำเร็จ และผิดพลาดแยกกัน ทั้งสองภาษาอ่านได้ที่ 375px และ 1280px โดยไม่เลื่อนแนวนอน
+### Step 12. Check four screen states
 
-**ส่ง PR C** แนบภาพสองขนาดและอธิบายว่าตอนพิมพ์ชื่อกับตอนกดบันทึก ข้อมูลอยู่ที่ไหน
+Use Loading, Empty and ErrorMessage from Fields.tsx. Translate Events and Errors in both languages. Fall back to UNKNOWN for unrecognized codes. Simulate a slow connection, an empty list, a successful request and an invalid range. Check for horizontal scrolling at 375px and 1280px. Skip decorative effects.
+
+**Submit C** with both screenshots. Where does an unsaved title live? What survives refresh?
 
 <a id="d"></a>
-## D · เข้าระบบและตรวจสิทธิ์ · 5 ชม.
+## D. Connect accounts and permissions
 
-### ขั้น 13 เชื่อม login และ logout · 2 ชม.
+### Step 13. Connect sign-in and logout
 
-**เป้าหมาย** เว็บรู้ว่าใครกำลังใช้งานแม้เปิดหน้าใหม่<br>
-**เปิดดู** [LoginForm](../apps/ui/src/components/LoginForm.tsx), [AuthController](../apps/api/src/auth/auth.controller.ts) และหน้า agenda<br>
-**ทำ** ตอนเปิดหน้า เรียก GET /backend/auth/me ถ้า 401 แสดง LoginForm ถ้าเครือข่ายล้มเหลวแจ้ง error ส่ง email และ password ไป POST /backend/auth/login ป้องกันกดซ้ำ เมื่อได้ 200 แสดงรายการของผู้ใช้ Browser เก็บ httpOnly cookie เอง เมื่อ logout ผ่าน POST /backend/auth/logout ได้ 204 หรือเมื่อ session หมดอายุให้ล้าง user และรายการเก่า<br>
-**ข้ามก่อน** การสร้างหน้าสมัครและระบบ JWT เอง ห้ามเก็บ token ใน localStorage<br>
-**ผ่านเมื่อ** รหัสผิดมีข้อความเตือน เข้าถูกแล้วรีเฟรชยังอยู่ กดออกแล้วไม่เห็นนัดเดิมโดยไม่ต้องไป practice
+Read [how sessions work](session-token-jwt.md). On page load request GET /backend/auth/me. For 401 show LoginForm. Report connection errors separately. POST email and password to /backend/auth/login and prevent duplicate submissions. Let the browser manage the httpOnly cookie. Never put tokens in localStorage.
 
-### ขั้น 14 พิสูจน์ว่าเพื่อนเปลี่ยนนัดเราไม่ได้ · 3 ชม.
+On POST /backend/auth/logout returning 204 or on session expiry, clear both user and events. Check incorrect credentials, refresh after successful login and log out without visiting practice. Skip registration UI.
 
-**เป้าหมาย** แยกข้อมูลของ A และ B ที่เซิร์ฟเวอร์<br>
-**เปิดดู** [Guard](../apps/api/src/auth/auth.guard.ts), service ของนัด และ [ตัวอย่างแยกบัญชี](../apps/ui/e2e/auth.spec.ts)<br>
-**ทำ** ให้ A สร้างนัด จด id เปิด B ในหน้าต่างส่วนตัว ตรวจรายการ แล้วลองส่ง PATCH กับ DELETE ไป id เดิมจาก B ด้วย request ตามตัวอย่างในขั้น 15 ตรวจสิทธิ์ที่ service ทุกครั้ง อย่าพึ่งแค่ซ่อนปุ่ม<br>
-**ข้ามก่อน** ผู้ดูแลระบบและการแชร์ปฏิทิน<br>
-**ผ่านเมื่อ** ไม่ login ได้ 401, B ไม่เห็นนัด A และแก้/ลบได้ 403 ทั้งคู่, A กลับมาเห็นข้อมูลเดิม
+### Step 14. Prove ownership
 
-**ส่ง PR D** อธิบายว่า 401 กับ 403 ต่างกันอย่างไรและใครเป็นผู้กำหนด userId
+Use [separate sessions](../apps/ui/e2e/auth.spec.ts). Have A create an event. Check that B cannot list it. Send PATCH and DELETE directly as B using the request fixture in step 15. Both should return 403. Verify A still sees the original entry. An unauthenticated request should return 401.
+
+**Submit D** and explain why hiding the Delete button cannot replace the service check.
 
 <a id="e"></a>
-## E · ตรวจและสาธิต · 4 ชม.
+## E. Test and demonstrate
 
-### ขั้น 15 ให้คอมตรวจห้ากรณี · 2 ชม. 30 นาที
+### Step 15. Add five checks
 
-**เป้าหมาย** ใช้การทดสอบอัตโนมัติพิสูจน์สิ่งที่ลองเอง<br>
-**เปิดดู** [ตัวอย่างจำลองฐานข้อมูล](../apps/api/src/notes/notes.service.spec.ts), [ทดสอบเวลา](../apps/ui/src/lib/thai-date.test.ts), [loginAs](../apps/ui/e2e/auth.ts)<br>
-**ทำ** เขียนเพิ่มเองทีละกรณี เตรียมข้อมูล → ลองทำ → เทียบผล
+1. [API unit test](../apps/api/src/notes/notes.service.spec.ts) for a partial edit that creates an invalid range.
+2. API unit test for a non-owner edit. Confirm the database update never runs.
+3. [UI unit test](../apps/ui/src/lib/thai-date.test.ts) for a new validation or date case.
+4. Playwright browser flow covering sign-in, create, refresh, edit and delete.
+5. Playwright API flow using [loginAs](../apps/ui/e2e/auth.ts) with page.request for A and request for B. Test the list and both forbidden operations from step 14, then clean up as A.
 
-1. API Vitest ปฏิเสธ PATCH ที่แก้เวลาเดียวแล้วช่วงผิด
-2. API Vitest ห้ามแก้ของคนอื่น ตรวจว่าไม่มีการเขียนลง DB
-3. UI Vitest เพิ่มกรณีเวลาหรือ validation ที่ยังไม่เคยทดสอบ
-4. Playwright ผ่านหน้าเว็บ login → เพิ่ม → reload → แก้ → ลบ
-5. Playwright ใช้ `await loginAs(page.request, 'a')` และ `await loginAs(request, 'b')` สร้างนัดด้วย page.request ตรวจว่า GET ของ request ไม่มี id นั้น และ PATCH กับ DELETE ได้ 403 ตรวจนัด A ยังเหมือนเดิม ลบข้อมูลทดสอบด้วย A ใช้เส้นทางขึ้นต้น /backend
+Repeat the test commands from step 4. Confirm your cases ran. Use the supplied CI workflow.
 
-**ข้ามก่อน** เปอร์เซ็นต์ coverage และการเขียน workflow เอง<br>
-**ผ่านเมื่อ** เปิด API และฐานฝึกอยู่ แล้ว C ที่รากรันผ่านทั้งสองบรรทัด ตรวจว่ารวม test ที่เพิ่งเขียน
+### Step 16. Run the production build
 
-```bash
-(cd apps/api && npm test)
-(cd apps/ui && npm test && npx playwright test)
-```
-
-### ขั้น 16 ซ้อมเปิดงานแบบใช้งานจริง · 1 ชม. 30 นาที
-
-**เป้าหมาย** เปิดโปรแกรมที่ build แล้วและอธิบายการทำงานหนึ่งรอบ<br>
-**เปิดดู** [Mini CI](../.github/workflows/ci.yml) กับ [แบบส่งงาน](../.github/pull_request_template.md)<br>
-**ทำ** หยุด dev server ของ A และ B ด้วย Ctrl+C ก่อน build เปิด Docker ไว้ ทำใน B เดิมที่ `apps/api` ซึ่งมี JWT_SECRET อยู่ แล้วปล่อยให้ทำงาน
+Stop both development servers with Ctrl+C. Leave PostgreSQL running. In B, inside apps/api with JWT_SECRET set, run:
 
 ```bash
 npm run test:e2e && npm run build && npm run start:prod
 ```
 
-ใน A เดิมที่ `apps/ui` แล้วปล่อยให้ทำงาน
+In A, inside apps/ui, run:
 
 ```bash
 npm run build && npm start
 ```
 
-**ข้ามก่อน** การขึ้น cloud การสมัครบริการภายนอกและ AI หน้า /practice ปิดในโหมดนี้<br>
-**ผ่านเมื่อ** [agenda](http://localhost:3000/agenda) เปิดได้ login และบันทึกได้ ตรวจผล Mini CI ใน PR พร้อมชี้จากปุ่มบันทึกถึง DB และแก้เล็ก ๆ ให้พี่ดู
+Log in through the agenda and create an event. Practice is disabled in production. No hosting account is required.
 
-**ส่ง PR E** แนบผล ใส่วิธีรันและอธิบายว่าเก็บคีย์ที่ไหน ทำไมต้องใช้ db:deploy ก่อนเปิด API สาธิต 5–10 นาทีภายในงบรอบนี้
-
-**สำรอง 4 ชม.** ใช้แก้สิ่งที่ติด รวมทุกอย่างไม่เกิน 30 ชม. ถ้าหมดเวลาให้ส่งพร้อมผลที่ตรวจได้จริงและจุดที่ยังติด
+**Submit E** with the [checklist](../.github/pull_request_template.md). Show [CI](../.github/workflows/ci.yml), explain where secrets belong and why migrations matter, then trace a save from the button to PostgreSQL. Make a small change during review and explain it.
