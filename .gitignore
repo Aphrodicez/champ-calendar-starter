@@ -23,7 +23,7 @@ test-results/
 blob-report/
 
 # local tools
-/.mini-guided/
+/.*-guided/
 superpowers/
 .superpowers/
 .DS_Store

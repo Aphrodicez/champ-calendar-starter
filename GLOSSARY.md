@@ -1,4 +1,4 @@
-# Mini glossary
+# Calendar glossary
 
 Follow one click on **Save** through the [diagram](README.md#what-happens-when-you-save).
 

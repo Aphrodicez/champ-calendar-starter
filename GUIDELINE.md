@@ -1,4 +1,4 @@
-# Mini coding rules
+# Coding rules
 
 Use the [glossary](GLOSSARY.md) for unfamiliar terms. Check these rules before [final submission](docs/submission.md).
 

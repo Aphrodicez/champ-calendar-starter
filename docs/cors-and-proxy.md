@@ -6,4 +6,4 @@ In a Client Component, request `/backend/events`. The browser sends the request 
 
 The Notes page runs on the Next.js server. Its [getNotes helper](../apps/ui/src/lib/api.ts) can call the public API directly. A server-side fetch does not automatically forward the browser's session cookie.
 
-[Back to milestone C](mini.md#c)
+[Back to milestone C](assignment.md#c)

@@ -1,7 +1,7 @@
 {
-  "Metadata": { "title": "ChAMP Calendar Mini" },
+  "Metadata": { "title": "ChAMP Calendar" },
   "Workshop": {
-    "label": "SPRINT 0  /  MINI",
+    "label": "FULL-STACK PROJECT",
     "title": "Build a personal calendar",
     "intro": "Follow an appointment from a form to the database. Use two local accounts to check who can view and edit it.",
     "plan": "Workshop plan",
@@ -17,7 +17,7 @@
     "d5": "Run Vitest and Playwright, check CI, try the production build and explain your code.",
     "s6": "Optional bonus: Deploy online",
     "d6": "Follow docs/deployment.md to host the website and API on Vercel and the database on Neon. Try saving an event with your local servers off.",
-    "guide": "Complete the 16 steps in docs/mini.md. Submit once via Google Forms after E or try bonus F first."
+    "guide": "Complete the 16 steps in docs/assignment.md. Submit once via Google Forms after E or try bonus F first."
   },
   "Practice": {
     "heading": "Try the local API",

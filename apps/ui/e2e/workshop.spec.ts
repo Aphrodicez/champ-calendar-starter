@@ -3,7 +3,7 @@ import th from '../messages/th.json' with { type: 'json' };
 import en from '../messages/en.json' with { type: 'json' };
 
 for (const width of [375, 1280]) {
-  test('Mini guide fits at ' + width + 'px and switches languages', async ({ page }) => {
+  test('Assignment guide fits at ' + width + 'px and switches languages', async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await page.goto('/');
     await expect(page.getByRole('heading', { name: th.Workshop.title })).toBeVisible();

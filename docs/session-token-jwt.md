@@ -7,4 +7,4 @@
 
 A signed token can still contain readable data. Keep credentials out of its payload. Never paste a token into other sites or include it in a screenshot. Use [the practice page](http://localhost:3000/practice) in development to inspect the current user safely.
 
-[Back to milestone D](mini.md#d)
+[Back to milestone D](assignment.md#d)

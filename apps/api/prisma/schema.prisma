@@ -1,5 +1,5 @@
 // โมเดลตัวอย่าง: Note ไม่ผูกกับ user และไม่ใช่โจทย์ของน้อง
-// Mini ขั้น 5 เพิ่ม Event และความสัมพันธ์กับ User
+// ขั้น 5 เพิ่ม Event และความสัมพันธ์กับ User
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"

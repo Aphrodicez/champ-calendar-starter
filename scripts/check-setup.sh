@@ -7,4 +7,4 @@ done
 node -e 'if (parseInt(process.versions.node) < 24) { console.error("Use Node.js 24 or later"); process.exit(1); }'
 docker compose version
 docker info >/dev/null || { echo "Start Docker Desktop and retry"; exit 1; }
-echo "Ready for Mini ($(node -v))"
+echo "Ready for ChAMP Calendar ($(node -v))"

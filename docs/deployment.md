@@ -1,12 +1,12 @@
 # Bonus F. Put your calendar online
 
-Finish [milestone E](mini.md#e) first. You can [submit your repository](submission.md) without doing this bonus. If you continue, the goal is to save an appointment from another device while your local servers are off.
+Finish [milestone E](assignment.md#e) first. You can [submit your repository](submission.md) without doing this bonus. If you continue, the goal is to save an appointment from another device while your local servers are off.
 
 Use [Vercel Hobby](https://vercel.com/docs/plans/hobby) for your personal learning project and [Neon Free](https://neon.com/pricing) for PostgreSQL. Both plans have usage limits. Use the included domains and stay on the free plans. If you cannot use either service or see a payment prompt, skip the bonus. Use fictional data only.
 
 ## F1. Plan the three pieces
 
-Push your finished code to your own GitHub repository, including the Event migration. Check that the latest **Mini CI** run passed. Stop the local website and API with Ctrl+C.
+Push your finished code to your own GitHub repository, including the Event migration. Check that the latest **CI** run passed. Stop the local website and API with Ctrl+C.
 
 | Piece | Where it runs | What it does |
 | --- | --- | --- |

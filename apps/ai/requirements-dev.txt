@@ -1,2 +1,2 @@
-# Required by the protected staff workflow. Mini has no Python service.
+# Required by the protected staff workflow. The calendar has no Python service.
 ruff==0.17.8

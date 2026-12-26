@@ -23,11 +23,11 @@ Find Workshop.title in [English](../apps/ui/messages/en.json) and [Thai](../apps
 Install and open Docker Desktop. In C, run the checks and copy the settings only if the file is missing.
 
 ```bash
-bash scripts/mini-check.sh
+bash scripts/check-setup.sh
 test -f .env || cp .env.example .env
 ```
 
-Expect Ready for Mini. Verify DATABASE_URL points to your local training database and uses the same port as DB_PORT, normally 5433. Keep .env private. Stop if you are unsure which database you are using.
+Expect `Ready for ChAMP Calendar`. Verify DATABASE_URL points to your local training database and uses the same port as DB_PORT, normally 5433. Keep .env private. If you used an earlier starter with this database, check the [migration note](troubleshooting.md) before continuing. Stop if you are unsure which database you are using.
 
 ```bash
 docker compose up -d --wait

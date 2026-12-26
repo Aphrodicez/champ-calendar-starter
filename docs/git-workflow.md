@@ -2,13 +2,13 @@
 
 ## Get your copy
 
-If you already have your own copy, skip cloning. Otherwise, open the course template on GitHub. Choose **Use this template → Create a new repository**. Name it `calendar-mini` under your own account and copy only the default branch.
+If you already have your own copy, skip cloning. Otherwise, open the course template on GitHub. Choose **Use this template → Create a new repository**. Name it `champ-calendar` under your own account and copy only the default branch.
 
 In Git Bash, replace YOUR-NAME with your GitHub username.
 
 ```bash
-git clone https://github.com/YOUR-NAME/calendar-mini.git
-cd calendar-mini
+git clone https://github.com/YOUR-NAME/champ-calendar.git
+cd champ-calendar
 git status -sb
 git remote -v
 ```
@@ -39,6 +39,6 @@ git commit -m "A: Update both workshop headings"
 git push origin main
 ```
 
-Check your repository on GitHub for the new commit. Open **Actions → Mini CI** to see the automated checks. If a check fails, open the first failing step, fix the problem and push the correction.
+Check your repository on GitHub for the new commit. Open **Actions → CI** to see the automated checks. If a check fails, open the first failing step, fix the problem and push the correction.
 
-Continue to the [next milestone](mini.md) independently. After E, follow the [final submission checklist](submission.md) or try [bonus F](deployment.md) first.
+Continue to the [next milestone](assignment.md) independently. After E, follow the [final submission checklist](submission.md) or try [bonus F](deployment.md) first.

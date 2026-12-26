@@ -14,7 +14,7 @@ const prisma = new PrismaClient({ adapter: new PrismaPg({ connectionString: env.
 const notes = [
   { id: 1, title: 'อ่าน README ให้จบ', body: 'แล้วรันทั้งระบบในเครื่องให้ได้' },
   { id: 2, title: 'ดู module Note เป็นตัวอย่าง', body: 'Controller → Service → Prisma' },
-  { id: 3, title: 'Mini ขั้น 5', body: 'เพิ่ม Event ใน schema.prisma' },
+  { id: 3, title: 'ขั้น 5', body: 'เพิ่ม Event ใน schema.prisma' },
 ];
 
 for (const note of notes) {

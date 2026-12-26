@@ -1,6 +1,6 @@
 # AGENTS.md
 
-**Assignment scope** — follow docs/mini.md for 16 steps in five milestones A–E. Start with the UI alone. Use /practice in development for authenticated requests. Use the supplied auth module and CI. Keep Event persistence, CRUD, agenda, login state, ownership and five new tests as student exercises. Use docs/submission.md for final submission. All protected rules still apply.
+**Assignment scope** — follow docs/assignment.md for 16 steps in five milestones A–E. Start with the UI alone. Use /practice in development for authenticated requests. Use the supplied auth module and CI. Keep Event persistence, CRUD, agenda, login state, ownership and five new tests as student exercises. Use docs/submission.md for final submission. All protected rules still apply.
 
 This repo is a **learning project**. The person you are helping is a student who must be able to explain every line in review. Your job is to help them learn, not just to finish.
 

@@ -1,11 +1,11 @@
-# ChAMP Calendar Mini
+# ChAMP Calendar
 
 Build a private appointment list. Sign in, add “Math tutoring” in room 201, change the room and reload the page. The new room should still be there. A second account should never see or change the appointment.
 
 ## Read in this order
 
 1. **Start here.** Open the website with the commands below. If you need a project folder, follow [Get your copy](docs/git-workflow.md#get-your-copy) first.
-2. **[Follow the 16 steps](docs/mini.md#step-2)** from A to E. [Save your work on GitHub](docs/git-workflow.md#save-a-milestone) after each milestone and continue on your own.
+2. **[Follow the 16 steps](docs/assignment.md#step-2)** from A to E. [Save your work on GitHub](docs/git-workflow.md#save-a-milestone) after each milestone and continue on your own.
 3. **Optional bonus F.** [Deploy the calendar on Vercel and Neon](docs/deployment.md) using their free plans. You can skip this and submit after E.
 4. **[Submit once via Google Forms](docs/submission.md)**. Your GitHub repository URL is the only required field. If you deployed the app, you can also include the live website URL.
 
@@ -28,7 +28,7 @@ Open [localhost:3000](http://localhost:3000). Thai is the default. Select **Engl
 
 ![Starter homepage in English with milestones A to E and optional deployment bonus F](docs/images/starter.png)
 
-**[Continue to step 2](docs/mini.md#step-2)** to change a heading on this page.
+**[Continue to step 2](docs/assignment.md#step-2)** to change a heading on this page.
 
 ## What happens when you save?
 
