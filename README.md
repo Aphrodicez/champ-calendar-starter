@@ -92,7 +92,7 @@ The starter supplies [a month grid with navigation](apps/ui/src/components/Month
 
 You build event storage, four API operations, the mobile agenda, event placement, session handling and five tests. Check that an all-day event from January 31 through February 2 appears on all three dates in both views.
 
-[Mobile layout example](docs/images/agenda-mobile.png)
+See the finished app mockups for the [desktop month view](docs/images/agenda.png) and [mobile agenda](docs/images/agenda-mobile.png). The starter opens with an empty calendar.
 
 ## Look up as needed
 
