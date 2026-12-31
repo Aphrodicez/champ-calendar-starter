@@ -1,52 +1,17 @@
-'use client';
-
 import Link from 'next/link';
-import { useTranslations } from 'next-intl';
-import { useState } from 'react';
-import { LanguageSwitcher } from './LanguageSwitcher';
 
-// Navbar: desktop เห็นลิงก์เรียงกัน / มือถือ (< md) ซ่อนลิงก์ไว้หลังปุ่ม hamburger
 export function Navbar() {
-  const t = useTranslations('Navbar');
-  const [open, setOpen] = useState(false);
-
-  const links = [
-    { href: '/', label: t('home') },
-    { href: '/notes', label: t('notes') },
-  ];
-
   return (
-    <header className="border-b border-slate-200 bg-white">
-      <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
-        <Link href="/" className="font-semibold">
-          {t('brand')}
-        </Link>
-
-        <button
-          type="button"
-          className="rounded-md p-2 md:hidden"
-          aria-expanded={open}
-          aria-controls="main-nav"
-          aria-label={open ? t('closeMenu') : t('openMenu')}
-          onClick={() => setOpen(!open)}
-        >
-          <span aria-hidden className="block text-xl leading-none">
-            {open ? '✕' : '☰'}
-          </span>
-        </button>
-
-        <nav
-          id="main-nav"
-          className={`${open ? 'flex' : 'hidden'} absolute inset-x-0 top-14 flex-col gap-2 border-b border-slate-200 bg-white px-4 py-3 md:static md:flex md:flex-row md:items-center md:gap-6 md:border-0 md:p-0`}
-        >
-          {links.map((link) => (
-            <Link key={link.href} href={link.href} className="hover:underline" onClick={() => setOpen(false)}>
-              {link.label}
-            </Link>
-          ))}
-          <LanguageSwitcher />
-        </nav>
-      </div>
+    <header className="site-header">
+      <Link href="/" className="brand">
+        <svg aria-hidden width="34" height="36" viewBox="0 0 34 36" fill="none">
+          <rect x="1" y="5" width="32" height="30" rx="8" fill="var(--blue)" />
+          <path d="M10 3v6m14-6v6" stroke="var(--orange)" strokeWidth="4" strokeLinecap="round" />
+          <path d="M8 16h18M8 22h4m3 0h4m3 0h4M8 28h4m3 0h4" stroke="white" strokeWidth="2.5" />
+        </svg>
+        ChAMP Calendar
+      </Link>
+      <span className="zone">Bangkok <span>UTC+7</span></span>
     </header>
   );
 }

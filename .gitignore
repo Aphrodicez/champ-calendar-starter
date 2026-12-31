@@ -22,7 +22,8 @@ playwright-report/
 test-results/
 blob-report/
 
-# staff-only / tools
+# local tools
+/.*-guided/
 superpowers/
 .superpowers/
 .DS_Store

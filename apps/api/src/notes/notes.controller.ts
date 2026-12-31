@@ -1,4 +1,5 @@
 import { Body, Controller, Get, Post } from '@nestjs/common';
+import { ApiBadRequestResponse, ApiCreatedResponse } from '@nestjs/swagger';
 import { NotesService } from './notes.service.js';
 import { CreateNoteDto } from './dto/create-note.dto.js';
 
@@ -14,6 +15,8 @@ export class NotesController {
   }
 
   @Post()
+  @ApiCreatedResponse({ description: 'Note saved to the database.' })
+  @ApiBadRequestResponse({ description: 'INVALID_INPUT — check the title, body and extra fields.' })
   create(@Body() dto: CreateNoteDto) {
     return this.notes.create(dto);
   }

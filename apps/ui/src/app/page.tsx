@@ -1,15 +1,14 @@
-import Link from 'next/link';
-import { getTranslations } from 'next-intl/server';
+import { connection } from 'next/server';
+import { MonthGrid } from '@/components/MonthGrid';
+import { toThaiDateKey } from '@/lib/thai-date';
 
 export default async function HomePage() {
-  const t = await getTranslations('Home');
+  // Read the Bangkok date at request time, not when building the app.
+  await connection();
+  const today = toThaiDateKey(new Date().toISOString());
   return (
-    <section className="space-y-4">
-      <h1 className="text-2xl font-bold">{t('title')}</h1>
-      <p className="text-slate-600">{t('description')}</p>
-      <Link href="/notes" className="inline-block rounded-md bg-slate-900 px-4 py-2 text-white">
-        {t('goToNotes')}
-      </Link>
-    </section>
+    <div className="calendar-home">
+      <MonthGrid initialDay={today} />
+    </div>
   );
 }

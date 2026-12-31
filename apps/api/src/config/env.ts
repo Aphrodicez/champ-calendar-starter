@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-// ตัด / ท้าย URL: ไม่อย่างนั้น `${AI_URL}/parse-event` จะมี / ซ้อนแล้วได้ 404 และ CORS จะเทียบ origin ไม่ตรง
+// ตัด / ท้าย URL ให้ได้รูปแบบเดียวกัน
 const baseUrl = z.url().transform((url) => url.replace(/\/+$/, ''));
 
 // ที่เดียวในแอปที่อ่าน process.env ได้ (กฎ lint บังคับ)
@@ -9,8 +9,7 @@ const envSchema = z.object({
   DATABASE_URL: z.url(),
   PORT: z.coerce.number().int().positive().default(3001),
   WEB_URL: baseUrl,
-  AI_URL: baseUrl,
-  AI_SHARED_SECRET: z.string().min(16),
+  JWT_SECRET: z.string().min(32),
 });
 
 export type Env = z.infer<typeof envSchema>;

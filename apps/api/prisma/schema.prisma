@@ -1,5 +1,5 @@
 // โมเดลตัวอย่าง: Note ไม่ผูกกับ user และไม่ใช่โจทย์ของน้อง
-// ดูเป็นแบบอย่าง แล้วเพิ่ม User กับ Event ของตัวเองในขั้น 2
+// ขั้น 5 เพิ่ม Event และความสัมพันธ์กับ User
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
@@ -14,4 +14,10 @@ model Note {
   title     String
   body      String?
   createdAt DateTime @default(now())
+}
+
+model User {
+  id           Int    @id @default(autoincrement())
+  email        String @unique
+  passwordHash String
 }

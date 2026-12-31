@@ -1,106 +1,84 @@
-# Git workflow
+# Save your work on GitHub
 
-## ทุกขั้น
+## Get your copy
 
-```bash
-git switch main
-git pull
-git switch -c step-3-events-api     # 1 ขั้น = 1 branch
-# ... เขียนโค้ด commit บ่อย ๆ ...
-git push -u origin step-3-events-api
-```
+Already downloaded your own copy? Open a terminal inside it and skip to [Check your copy](#check-your-copy).
 
-เปิด PR บนเว็บ GitHub เข้า `main`: หลัง push หน้า repo จะมีปุ่ม **Compare & pull request** (ใครลง `gh` ไว้ใช้ `gh pr create --base main` ก็ได้)
+1. Sign in and open the [course template](https://github.com/Aphrodicez/champ-calendar-starter). A repository is a project with its saved history. The template gives you your own starting version.
+2. Choose **Use this template → Create a new repository**. Select your account as owner and name it `champ-calendar`. Follow the course instructions for who can see your work. Leave **Include all branches** off. The template’s default branch is `mini`.
+3. Choose **Create repository**. Check that your username appears before `/champ-calendar` in the address. If the template button is missing, ask the instructor for the course template link.
 
-Merge ด้วย **Squash and merge** แล้วลบ branch
-
-## Rebase: ทำต่อขั้นถัดไประหว่างรอ review
-
-สถานการณ์ที่จะเจอแน่: เปิด PR ขั้น 3 แล้ว ระหว่างรอ แตก branch ขั้น 4 ต่อจากขั้น 3 พอขั้น 3 ถูก squash เข้า `main` ประวัติของ branch ขั้น 4 จะไม่ตรงกับ `main`
+Open [your terminal](../README.md#choose-your-terminal) in the folder where you want to keep the project. Replace `YOUR-NAME` with your GitHub username. The first command downloads your copy into a new folder and the second takes you inside it.
 
 ```bash
-git switch step-4-auth
-git fetch origin
-git rebase --onto origin/main step-3-events-api   # ย้ายเฉพาะ commit ของขั้น 4 ไปต่อท้าย main
-# ถ้ามี conflict: แก้ไฟล์ → git add <ไฟล์> → git rebase --continue
-git push --force-with-lease
+git clone https://github.com/YOUR-NAME/champ-calendar.git
+cd champ-calendar
 ```
 
-กรณีทั่วไป (branch แตกจาก `main` ตรง ๆ):
+If Git asks you to sign in, complete the browser prompt. If it asks for an HTTPS password instead, follow [GitHub’s credential manager guide](https://docs.github.com/en/get-started/git-basics/caching-your-github-credentials-in-git). Never paste your account password into a command.
+
+## Check your copy
 
 ```bash
-git fetch origin
-git rebase origin/main
-git push --force-with-lease
+git status -sb
+git remote -v
 ```
 
-ใช้ `--force-with-lease` ไม่ใช่ `--force` (กันทับงานที่ไม่ได้ดึงมา)
+> [!IMPORTANT]
+> Look for **your username and repository** in both `origin` lines. This is where Git will send your work. If you see the course owner instead, keep any previous work and [make your own copy](#get-your-copy) before continuing.
 
-## พังแล้วกู้อย่างไร
+The first line of the status shows your branch (the version you’re working on). If it starts with `## main`, you're ready to [start the website](../README.md#step-1-open-the-website).
 
-| สถานการณ์ | คำสั่ง |
-|---|---|
-| rebase แล้วงง อยากยกเลิก | `git rebase --abort` |
-| ทำอะไรไปแล้วอยากย้อน | `git reflog` หาจุดก่อนพัง แล้ว `git reset --hard <hash>` |
-| commit ผิด branch | `git switch -c <branch ใหม่>` แล้วกลับไปลบที่ branch เดิม |
-| เผลอ commit `.env` | **เปลี่ยน key ทิ้งก่อน** แล้วค่อยลบออกจาก git |
+<details>
+<summary>My fresh copy starts with <code>## mini</code></summary>
 
-`git reflog` จำทุกตำแหน่งที่ HEAD เคยอยู่ commit แทบไม่มีวันหายจริง
-
-## check แดง
-
-**เปิด log ก่อนเสมอ** (กด Details ข้าง check ใน PR) อ่านบรรทัดที่ error แล้วดูว่าเป็นแบบไหน:
-
-| ใน log | ทำอะไร |
-|---|---|
-| ดึงโค้ดจาก GitHub ไม่ได้ เช่น ล้มที่ขั้น checkout ด้วย `503` หรือ Vercel ขึ้น `Cloning failed` | ไม่ใช่ความผิดเรา มักเป็นชั่วคราว ให้รันใหม่ |
-| test, lint, build ไม่ผ่าน | แก้โค้ดแล้ว push ใหม่ รันซ้ำเฉย ๆ ไม่หาย |
-| `secrets` เจอ key | ดูหัวข้อถัดไป |
-
-วิธีรันใหม่: GitHub Actions กด **Re-run failed jobs** ส่วน Vercel กด **Redeploy** ที่ deploy นั้น หรือ push commit ว่างให้รันใหม่ทุกตัว:
+Run these two commands once in your own fresh copy. They create and publish your working branch for the course checks.
 
 ```bash
-git commit --allow-empty -m "retrigger checks"
-git push
+git switch -c main
+git push -u origin main
 ```
 
-อย่า merge ทั้งที่ยังแดง
+If Git says `main` already exists, stop and check with the instructor before switching. Otherwise, run `git status -sb` again and look for `## main`.
 
-## check `secrets` แดง
+</details>
 
-gitleaks สแกน **ทุก commit ใน PR** ไม่ใช่แค่ไฟล์ล่าสุด แก้ไฟล์แล้ว commit ใหม่ check ก็ยังแดง เพราะค่านั้นยังอยู่ใน commit ก่อนหน้า
+Once you’re on `main`, keep this window open as Terminal A and [start the website](../README.md#step-1-open-the-website).
 
-1. ดูใน log ของ check ว่าเจอที่ไฟล์ไหน บรรทัดไหน
-2. **ถ้าเป็น key จริง: เปลี่ยน key ทิ้งก่อน** (ที่ Google AI Studio, Neon ฯลฯ) ถือว่าหลุดแล้ว
-3. ถ้าเป็นค่าปลอมใน test: เปลี่ยนเป็นค่าที่ดูออกว่าปลอม เช่น `'x'.repeat(32)`
-4. เขียน branch ใหม่ให้ค่านั้นหายจากทุก commit (PR ยังไม่ merge เท่านั้น):
+## Save a milestone
+
+Work on `main` in your own copy. Use Terminal C at the project root. **Before your first commit**, set the author shown on your saved changes. Replace both placeholders first. Use your GitHub username and the complete private `noreply` address from [GitHub email settings](https://github.com/settings/emails) under **Keep my email addresses private**. These settings apply only to this repository.
 
 ```bash
-git fetch origin
-git reset --soft origin/main     # รวมงานทั้ง branch กลับมาเป็นไฟล์ที่ยังไม่ commit
-git commit -m "step N: ..."      # commit เดียว ไม่มีค่าเก่าแล้ว
-git push --force-with-lease
+git config user.name "YOUR-USERNAME"
+git config user.email "YOUR-GITHUB-NOREPLY-ADDRESS"
 ```
 
-ถ้า merge เข้า `main` ไปแล้ว ข้อ 2 สำคัญที่สุด แล้วบอกพี่
-
-## รับของใหม่จาก starter
-
-repo ของเราสร้างจาก template จึงไม่ผูกกับ starter ถ้าพี่ประกาศว่าแก้ starter:
-
-- **แก้ docs:** ไม่ต้องทำอะไร อ่านฉบับล่าสุดที่ repo starter ได้เลย
-- **แก้โค้ด:** พี่จะแปะ diff สั้น ๆ ในประกาศ ให้แก้ตามใน branch ใหม่แล้วเปิด PR ตามปกติ
-
-ถ้าอยากดึงทั้งไฟล์จาก starter (เช่น `docker-compose.yml`):
+For every milestone, list your changed files.
 
 ```bash
-git remote add upstream https://github.com/Aphrodicez/champ-calendar-starter.git   # ครั้งแรกครั้งเดียว
-git fetch upstream
-git switch -c sync-starter
-git checkout upstream/main -- docker-compose.yml     # เอาเฉพาะไฟล์ที่ต้องการ
-git commit -m "sync docker-compose.yml from starter"
+git status --short
 ```
 
-> ใครใช้ `gh`: หลังเพิ่ม `upstream` ให้รัน `gh repo set-default <ชื่อเรา>/<ชื่อ repo>` หนึ่งครั้ง ไม่อย่างนั้น `gh pr create` อาจไปเปิด PR ที่ starter
+For A, select the header component you edited. This is called staging. For later milestones, repeat `git add` with each changed path from the list, including new files and migrations. Then review your selection.
 
-> ห้ามใช้ `git merge upstream/main` ตรง ๆ: ประวัติของสอง repo ไม่ต่อกัน git จะถือว่าทุกไฟล์ชนกัน
+```bash
+git add apps/ui/src/components/Navbar.tsx
+git diff --cached
+```
+
+Press <kbd>Q</kbd> to close the diff if it fills your terminal.
+
+> [!WARNING]
+> Review the selected changes before committing. Never include `.env`, passwords or personal information. To unstage a file, run `git restore --staged -- PATH` with its actual path. Your edits stay on your computer.
+
+Save the changes and send them to GitHub. Change the message to describe your milestone.
+
+```bash
+git commit -m "A: Personalize the calendar header"
+git push origin main
+```
+
+On GitHub choose the `main` branch and look for your commit message. Open **Actions → CI** and select the run with that message. A green check means the automated checks passed. If a check fails, open the first failing step, fix the problem and repeat the save steps.
+
+Continue to the [next milestone](assignment.md) independently. After E, follow the [final submission checklist](submission.md) or try the [recommended deployment bonus](assignment.md#f), [optional bonus](assignment.md#g) or [AI integration bonus](assignment.md#h) first.
