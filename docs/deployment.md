@@ -22,8 +22,9 @@ The private prompts in F2 and F6 use Bash. Start at the project root in **Termin
 
 - **Windows** — Use Git Bash as before.
 - **Mac** — Type `bash` and press Return once. Keep this window open through F6. If you open a new Terminal window, run `bash` again before using the prompts.
+- **Linux** — Open Terminal with Bash. If you use a different shell, type `bash` first.
 
-1. Create a new project on Neon Free. Choose a region close to where your API will run.
+1. Sign in to [Neon](https://neon.com/) and create a new project on the free plan. Choose a region close to where your API will run.
 2. Open **Connect** and select your new database. Turn connection pooling **off** and copy the **direct** connection string. Keep all the SSL settings in the URL.
 3. In C, run the entire block below. At the prompt, paste the direct string and press Enter. The input stays hidden.
 
@@ -44,7 +45,7 @@ The parentheses keep the cloud setting in this command only. Your local .env sta
 
 ## F3. Give the website a public address
 
-In Vercel, choose **Add New → Project** and import your GitHub repository. Give it a unique website name, set **Root Directory** to `apps/ui` and select **Next.js**. Leave the default build settings and deploy.
+Sign in to [Vercel](https://vercel.com/) with your GitHub account. Choose **Add New → Project** and import your own calendar repository. If asked for repository access, select the calendar repository. Give it a unique website name, set **Root Directory** to `apps/ui` and select **Next.js**. Leave the default build settings and deploy. Check that the deployment shows your latest `main` commit before continuing.
 
 Open the production homepage and copy its address, including `https://` and excluding the final slash. The homepage should load. The calendar will connect after F5.
 

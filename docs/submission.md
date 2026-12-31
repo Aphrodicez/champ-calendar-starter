@@ -15,11 +15,11 @@ Submit **one Google Form** after E or after your chosen bonuses. We recommend th
 
 | Form field | Required? | What to enter |
 | --- | --- | --- |
-| GitHub repository | Yes | Open your project on GitHub and copy its address. |
+| GitHub repository | Yes | Open your own project on GitHub. Select `main`, check your latest commit and copy the repository address, such as `https://github.com/YOUR-NAME/champ-calendar`. |
 | Live website | Optional | For the **deployment bonus**, paste the public website URL ending in `/agenda`. Check it in a private window first. Otherwise, leave this field blank. |
 | Developer reflection | Yes | Answer the final question directly in the form. An idea alone is enough. |
 
-Make sure the course reviewer can open your repository. A `localhost` address only works on your computer.
+Make sure the course reviewer can open your repository. For a private repository, ask the instructor which GitHub account to invite. If your default branch is still `mini`, select `main` and copy the address ending in `/tree/main` so the reviewer sees your work. A `localhost` address only works on your computer.
 
 ## 3. Final question — Think like a developer
 
@@ -34,8 +34,6 @@ No implementation, bonus or separate reflection file is required for this answer
 
 ## 4. Send the form
 
-**[Google Form for final submission](https://forms.gle/REPLACE_WITH_FORM_ID)**
-
-This link is a placeholder. If it is still here when you finish, check the course announcements in Discord for the live form.
+**Open the final Google Form from the course announcements in Discord.** If you cannot find the link or access the form, ask the instructor in the course forum. Pushing to GitHub saves your work. You still need to send the form.
 
 Paste your repository URL and, if applicable, your live website URL. Answer the final question, then select **Submit** and wait for the confirmation screen.

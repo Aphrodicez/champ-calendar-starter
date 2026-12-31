@@ -9,7 +9,7 @@ Start with [the README](../README.md). Work through A to E in order. After each 
 <a id="a"></a>
 ## A. See how the starter works
 
-Use [Git Bash on Windows or Terminal on Mac](../README.md#choose-your-terminal). Open each window at the project root, where `ls` shows `README.md` and `apps`. The letters below are labels for your windows.
+Use [your terminal](../README.md#choose-your-terminal). Open each window at the project root, where `ls` shows `README.md` and `apps`. The letters below are labels for your windows. A milestone is a group of steps you save together.
 
 | Window | Open in | What to do |
 | --- | --- | --- |
@@ -28,11 +28,17 @@ Follow the [startup commands](../README.md) once. Leave Terminal A running in ap
 
 Leave A running. Open a second window at the project root and call it **Terminal C**. Run `git status -sb` and `git remote -v`. Check that you are on `main` in [your own copy](git-workflow.md#get-your-copy) before editing.
 
-Open [Navbar.tsx](../apps/ui/src/components/Navbar.tsx). Find the visible text `ChAMP Calendar` inside `<Link>`. Change it to `My calendar`. Keep the icon and link. Save, then refresh the page and check the header.
+In VS Code, expand **apps → ui → src → components** and open [Navbar.tsx](../apps/ui/src/components/Navbar.tsx). Find the visible text `ChAMP Calendar` inside `<Link>`. Change only those words to `My calendar`. Keep the icon, link and browser tab title. Save with Ctrl+S (Mac: Command+S), then refresh the page and check the header.
 
 ### Step 3. Start the database and API
 
-Install Docker Desktop for [Windows](https://docs.docker.com/desktop/setup/install/windows-install/) or [Mac](https://docs.docker.com/desktop/setup/install/mac-install/). On Mac, check **Apple menu → About This Mac** to choose the Apple silicon or Intel download. Open Docker Desktop and wait for it to start.
+The API is the program that answers requests from the website. It needs a database to save information. Docker runs that database. Check the system requirements in your installation guide before downloading.
+
+- **Windows** — Follow [Docker Desktop for Windows](https://docs.docker.com/desktop/setup/install/windows-install/) using the WSL 2 option. WSL 2 lets Windows run Linux tools and needs virtualization enabled. Restart if prompted. Return to Git Bash for the project commands. If a school computer blocks installation, ask the instructor for a machine that supports Docker.
+- **Mac** — Check **Apple menu → About This Mac** to choose the Apple silicon or Intel [Docker Desktop installer](https://docs.docker.com/desktop/setup/install/mac-install/).
+- **Linux** — Use [Docker Desktop for Linux](https://docs.docker.com/desktop/setup/install/linux/) or [Docker Engine](https://docs.docker.com/engine/install/) with the Compose plugin. Check that your account can run `docker info` and `docker compose version`.
+
+If using Docker Desktop, open it and wait for the engine to start. If you restarted the computer, reopen A with the [restart instructions](troubleshooting.md#return-to-work) and open C at the project root.
 
 In **Terminal C**, run the setup check. Once you see `Ready for ChAMP Calendar`, run the second line. It copies the settings only if the file is missing.
 
@@ -41,14 +47,16 @@ bash scripts/check-setup.sh
 test -f .env || cp .env.example .env
 ```
 
-Open `.env` in your editor. Verify DATABASE_URL points to your local training database and uses the same port as DB_PORT, normally 5433. Keep .env private. If you used an earlier starter with this database, check the [migration note](troubleshooting.md) before continuing. Stop if you are unsure which database you are using.
+In VS Code find `.env` next to `.env.example` at the project root. The copy command usually prints nothing. This file contains local settings. On a fresh install keep the defaults. Look for `DB_PORT=5433`, `localhost:5433/champ` in `DATABASE_URL`, `PORT=3001` and `WEB_URL=http://localhost:3000`. Leave the signing key line commented out. Never share `.env`. If you used an earlier starter with this database, check [troubleshooting](troubleshooting.md) before continuing. Stop if you are unsure which database you are using.
+
+In C, start the database. Wait for it to be healthy before running the second line. The first download can take several minutes.
 
 ```bash
 docker compose up -d --wait
 (cd apps/api && npm ci && npm run db:deploy && npm run db:seed)
 ```
 
-Docker runs only PostgreSQL. The second command installs the API packages, applies existing migrations and adds [practice data](../apps/api/prisma/seed.ts).
+The second line installs the API packages, applies existing migrations (creates tables) and runs the [seed](../apps/api/prisma/seed.ts) (adds example notes and two practice accounts). The `&&` means each command waits for the previous one to succeed.
 
 Open a third window at the project root and call it **Terminal B**. Run these commands and leave it open.
 
@@ -58,7 +66,7 @@ export JWT_SECRET="$(openssl rand -hex 32)"
 npm run start:dev
 ```
 
-Generate a fresh key when opening a new B shell and sign in again. Restart the affected process after changing packages or settings. Never start duplicate servers.
+The `export` line gives this window a random key the API uses to sign login sessions. It should print nothing. Generate a fresh key when opening a new B window and sign in again. Restart the affected process after changing packages or settings. Never start duplicate servers.
 
 Check [health](http://localhost:3001/health) for `{"status":"ok"}` and [Notes](http://localhost:3000/notes) for three example notes on a fresh install. Running the seed again keeps existing notes in their original language. Health checks only the API. Notes also checks the database. Skip cloud setup.
 
@@ -67,6 +75,8 @@ Check [health](http://localhost:3001/health) for `{"status":"ok"}` and [Notes](h
 Swagger UI is an interactive guide to the running API. It reads the [OpenAPI description](http://localhost:3001/docs-json) generated by Nest. Each row combines an HTTP method (what to do) with a path (which resource to use). **Execute sends a real request**. Use your local training database and fictional data.
 
 #### Mini tutorial · 5 minutes
+
+Use the buttons in the browser for this exercise. A request body is the data you send. The response body is the data that comes back. Both can use JSON, a text format where names and text values have double quotes. In `{"title":5}`, the value is a number.
 
 1. Leave the API running in B. Open [Swagger UI](http://localhost:3001/docs) in a private browser window. Use the API port, not the website port. If you changed `PORT`, substitute it here.
 2. Expand **GET /health** → **Try it out** → **Execute**. Under **Server response**, find the status code `200` and the body `{"status":"ok"}`. The examples in **Responses** describe possible results. **Server response** is what actually happened.
@@ -81,7 +91,7 @@ Swagger UI is an interactive guide to the running API. It reads the [OpenAPI des
 
 Compare [the raw response](http://localhost:3001/notes) with the website. Trace a single title through the [page](../apps/ui/src/app/notes/page.tsx), [request helper](../apps/ui/src/lib/api.ts), [controller](../apps/api/src/notes/notes.controller.ts), [service](../apps/api/src/notes/notes.service.ts) and [Note model](../apps/api/prisma/schema.prisma). Follow the names first. Leave writing tests for E.
 
-In C, run the supplied checks.
+In C, run the supplied checks. Leave A and B running. The first and third lines run tests. The middle line downloads Chromium, the browser Playwright controls. On Linux use `(cd apps/ui && npx playwright install --with-deps chromium)` for that line if system libraries are missing.
 
 ```bash
 (cd apps/api && npm test)
@@ -89,16 +99,20 @@ In C, run the supplied checks.
 (cd apps/ui && npm test && npx playwright test)
 ```
 
+Look for passing test summaries and no failed tests. If one fails, check the first error against [troubleshooting](troubleshooting.md). The extra note you created in Swagger should still be there.
+
 **Check A.** Can you see the updated header and the Notes page? Which program sends GET /notes and which file queries the database? [Save A](git-workflow.md#save-a-milestone).
 
 <a id="b"></a>
 ## B. Store and manage appointments
 
+From here you write code. Each step describes the behavior to build and how to check it. If you are new to programming, start with the [glossary](../GLOSSARY.md) and [coding rules](../GUIDELINE.md). Work through one request at a time. If you cannot yet read a function, object or array, pause for the [JavaScript basics](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting) and [TypeScript introduction](https://www.typescriptlang.org/docs/handbook/typescript-from-scratch.html).
+
 ### Step 5. Give each event an owner
 
 Open [schema.prisma](../apps/api/prisma/schema.prisma). Leave User and Note in place. Add Event with an automatically generated integer id, title (String), startAt and endAt (DateTime), allDay (Boolean, default false), optional location (String?) and userId (Int). Link userId to User.id and add the reverse list of events to User. One user can own many events.
 
-In C, generate your migration.
+In the existing models, compare how `Note.id` and `Note.body` mark an automatic ID and an optional field. A foreign key links a row in one table to a row in another. Here it links each event to its owner. Save the schema, then in C generate your migration.
 
 ```bash
 (cd apps/api && npm run db:migrate -- --name add_events)
@@ -110,9 +124,13 @@ Check the new [migration](../apps/api/prisma/migrations) for the table and forei
 
 First try [practice](http://localhost:3000/practice) in development. Log out if needed and click **Who am I?** Expect 401. Sign in with `a@example.com` and the word `demo` repeated three times without spaces. Use the same practice password for `b@example.com`. Refresh and check again. You should see A with status 200. See the [working example](../apps/ui/e2e/practice.spec.ts).
 
-Follow [Notes](../apps/api/src/notes). Create the controller, service and input classes (DTOs) in [events](../apps/api/src/events). Register the controller and service in EventsModule, then import it in [AppModule](../apps/api/src/app.module.ts). Follow [the me endpoint](../apps/api/src/auth/auth.controller.ts) for AuthGuard and CurrentUser. Pass the verified user ID to the service. Reject userId in the request body.
+Use [Notes](../apps/api/src/notes) as a pattern. Trace how the files fit together before creating your own.
 
-Implement POST /events. Open the event controls in practice and send this example when the route is ready.
+1. In [events](../apps/api/src/events), create the controller, service and input classes (DTOs). Match the file naming style in Notes. Relative imports in the API end in `.js` even though you edit `.ts` files.
+2. Register the controller and service in EventsModule, then import it in [AppModule](../apps/api/src/app.module.ts). See [AuthModule](../apps/api/src/auth/auth.module.ts) for where AuthGuard comes from.
+3. Follow [the me endpoint](../apps/api/src/auth/auth.controller.ts) for AuthGuard and CurrentUser. Pass the verified user ID to the service. Reject userId in the request body.
+
+Implement POST /events. A 404 is expected until you add this route. When ready, expand **Steps 6–9 · Try real events** in practice, select **Timed appointment** and click **POST**. The page sends this example for you.
 
 ```json
 {"title":"Math tutoring","startAt":"2026-12-21T02:00:00.000Z","endAt":"2026-12-21T03:00:00.000Z","location":"201"}
@@ -122,13 +140,13 @@ Validate a nonblank trimmed title and ISO UTC timestamps ending in Z with class-
 
 ### Step 7. Read your own list
 
-Add GET /events. Use the verified ID in the Prisma query and sort by startAt ascending. In practice, A should get 200 and see the event. Open B in a private window. A fresh account should see an empty array. Keep server-side date filters optional. The grid can use the full list.
+Add GET /events. Use the verified ID in the Prisma query and sort by startAt ascending (earliest first). In practice, click **GET** as account A. Expect 200 and the saved event. Keep this tab open. Open [practice](http://localhost:3000/practice) in a private window and sign in as account B. Click **GET**. A fresh account should see an empty list `[]`. Keep server-side date filters optional. The grid can use the full list.
 
 ### Step 8. Edit and delete
 
 Add PATCH and DELETE at /events/:id. Validate a positive integer ID and the PATCH body using DTOs. In the service, return 404 EVENT_NOT_FOUND for a missing record or 403 FORBIDDEN for another owner. Combine partial edits with stored values before validating the range.
 
-Try POST, GET, PATCH, GET, DELETE and GET in practice. The room changes to 302 and the final list excludes that event. PATCH returns 200 and DELETE returns 204 with no body. The practice page targets only the ID just created there. Delete the sample before choosing another one.
+In account A’s practice tab, try POST, GET, PATCH, GET, DELETE and GET. If POST is disabled, continue with GET using the sample from step 6. The room changes to 302 and the final list excludes that event. PATCH returns 200 and DELETE returns 204 with no body. Practice remembers only the ID created in this tab until refresh or logout. If you lost the ID, create a fresh sample. Delete the sample before choosing another one.
 
 ### Step 9. Check event ranges in the API
 
@@ -146,6 +164,8 @@ In [/practice](http://localhost:3000/practice), open **Try real events** and cho
 
 <a id="c"></a>
 ## C. Build the calendar and agenda
+
+Build both layouts on `/agenda`. The homepage already shows the supplied grid. Before starting, see [React’s introduction to components](https://react.dev/learn) if this is your first time building a page. To test widths in Chrome, right-click the page, choose **Inspect**, click the phone/tablet icon and choose **Responsive**. Enter `375` in the width box for mobile and `1280` for desktop.
 
 ### Step 10. Draw two appointments on mobile
 
@@ -192,14 +212,18 @@ On POST /backend/auth/logout returning 204 or on session expiry, clear both user
 
 ### Step 18. Prove ownership
 
-Use [separate sessions](../apps/ui/e2e/auth.spec.ts). Have A create an event. Check that B cannot list it. Send PATCH and DELETE directly as B using the request fixture in step 19. Both should return 403. Verify A still sees the original entry. An unauthenticated request should return 401.
+Use a normal browser window for account A and a private window for account B. Have A create an event with a distinctive title. Sign in as B and confirm that title is absent. Refresh A and confirm the event is still there. Sign out of B and click **Who am I?** in practice in that private window. Expect 401.
 
-**Check D.** Confirm B cannot change A’s event. Why must the service check ownership even if the Delete button is hidden? [Save D](git-workflow.md#save-a-milestone).
+This checks what users see. In step 19 you will also send PATCH and DELETE directly as B to prove the API refuses both with 403. See the [separate session example](../apps/ui/e2e/auth.spec.ts).
+
+**Check D.** Can each account see only its own events? Why must the service check ownership even if the Delete button is hidden? [Save D](git-workflow.md#save-a-milestone).
 
 <a id="e"></a>
 ## E. Test and demonstrate
 
 ### Step 19. Add five checks of your own
+
+A unit test calls one piece of code and checks its result. A Playwright test can drive a browser or send requests to a running server. Start beside the examples below. Use `.spec.ts` in the API, `.test.ts` for UI unit tests and `.spec.ts` in `apps/ui/e2e` for Playwright. Give each case a name that describes the expected result.
 
 1. [API unit test](../apps/api/src/notes/notes.service.spec.ts) for a partial edit that creates an invalid range.
 2. API unit test for a non-owner edit. Confirm the database update never runs.
@@ -207,17 +231,22 @@ Use [separate sessions](../apps/ui/e2e/auth.spec.ts). Have A create an event. Ch
 4. Playwright browser flow covering sign-in, create, refresh, edit and delete.
 5. Playwright API flow using [loginAs](../apps/ui/e2e/auth.ts) with page.request for A and request for B. Test the list and both forbidden operations from step 18, then clean up as A.
 
-Repeat the test commands from step 4. Confirm your cases ran. Use the supplied CI workflow.
+In C, leave both development servers running and run these checks. Confirm your five cases ran and the existing checks still pass. Lint checks coding rules and typecheck checks how your code uses values.
+
+```bash
+(cd apps/api && npm run lint && npm run typecheck && npm test)
+(cd apps/ui && npm run lint && npm run typecheck && npm test && npx playwright test)
+```
 
 ### Step 20. Run the production build locally
 
-Stop both development servers with Ctrl+C. Leave PostgreSQL running. In B, inside apps/api with JWT_SECRET set, run:
+This checks the packaged version of your app on your computer. Press Ctrl+C once in A and once in B. Keep those windows open and leave PostgreSQL running. In B, inside `apps/api` with JWT_SECRET still set, run
 
 ```bash
 npm run test:e2e && npm run build && npm run start:prod
 ```
 
-In A, inside apps/ui, run:
+Wait for [health](http://localhost:3001/health) to work again. Leave B running. In A, inside `apps/ui`, run
 
 ```bash
 npm run build && npm start
