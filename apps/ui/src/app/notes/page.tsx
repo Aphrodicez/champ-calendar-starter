@@ -10,10 +10,10 @@ export default async function NotesPage() {
   }
 
   return (
-    <section className="space-y-4">
+    <section className="wrap subpage space-y-8">
       <header>
-        <h1 className="text-2xl font-bold">Example notes</h1>
-        <p className="text-sm text-slate-600">Fetched from the API on the server (Server Component). Use it as a pattern.</p>
+        <h1>Example notes</h1>
+        <p className="mt-2">This Server Component loads notes from the API before the page reaches your browser.</p>
       </header>
 
       {notes === null && (
@@ -27,7 +27,7 @@ export default async function NotesPage() {
       {notes && notes.length > 0 && (
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {notes.map((note) => (
-            <li key={note.id} className="rounded-lg border border-slate-200 bg-white p-4">
+            <li key={note.id} className="rounded-xl p-6">
               <h2 className="font-semibold">{note.title}</h2>
               {note.body && <p className="mt-1 text-sm text-slate-600">{note.body}</p>}
             </li>

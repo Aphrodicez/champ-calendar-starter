@@ -4,13 +4,13 @@ export function Field({ label, ...props }: ComponentProps<'input'> & { label: st
   return (
     <label className="block text-sm font-medium">
       {label}
-      <input {...props} className="mt-1 block min-w-0 w-full rounded-lg border border-slate-300 bg-white p-3 focus:outline-teal-700" />
+      <input {...props} className="mt-1 block min-w-0 w-full rounded-lg border border-slate-300 bg-white p-3 focus:outline-blue-600" />
     </label>
   );
 }
 
 export function Button(props: ComponentProps<'button'>) {
-  return <button type="button" {...props} className="cursor-pointer rounded-lg bg-teal-800 px-5 py-3 font-medium text-white hover:bg-teal-900 disabled:opacity-50" />;
+  return <button type="button" {...props} className="primary" />;
 }
 
 export function Loading() {

@@ -44,21 +44,21 @@ export function Practice() {
   }
 
   return (
-    <section className="space-y-5">
-      <h1 className="text-3xl font-bold">Try the local API</h1>
+    <section className="wrap subpage space-y-5">
+      <h1>Try the local API</h1>
       <p>Use only the practice accounts in the guide. Compare “Who am I?” before and after logging in.</p>
-      <div className="grid items-start gap-5 md:grid-cols-[1fr_2fr]">
+      <div className="grid items-start gap-8 md:grid-cols-[minmax(280px,1fr)_2fr]">
         <LoginForm pending={pending} onLogin={(email, password) => send('POST', '/auth/login', { email, password })} />
         <div className="min-w-0 space-y-4">
           <fieldset disabled={pending} className="flex flex-wrap gap-2">
             <Button onClick={() => send('GET', '/auth/me')}>Who am I?</Button>
             <Button onClick={() => send('POST', '/auth/logout')}>Log out</Button>
           </fieldset>
-          <pre role="status" className="max-h-80 overflow-auto rounded-xl bg-slate-900 p-4 text-sm whitespace-pre-wrap text-teal-100">{result || 'Results appear here'}</pre>
+          <pre role="status" className="max-h-80 overflow-auto rounded-xl bg-slate-900 p-4 text-sm whitespace-pre-wrap text-blue-100">{result || 'Results appear here'}</pre>
           <details>
             <summary className="cursor-pointer font-semibold">Steps 6–8 · Try real events</summary>
             <p className="my-3">Once your routes exist, POST saves the sample in the practice database. GET lists events. PATCH changes the room to 302. DELETE removes only the event just created on this page.</p>
-            <pre className="overflow-auto rounded-lg bg-white p-3 text-sm">{JSON.stringify(sample, null, 2)}</pre>
+            <pre className="overflow-auto rounded-lg bg-blue-50 p-3 text-sm">{JSON.stringify(sample, null, 2)}</pre>
             <fieldset disabled={pending} className="mt-3 flex flex-wrap gap-2">
               <Button disabled={createdId !== null} onClick={() => send('POST', '/events', sample)}>POST</Button>
               <Button onClick={() => send('GET', '/events')}>GET</Button>
