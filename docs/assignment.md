@@ -2,7 +2,13 @@
 
 Start with [the README](../README.md). Work through A to E in order. After each milestone, [save your work on GitHub](git-workflow.md#save-a-milestone). Submit once through the [Google Form](submission.md) after E or after any optional bonuses. Use the course Discord forum whenever you need help.
 
-[A. Setup](#a) / [B. Database and API](#b) / [C. Calendar and agenda](#c) / [D. Accounts](#d) / [E. Tests and demo](#e)
+| Required milestone | Steps | How you know it works |
+| --- | --- | --- |
+| [A. Setup](#a) | 1–4 | You can change the header and create a note in Swagger. |
+| [B. Database and API](#b) | 5–9 | You can save, list, change and delete your own appointments. |
+| [C. Calendar and agenda](#c) | 10–16 | The same appointment appears on the correct dates on desktop and mobile. |
+| [D. Accounts](#d) | 17–18 | Signing in as someone else shows only their appointments. |
+| [E. Tests and demo](#e) | 19–20 | Your five new tests pass and the production build runs locally. |
 
 **Recommended bonus — [F. Deployment](#f)** · [G. Optional bonus](#g) · [H. AI integration bonus](#h)
 
@@ -28,7 +34,9 @@ Follow the [startup commands](../README.md) once. Leave Terminal A running in ap
 
 Leave A running. Open a second window at the project root and call it **Terminal C**. Run `git status -sb` and `git remote -v`. Check that you are on `main` in [your own copy](git-workflow.md#get-your-copy) before editing.
 
-In VS Code, expand **apps → ui → src → components** and open [Navbar.tsx](../apps/ui/src/components/Navbar.tsx). Find the visible text `ChAMP Calendar` inside `<Link>`. Change only those words to `My calendar`. Keep the icon, link and browser tab title. Save with Ctrl+S (Mac: Command+S), then refresh the page and check the header.
+1. In VS Code, expand **apps → ui → src → components** and open [Navbar.tsx](../apps/ui/src/components/Navbar.tsx).
+2. Find `ChAMP Calendar` inside `<Link>`. Change only those words to `My calendar`. Keep the icon, link and browser tab title.
+3. Save with <kbd>Ctrl</kbd> + <kbd>S</kbd> on Windows or Linux, or <kbd>Command</kbd> + <kbd>S</kbd> on Mac. Refresh the page and check the header.
 
 ### Step 3. Start the database and API
 
@@ -47,7 +55,17 @@ bash scripts/check-setup.sh
 test -f .env || cp .env.example .env
 ```
 
-In VS Code find `.env` next to `.env.example` at the project root. The copy command usually prints nothing. This file contains local settings. On a fresh install keep the defaults. Look for `DB_PORT=5433`, `localhost:5433/champ` in `DATABASE_URL`, `PORT=3001` and `WEB_URL=http://localhost:3000`. Leave the signing key line commented out. Never share `.env`. If you used an earlier starter with this database, check [troubleshooting](troubleshooting.md) before continuing. Stop if you are unsure which database you are using.
+In VS Code find `.env` next to `.env.example` at the project root. The copy command usually prints nothing. On a fresh install, keep these defaults and leave the signing key line commented out.
+
+| Setting | What to look for |
+| --- | --- |
+| `DB_PORT` | `5433` |
+| `DATABASE_URL` | Ends with `localhost:5433/champ` |
+| `PORT` | `3001` |
+| `WEB_URL` | `http://localhost:3000` |
+
+> [!CAUTION]
+> The next commands change the database named in `DATABASE_URL`. If you used an earlier starter or don’t recognize the database, stop and check [troubleshooting](troubleshooting.md) first. Keep `.env` private.
 
 In C, start the database. Wait for it to be healthy before running the second line. The first download can take several minutes.
 
@@ -259,7 +277,8 @@ Open [the local agenda](http://localhost:3000/agenda), sign in and create an eve
 <a id="f"></a>
 ## F. Deployment bonus
 
-> **Recommended if you try one bonus.** Put the whole calendar online. You will connect the website, API and database, then prove the app works with your computer switched off.
+> [!TIP]
+> **If you try one bonus, choose deployment.** Connect your website, API and database online, then check that the calendar still works with your computer switched off.
 
 **[Start the deployment walkthrough →](deployment.md)** Deploy the website and API as two Vercel projects and use Neon for PostgreSQL. Skip this bonus if you cannot access the free plans.
 

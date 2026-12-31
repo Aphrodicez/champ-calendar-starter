@@ -46,6 +46,20 @@ You can skip reinstalling packages and seeding data when simply restarting. If a
 | Playwright cannot launch | Run `(cd apps/ui && npx playwright install chromium)` in C. Keep API and PostgreSQL running. The tests use port 3100 to simulate API failure. |
 | Config changes have no effect | Stop the affected process with Ctrl+C and restart it after package or environment changes. If the API port changes, export API_URL in A too. |
 
-For help, post in the course Discord forum with the step, command, expected result and first error. Remove personal information, passwords and cookies. Never send .env.
+## Ask for help
+
+Copy this template into the course Discord forum and fill in each line. Include only the first relevant error.
+
+```text
+Step number and operating system:
+Terminal (A, B or C) and project folder:
+Command or button I tried:
+What I expected:
+What happened instead:
+First error message:
+```
+
+> [!WARNING]
+> Remove personal details, passwords, tokens, cookies and database URLs before posting. Check screenshots too. Never send your `.env` file.
 
 [Back to the steps](assignment.md)

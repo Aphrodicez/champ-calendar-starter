@@ -9,7 +9,8 @@ Build a private calendar with a desktop month view and a mobile agenda. Sign in,
 3. **Recommended after E — [Deployment bonus](docs/deployment.md).** Put your calendar online and check that a room change survives a refresh on another device. You can also choose an [optional bonus](docs/assignment.md#g) or an [AI integration bonus](docs/assignment.md#h). All three are independent and optional.
 4. **[Submit once via Google Forms](docs/submission.md)** after E or your bonuses. Include your repository URL and a feature idea. A live website is optional.
 
-**Need help?** Ask in the course Discord forum. Include your step number, what you expected and the first error. Remove passwords and personal details. You can move on without waiting for approval.
+> [!TIP]
+> Coming back after a break? [Restart the website and API](docs/troubleshooting.md#return-to-work). If you get stuck, use the [Discord help template](docs/troubleshooting.md#ask-for-help). You can continue without waiting for approval.
 
 ## Prerequisites and downloads
 
@@ -55,15 +56,27 @@ npm ci
 npm run dev
 ```
 
-These commands enter the website folder, install its packages and start the website. Wait for the local address to appear. **Leave A running.** The last command stays busy serving the site. You can stop it later with Ctrl+C.
+These commands enter the website folder, install its packages and start the website. Wait for the local address to appear.
+
+> [!NOTE]
+> **Leave Terminal A running.** The last command stays busy serving the website, so you won’t see a new prompt. You’ll open a second window in step 2. To stop the website later, press <kbd>Ctrl</kbd> + <kbd>C</kbd>.
 
 Open [localhost:3000](http://localhost:3000) in a browser on this computer. `localhost` means this computer and `3000` is the website’s port. The current Bangkok month should appear with today in orange. Try the arrows and **Today**. The website (UI) works on its own.
 
-**Development tools** — After starting the API and database in step 3, open [Example notes](http://localhost:3000/notes) and [API practice](http://localhost:3000/practice) directly. These pages are intentionally absent from calendar navigation. Practice requires development mode.
-
-In [Step 4](docs/assignment.md#step-4-try-swagger-and-follow-one-note), open [Swagger UI](http://localhost:3001/docs) to try real API requests, read validation errors and see how sign-in works. Swagger comes with the API installation.
-
 **[Continue to step 2](docs/assignment.md#step-2)** to personalize the header on this page.
+
+<details>
+<summary>Development links for steps 3 and 4</summary>
+
+After starting the API and database, open these links directly. They don’t appear in the calendar navigation.
+
+| Open | What to try |
+| --- | --- |
+| [Example notes](http://localhost:3000/notes) | Check that the website can read the database. |
+| [API practice](http://localhost:3000/practice) | Sign in with a practice account in development mode. |
+| [Swagger UI](http://localhost:3001/docs) | Follow the [step 4 tutorial](docs/assignment.md#step-4-try-swagger-and-follow-one-note) to send requests and read responses. Swagger comes with the API. |
+
+</details>
 
 ## What happens when you save?
 

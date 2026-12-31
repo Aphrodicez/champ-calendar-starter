@@ -24,16 +24,26 @@ git status -sb
 git remote -v
 ```
 
-Look for your username and repository in both `origin` lines. This is where Git will send your work. If you see the course owner instead, stop and make your own copy above. Keep any previous work.
+> [!IMPORTANT]
+> Look for **your username and repository** in both `origin` lines. This is where Git will send your work. If you see the course owner instead, keep any previous work and [make your own copy](#get-your-copy) before continuing.
 
-The first line of the status shows your branch (the version you’re working on). **If it starts with `## main`, you're ready.** If your own fresh copy starts on `mini`, run these two commands once in that copy. They create and publish your working branch for the course checks.
+The first line of the status shows your branch (the version you’re working on). If it starts with `## main`, you're ready to [start the website](../README.md#step-1-open-the-website).
+
+<details>
+<summary>My fresh copy starts with <code>## mini</code></summary>
+
+Run these two commands once in your own fresh copy. They create and publish your working branch for the course checks.
 
 ```bash
 git switch -c main
 git push -u origin main
 ```
 
-If Git says `main` already exists, stop and check with the instructor before switching. Keep this window open as Terminal A and [start the website](../README.md#step-1-open-the-website).
+If Git says `main` already exists, stop and check with the instructor before switching. Otherwise, run `git status -sb` again and look for `## main`.
+
+</details>
+
+Once you’re on `main`, keep this window open as Terminal A and [start the website](../README.md#step-1-open-the-website).
 
 ## Save a milestone
 
@@ -57,7 +67,10 @@ git add apps/ui/src/components/Navbar.tsx
 git diff --cached
 ```
 
-Press `q` to close the diff. Make sure it contains only your intended changes. Never include .env, passwords or personal information. If you staged a file by mistake, use `git restore --staged -- PATH` with its actual path. Your edits stay on your computer.
+Press <kbd>Q</kbd> to close the diff if it fills your terminal.
+
+> [!WARNING]
+> Review the selected changes before committing. Never include `.env`, passwords or personal information. To unstage a file, run `git restore --staged -- PATH` with its actual path. Your edits stay on your computer.
 
 Save the changes and send them to GitHub. Change the message to describe your milestone.
 

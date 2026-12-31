@@ -21,6 +21,7 @@ Submit **one Google Form** after E or after your chosen bonuses. We recommend th
 
 Make sure the course reviewer can open your repository. For a private repository, ask the instructor which GitHub account to invite. If your default branch is still `mini`, select `main` and copy the address ending in `/tree/main` so the reviewer sees your work. A `localhost` address only works on your computer.
 
+<a id="developer-question"></a>
 ## 3. Final question — Think like a developer
 
 **As a developer, what feature would you add to this application to make it more useful?**
@@ -34,6 +35,9 @@ No implementation, bonus or separate reflection file is required for this answer
 
 ## 4. Send the form
 
-**Open the final Google Form from the course announcements in Discord.** If you cannot find the link or access the form, ask the instructor in the course forum. Pushing to GitHub saves your work. You still need to send the form.
+> [!IMPORTANT]
+> **Pushing to GitHub saves your work. You still need to submit the Google Form once.** Open the form from the course announcements in Discord. If the link is missing or you can’t access it, ask the instructor in the course forum.
 
-Paste your repository URL and, if applicable, your live website URL. Answer the final question, then select **Submit** and wait for the confirmation screen.
+1. Paste your repository URL. Add the live website URL if you completed the deployment bonus.
+2. Answer the [developer question](#developer-question) directly in the form.
+3. Select **Submit** and wait for the confirmation screen.

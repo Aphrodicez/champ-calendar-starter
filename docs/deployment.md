@@ -2,7 +2,10 @@
 
 Finish [milestone E](assignment.md#e) first. You can [submit your repository](submission.md) without doing this bonus. If you continue, the goal is to save an appointment from another device while your local servers are off.
 
-Use [Vercel Hobby](https://vercel.com/docs/plans/hobby) for your personal learning project and [Neon Free](https://neon.com/pricing) for PostgreSQL. Both plans have usage limits. Use the included domains and stay on the free plans. If you cannot use either service or see a payment prompt, skip the bonus. Use fictional data only.
+Use [Vercel Hobby](https://vercel.com/docs/plans/hobby) for your personal learning project and [Neon Free](https://neon.com/pricing) for PostgreSQL. Both plans have usage limits. Use the included domains and fictional data only.
+
+> [!NOTE]
+> **You do not need to pay for this assignment.** If either free plan is unavailable or you see a payment prompt, skip this bonus and [submit your repository](submission.md).
 
 ## F1. Plan the three pieces
 
@@ -61,7 +64,8 @@ In C, generate a fresh signing secret with `openssl rand -hex 32`. Keep the resu
 | `WEB_URL` | The HTTPS website address from F3 |
 | `JWT_SECRET` | The new random value you just generated |
 
-Keep the database URL and signing secret out of the website project, repository, form and Discord. Never prefix them with `NEXT_PUBLIC_`.
+> [!WARNING]
+> Put `DATABASE_URL` and `JWT_SECRET` in the **API project only**. Keep them out of the website project, repository, submission form and Discord. Never prefix them with `NEXT_PUBLIC_`.
 
 Deploy. Copy the API production address and open it with `/health` appended. Expect `{"status":"ok"}`. Then try `/notes`. An empty list `[]` is correct for a fresh database. Health checks the server alone. Notes also checks the database.
 
