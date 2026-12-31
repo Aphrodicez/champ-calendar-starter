@@ -8,7 +8,7 @@ type Props = {
   error?: string;
 };
 
-// In step 13 the parent supplies the login request.
+// In step 17 the parent supplies the login request.
 export function LoginForm({ onLogin, pending, error }: Props) {
   return (
     <form className="mx-auto grid max-w-sm gap-4 rounded-2xl border border-slate-200 bg-white p-6"

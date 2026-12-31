@@ -1,6 +1,5 @@
-// ใช้หลัง DTO ตรวจ ISO แล้วเท่านั้น
-const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Bangkok' });
-
-export function sameBangkokDay(start: Date, end: Date) {
-  return day.format(start) === day.format(end);
+// Use after the DTO has validated the UTC timestamp.
+export function isBangkokMidnight(date: Date): boolean {
+  // Bangkok is UTC+7, so local midnight is 17:00 on the previous UTC day.
+  return date.toISOString().endsWith('T17:00:00.000Z');
 }

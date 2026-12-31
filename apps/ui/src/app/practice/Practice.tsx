@@ -3,15 +3,22 @@
 import { useState } from 'react';
 import { Button } from '@/components/Fields';
 import { LoginForm } from '@/components/LoginForm';
+import { MonthGrid } from '@/components/MonthGrid';
+
+const samples = {
+  'Timed appointment': { startAt: '2026-12-21T02:00:00.000Z', endAt: '2026-12-21T03:00:00.000Z' },
+  'Overnight appointment': { startAt: '2027-01-31T16:00:00.000Z', endAt: '2027-01-31T18:00:00.000Z' },
+  'All day, Jan 31 to Feb 2': { startAt: '2027-01-30T17:00:00.000Z', endAt: '2027-02-02T17:00:00.000Z', allDay: true },
+};
 
 export function Practice() {
   const [pending, setPending] = useState(false);
   const [result, setResult] = useState('');
   const [createdId, setCreatedId] = useState<number | null>(null);
+  const [example, setExample] = useState(0);
   const sample = {
     title: 'Math tutoring',
-    startAt: '2026-12-21T02:00:00.000Z',
-    endAt: '2026-12-21T03:00:00.000Z',
+    ...Object.values(samples)[example],
     location: '201',
   };
 
@@ -56,18 +63,30 @@ export function Practice() {
           </fieldset>
           <pre role="status" className="max-h-80 overflow-auto rounded-xl bg-slate-900 p-4 text-sm whitespace-pre-wrap text-blue-100">{result || 'Results appear here'}</pre>
           <details>
-            <summary className="cursor-pointer font-semibold">Steps 6–8 · Try real events</summary>
+            <summary className="cursor-pointer font-semibold">Steps 6–9 · Try real events</summary>
             <p className="my-3">Once your routes exist, POST saves the sample in the practice database. GET lists events. PATCH changes the room to 302. DELETE removes only the event just created on this page.</p>
+            <label className="mb-3 block">Sample event
+              <select className="block w-full rounded-lg border p-2" disabled={pending || createdId !== null}
+                value={example} onChange={event => setExample(Number(event.target.value))}>
+                {Object.keys(samples).map((name, index) => <option key={name} value={index}>{name}</option>)}
+              </select>
+            </label>
             <pre className="overflow-auto rounded-lg bg-blue-50 p-3 text-sm">{JSON.stringify(sample, null, 2)}</pre>
             <fieldset disabled={pending} className="mt-3 flex flex-wrap gap-2">
               <Button disabled={createdId !== null} onClick={() => send('POST', '/events', sample)}>POST</Button>
               <Button onClick={() => send('GET', '/events')}>GET</Button>
               <Button disabled={createdId === null} onClick={() => send('PATCH', '/events/' + createdId, { location: '302' })}>PATCH</Button>
+              <Button disabled={createdId === null} onClick={() => send('PATCH', '/events/' + createdId, { startAt: sample.endAt })}>Try invalid range</Button>
               <Button disabled={createdId === null} onClick={() => send('DELETE', '/events/' + createdId)}>DELETE</Button>
             </fieldset>
           </details>
         </div>
       </div>
+      <details>
+        <summary className="cursor-pointer font-semibold">Step 11 · Preview the empty month grid</summary>
+        <p className="my-3">Try moving between January and February. In milestone C you will add events to these cells.</p>
+        <MonthGrid initialDay="2027-01-31" />
+      </details>
     </section>
   );
 }

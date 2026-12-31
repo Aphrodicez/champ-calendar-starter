@@ -1,5 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { formatDay, groupByDay, toLocalInput, toThaiDateKey, toUtc } from './thai-date';
+import { formatDay, groupByDay, lastDay, shiftDay, toLocalInput, toThaiDateKey, toUtc } from './thai-date';
+
+it('moves Bangkok dates across leap days and the end of the year', () => {
+  expect(shiftDay('2028-03-01', -1)).toBe('2028-02-29');
+  expect(shiftDay('2026-12-31', 1)).toBe('2027-01-01');
+  expect(() => shiftDay('2027-02-29', 1)).toThrow('INVALID_INPUT');
+});
+
+it('excludes an exact midnight end but includes the next minute', () => {
+  expect(lastDay('2027-02-02T17:00:00Z')).toBe('2027-02-02');
+  expect(lastDay('2027-02-02T17:01:00Z')).toBe('2027-02-03');
+});
 
 it('round trips a Bangkok midnight regardless of the computer timezone', () => {
   const input = '2026-01-01T00:00';

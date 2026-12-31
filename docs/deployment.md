@@ -1,4 +1,4 @@
-# Bonus F. Put your calendar online
+# F. Deployment bonus — Put your calendar online
 
 Finish [milestone E](assignment.md#e) first. You can [submit your repository](submission.md) without doing this bonus. If you continue, the goal is to save an appointment from another device while your local servers are off.
 
@@ -10,7 +10,7 @@ Push your finished code to your own GitHub repository, including the Event migra
 
 | Piece | Where it runs | What it does |
 | --- | --- | --- |
-| Website | Vercel project with root `apps/ui` | Shows the agenda and forwards browser requests from `/backend` to the API |
+| Website | Vercel project with root `apps/ui` | Shows the calendar and mobile agenda and forwards browser requests from `/backend` to the API |
 | API | Vercel project with root `apps/api` | Checks identity and appointments, then talks to PostgreSQL |
 | Database | Neon | Stores accounts and events independently of your laptop |
 
@@ -103,4 +103,4 @@ Expect **201**. If you see **409**, the email already exists. Use your previous 
 3. Open the same website on another device or in a private window. Sign in again and confirm room 302 is still there.
 4. Delete the test appointment and sign out. Check that the public website opens without a Vercel login.
 
-**Finish.** [Submit the Google Form once](submission.md). Include your GitHub repository and optionally the website address ending in `/agenda`. Keep credentials and the API address out of the form.
+**Finish.** [Submit the Google Form once](submission.md). Include your GitHub repository, developer reflection and optionally the website address ending in `/agenda`. Keep credentials and the API address out of the form.

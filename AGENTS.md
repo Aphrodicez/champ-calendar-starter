@@ -1,6 +1,6 @@
 # AGENTS.md
 
-**Assignment scope** — follow docs/assignment.md for 16 steps in five milestones A–E. Start with the UI alone. Use /practice in development for authenticated requests. Use the supplied auth module and CI. Keep Event persistence, CRUD, agenda, login state, ownership and five new tests as student exercises. Use docs/submission.md for final submission. All protected rules still apply.
+**Assignment scope** — follow docs/assignment.md for 20 steps in five milestones A–E. Start with the UI alone. Use /practice in development for authenticated requests. Use the supplied auth module and CI. Supply the monthly grid, navigation and date helpers. Keep event placement, all-day and multi-day handling, Event persistence, CRUD, agenda, login state, ownership and five new tests as student exercises. Use docs/submission.md for final submission. All protected rules still apply.
 
 This repo is a **learning project**. The person you are helping is a student who must be able to explain every line in review. Your job is to help them learn, not just to finish.
 
@@ -31,4 +31,4 @@ This repo is a **learning project**. The person you are helping is a student who
 7. Auth: `bcryptjs` cost 12; never return or log `passwordHash`; one generic login error; unique email; JWT in an `httpOnly` cookie, Guard also accepts `Authorization: Bearer`; 401 when not logged in, 403 when not the owner; always check ownership in the service.
 8. UI: write plain English text in components; map API errors to English messages; store UTC, display Bangkok time; loading skeleton, empty and error states; works at 375px and 1280px; every form field has a label.
 9. Tests: unit tests for service logic (Vitest in API); Playwright for flows, including "user B gets 403 on user A's event" via the `request` fixture.
-10. Students commit and push to `main` in their own repositories. Milestones are independent checkpoints. After E students can submit immediately or try optional bonus F in docs/deployment.md first. Submit once via Google Forms. Use Discord for support.
+10. Students commit and push to `main` in their own repositories. Milestones are independent checkpoints. After E students can submit immediately or choose independent bonuses from docs/assignment.md first. Submit once via Google Forms with a feature idea. Use Discord for support.

@@ -32,3 +32,19 @@ export function formatDay(iso: string): string {
 export function groupByDay<T extends { startAt: string }>(events: T[]) {
   return Object.groupBy(events, event => toThaiDateKey(event.startAt));
 }
+
+// Move a calendar date, including across month and year boundaries.
+export function shiftDay(day: string, days: number): string {
+  const date = new Date(day + 'T00:00:00Z');
+  if (!Number.isInteger(days) || !Number.isFinite(date.getTime()) ||
+      date.toISOString().slice(0, 10) !== day) {
+    throw new RangeError('INVALID_INPUT');
+  }
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0, 10);
+}
+
+// The last instant of [startAt, endAt) is one millisecond before endAt.
+export function lastDay(endAt: string): string {
+  return toThaiDateKey(new Date(Date.parse(endAt) - 1).toISOString());
+}

@@ -8,6 +8,7 @@ import {
   Res,
   UseGuards,
 } from '@nestjs/common';
+import { ApiCookieAuth, ApiNoContentResponse, ApiOkResponse, ApiUnauthorizedResponse } from '@nestjs/swagger';
 import type { Response } from 'express';
 import { AuthGuard, CurrentUser } from './auth.guard.js';
 import { AuthService, type PublicUser } from './auth.service.js';
@@ -23,6 +24,8 @@ export class AuthController {
   }
 
   @Post('login')
+  @ApiOkResponse({ description: 'Signed in. The browser stores the session cookie.' })
+  @ApiUnauthorizedResponse({ description: 'Invalid email or password.' })
   @HttpCode(200)
   async login(
     @Body() dto: CredentialsDto,
@@ -37,12 +40,16 @@ export class AuthController {
   }
 
   @Get('me')
+  @ApiCookieAuth()
+  @ApiOkResponse({ description: 'The signed-in user’s ID and email.' })
+  @ApiUnauthorizedResponse({ description: 'Sign in with POST /auth/login first.' })
   @UseGuards(AuthGuard)
   me(@CurrentUser() user: PublicUser) {
     return user;
   }
 
   @Post('logout')
+  @ApiNoContentResponse({ description: 'Session cookie cleared.' })
   @HttpCode(204)
   logout(@Res({ passthrough: true }) response: Response) {
     response.clearCookie('session', this.auth.cookieOptions);

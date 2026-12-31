@@ -23,10 +23,10 @@ Work on `main` in your own copy. Use Terminal C at the project root. Start by li
 git status --short
 ```
 
-For A, select the homepage file you edited. For later milestones, replace that path with your changed files, including new files and migrations.
+For A, select the header component you edited. For later milestones, replace that path with your changed files, including new files and migrations.
 
 ```bash
-git add apps/ui/src/app/page.tsx
+git add apps/ui/src/components/Navbar.tsx
 git diff --cached
 ```
 
@@ -35,10 +35,10 @@ Press `q` to close the diff. Make sure it contains only your intended changes. N
 Save the changes and send them to GitHub. Change the message to describe your milestone.
 
 ```bash
-git commit -m "A: Update the homepage heading"
+git commit -m "A: Personalize the calendar header"
 git push origin main
 ```
 
 Check your repository on GitHub for the new commit. Open **Actions → CI** to see the automated checks. If a check fails, open the first failing step, fix the problem and push the correction.
 
-Continue to the [next milestone](assignment.md) independently. After E, follow the [final submission checklist](submission.md) or try [bonus F](deployment.md) first.
+Continue to the [next milestone](assignment.md) independently. After E, follow the [final submission checklist](submission.md) or try [any optional bonuses](assignment.md#f) first.
