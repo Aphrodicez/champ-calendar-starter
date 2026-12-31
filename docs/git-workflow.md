@@ -41,4 +41,4 @@ git push origin main
 
 Check your repository on GitHub for the new commit. Open **Actions → CI** to see the automated checks. If a check fails, open the first failing step, fix the problem and push the correction.
 
-Continue to the [next milestone](assignment.md) independently. After E, follow the [final submission checklist](submission.md) or try [any optional bonuses](assignment.md#f) first.
+Continue to the [next milestone](assignment.md) independently. After E, follow the [final submission checklist](submission.md) or try the [recommended deployment bonus](assignment.md#f), [optional bonus](assignment.md#g) or [AI integration bonus](assignment.md#h) first.

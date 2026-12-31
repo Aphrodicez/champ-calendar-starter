@@ -2,7 +2,9 @@
 
 Start with [the README](../README.md). Work through A to E in order. After each milestone, [save your work on GitHub](git-workflow.md#save-a-milestone). Submit once through the [Google Form](submission.md) after E or after any optional bonuses. Use the course Discord forum whenever you need help.
 
-[A. Setup](#a) / [B. Database and API](#b) / [C. Calendar and agenda](#c) / [D. Accounts](#d) / [E. Tests and demo](#e) / [F. Optional bonuses](#f)
+[A. Setup](#a) / [B. Database and API](#b) / [C. Calendar and agenda](#c) / [D. Accounts](#d) / [E. Tests and demo](#e)
+
+**Recommended bonus — [F. Deployment](#f)** · [G. Optional bonus](#g) · [H. AI integration bonus](#h)
 
 <a id="a"></a>
 ## A. See how the starter works
@@ -223,30 +225,47 @@ npm run build && npm start
 
 Open [the local agenda](http://localhost:3000/agenda), sign in and create an event. Confirm both the desktop grid and mobile agenda show the saved event after refresh. Practice is disabled in production. Running the production build on your computer completes this step. Deploying the app to a hosting service is optional.
 
-**Check E.** Can you trace a save from the button to PostgreSQL and explain why migrations matter? [Save E](git-workflow.md#save-a-milestone) and check [CI](../.github/workflows/ci.yml). All required work is complete. [Submit now](submission.md) or try F first.
+**Check E.** Can you trace a save from the button to PostgreSQL and explain why migrations matter? [Save E](git-workflow.md#save-a-milestone) and check [CI](../.github/workflows/ci.yml). All required work is complete. [Submit now](submission.md) or choose any bonuses below in any order. Use fictional data and keep the UI in English.
 
 <a id="f"></a>
-## F. Optional bonuses
+## F. Deployment bonus
 
-After E you can [submit immediately](submission.md). Choose any number of these features, including zero, in any order. No bonus is a prerequisite for another. Use fictional data and keep the UI in English.
+> **Recommended if you try one bonus.** Put the whole calendar online. You will connect the website, API and database, then prove the app works with your computer switched off.
+
+**[Start the deployment walkthrough →](deployment.md)** Deploy the website and API as two Vercel projects and use Neon for PostgreSQL. Skip this bonus if you cannot access the free plans.
+
+1. Stop the local servers. Sign in to the live website and save an appointment in room 201.
+2. Change the room to 302 and sign out. Sign in on another device or in a private window and confirm you see 302.
+3. Include the public website URL ending in `/agenda` in your submission. Keep credentials private.
+
+<a id="g"></a>
+## G. Optional bonus
+
+Pick any calendar or API feature below. You can demonstrate it locally.
 
 | Difficulty | Feature | How to demonstrate it |
 | --- | --- | --- |
 | Easy | Event descriptions | Add an optional description, edit it and refresh. |
 | Easy | Individual event details | Fetch `GET /events/:id` and verify another account cannot read it. |
-| Easy | Buddhist year | Display the equivalent Buddhist year with English labels. |
 | Medium | Date-range filtering | Filter by start and end dates. Include events that overlap either edge. |
 | Medium | Conflict warning | Warn when appointments overlap and still allow saving. |
 | Medium | Signup screen | Use the supplied `POST /backend/auth/register` route and handle a duplicate email. |
 | Medium | Desktop modal | Open details from a cell, close with Escape and return focus. |
 | Medium | Mobile bottom sheet | Show details from the agenda and close without losing edits. |
 | Medium | Author Swagger documentation | Step 4 teaches you to use Swagger. For this bonus, document your own Events DTOs, success responses and errors. Use the existing Notes decorators as examples. Sign in and demonstrate an event request in Swagger. |
+| Advanced | Cold starts | Simulate a slow health check, show a wake-up banner and clear it on recovery. For a separate AI service, demonstrate a nonblocking wake request. |
+
+<a id="h"></a>
+## H. AI integration bonus
+
+Choose any one exercise or combine several. Each works with sample data, so you can try it without a live model or deployment.
+
+| Difficulty | Feature | How to demonstrate it |
+| --- | --- | --- |
 | Advanced | Text to event drafts | Extract one or more structured drafts from fictional messages. Validate dates in Bangkok time. A mocked model is fine. |
 | Advanced | FastAPI integration | Have Nest call a separate Python service with a private shared secret. Use a fixed sample response. |
 | Advanced | Review generated drafts | Use sample drafts. Allow editing and canceling. Save only after confirmation. |
 | Advanced | AI error handling | Simulate a timeout or quota error. Offer retry and preserve manual entry. |
-| Advanced | Cold starts | Simulate a slow health check, show a wake-up banner and clear it on recovery. For a separate AI service, demonstrate a nonblocking wake request. |
-| Deployment | [Deploy with Vercel and Neon](deployment.md) | Stop local servers. Sign in on the live site and verify an edit survives refresh. |
 
 Keep keys out of Git, browser code and logs. Use mocks in tests. Check provider eligibility before trying a live model. A paid account is never required.
 

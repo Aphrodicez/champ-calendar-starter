@@ -6,7 +6,7 @@ Build a private calendar with a desktop month view and a mobile agenda. Sign in,
 
 1. **Start here.** [Choose your terminal](#choose-your-terminal) and open the website.
 2. **[Follow the 20 steps](docs/assignment.md#step-2)** from A to E. [Save your work on GitHub](docs/git-workflow.md#save-a-milestone) after each milestone and continue on your own.
-3. **Optional work.** Choose any [bonus features](docs/assignment.md#f) or skip them all.
+3. **Recommended after E — [Deployment bonus](docs/deployment.md).** Put your calendar online and check that a room change survives a refresh on another device. You can also choose an [optional bonus](docs/assignment.md#g) or an [AI integration bonus](docs/assignment.md#h). All three are independent and optional.
 4. **[Submit once via Google Forms](docs/submission.md)** after E or your bonuses. Include your repository URL and a feature idea. A live website is optional.
 
 **Need help?** Ask in the course Discord forum. Include your step number, what you expected and the first error. Remove passwords and personal details. You can move on without waiting for approval.

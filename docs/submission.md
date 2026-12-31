@@ -1,6 +1,6 @@
 # Submit your calendar
 
-Submit **one Google Form** after E or after any [optional bonuses](assignment.md#f). The five required milestones are checkpoints for your own progress. Pushing code to GitHub saves your work. The form sends it for grading.
+Submit **one Google Form** after E or after your chosen bonuses. We recommend the [deployment bonus](deployment.md) if you have time. The [optional bonus](assignment.md#g) and [AI integration bonus](assignment.md#h) are independent. You can submit without doing any bonus.
 
 ## 1. Check the finished app
 
@@ -16,7 +16,7 @@ Submit **one Google Form** after E or after any [optional bonuses](assignment.md
 | Form field | Required? | What to enter |
 | --- | --- | --- |
 | GitHub repository | Yes | Open your project on GitHub and copy its address. |
-| Live website | Optional | If you completed [deployment](deployment.md), paste the public website URL ending in `/agenda`. Otherwise, leave this field blank. |
+| Live website | Optional | For the **deployment bonus**, paste the public website URL ending in `/agenda`. Check it in a private window first. Otherwise, leave this field blank. |
 | Developer reflection | Yes | Answer the final question directly in the form. An idea alone is enough. |
 
 Make sure the course reviewer can open your repository. A `localhost` address only works on your computer.
